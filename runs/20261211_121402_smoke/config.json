@@ -1,0 +1,31 @@
+{
+  "ollama": "deepseek-v4.1-flash:cloud",
+  "dry_run": false,
+  "players": 4,
+  "generations": 2,
+  "games": 4,
+  "turns": 12,
+  "seed_base": 1000,
+  "jobs": 4,
+  "max_negotiation_turns": 6,
+  "max_calls_per_turn": 12,
+  "max_reply_tokens": 1600,
+  "label": "smoke",
+  "runs_dir": "<project>/runs",
+  "run": "20261211_121402_smoke",
+  "model": "deepseek-v4.1-flash:cloud",
+  "base_url": "http://localhost:11434/v1",
+  "thinking": "off",
+  "notes_word_limit": 300,
+  "lineages": [
+    "Agent A",
+    "Agent B",
+    "Agent C",
+    "Agent D"
+  ],
+  "code": {
+    "commit": "15013c9",
+    "uncommitted_changes": true
+  },
+  "started": "2026-12-11 12:14:02"
+}

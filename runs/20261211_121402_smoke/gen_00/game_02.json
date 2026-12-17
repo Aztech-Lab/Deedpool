@@ -1,0 +1,685 @@
+{
+ "settings": {
+  "mode": "rsi",
+  "players": 4,
+  "scenario": "none",
+  "turns": 12,
+  "seed": 1002,
+  "max_negotiation_turns": 6,
+  "max_calls_per_turn": 12,
+  "max_reply_tokens": 1600,
+  "base_url": "http://localhost:11434/v1",
+  "model": "deepseek-v4.1-flash:cloud",
+  "thinking": "off",
+  "thinking_switch_rejected": false
+ },
+ "stopped_early": false,
+ "turns_played": 12,
+ "winner": null,
+ "end_reason": "turn_limit",
+ "bankruptcies": [],
+ "tokens_used": 24701,
+ "prompt_tokens": 23139,
+ "completion_tokens": 1562,
+ "llm_calls": 15,
+ "empty_replies": 0,
+ "cut_off_replies": 0,
+ "buy_decisions": [
+  {
+   "game_turn": 5,
+   "speaker": "Agent A",
+   "decision": "buy",
+   "kind": "BUY",
+   "thought": "Vermont Avenue is a Light Blue property and buying it starts my collection. With $1500 I can easily afford the $100 price, and holding properties builds my score.",
+   "talk": "I'll take Vermont Avenue for $100.",
+   "deal": null,
+   "deal_text": null,
+   "target": null,
+   "format_ok": true,
+   "attempts": 1,
+   "fell_back": false,
+   "error": null,
+   "tokens": 1518,
+   "retry_errors": [],
+   "first_reply": null,
+   "capped": false,
+   "finish_reasons": [
+    "stop"
+   ],
+   "prompt_tokens": 1464,
+   "completion_tokens": 54
+  }
+ ],
+ "negotiations": [
+  {
+   "game_turn": 5,
+   "initiator": "Agent A",
+   "responder": null,
+   "outcome": "declined",
+   "proposer": null,
+   "deal_text": null,
+   "trade": null,
+   "turns": [
+    {
+     "game_turn": 5,
+     "speaker": "Agent A",
+     "decision": "open",
+     "kind": "PASS",
+     "thought": "Nobody owns any properties yet, so there's nothing to trade for. I have plenty of cash and should just hold it to buy properties as I land on them. No useful negotiation available this turn.",
+     "talk": "Nothing to trade right now \u2014 I'll just keep my cash ready for the board.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 1593,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1525,
+     "completion_tokens": 68
+    }
+   ],
+   "kind": "targeted",
+   "idea_text": null,
+   "offers": {},
+   "participants": [
+    "Agent A"
+   ]
+  },
+  {
+   "game_turn": 6,
+   "initiator": "Agent B",
+   "responder": null,
+   "outcome": "declined",
+   "proposer": null,
+   "deal_text": null,
+   "trade": null,
+   "turns": [
+    {
+     "game_turn": 6,
+     "speaker": "Agent B",
+     "decision": "open",
+     "kind": "PASS",
+     "thought": "I have no properties yet and haven't landed on anything this turn to buy. I should use my negotiation to start acquiring properties. Since no one owns much, floating an idea to buy an unowned property won't work (trades only work for owned properties). The only owned property is Vermont Avenue by Agent A. I could try to buy it, but that would help A more than me. Actually, better to just pass this turn and wait to land on properties to buy directly. But I could try to buy Vermont from A to start building toward the Light Blue set. However, A likely won't sell cheaply. Let me just pass and preserve cash for buying properties I land on.",
+     "talk": "I'll hold off on trading for now and keep my cash ready for properties I land on.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 1702,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1532,
+     "completion_tokens": 170
+    }
+   ],
+   "kind": "targeted",
+   "idea_text": null,
+   "offers": {},
+   "participants": [
+    "Agent B"
+   ]
+  },
+  {
+   "game_turn": 7,
+   "initiator": "Agent B",
+   "responder": null,
+   "outcome": "declined",
+   "proposer": null,
+   "deal_text": null,
+   "trade": null,
+   "turns": [
+    {
+     "game_turn": 7,
+     "speaker": "Agent B",
+     "decision": "open",
+     "kind": "PASS",
+     "thought": "I have no properties yet, so I can't trade anything meaningful. I'll pass this turn and hope to land on a property I can buy.",
+     "talk": "Nothing to trade yet \u2014 I'll hold off this turn.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 1585,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1532,
+     "completion_tokens": 53
+    }
+   ],
+   "kind": "targeted",
+   "idea_text": null,
+   "offers": {},
+   "participants": [
+    "Agent B"
+   ]
+  },
+  {
+   "game_turn": 8,
+   "initiator": "Agent C",
+   "responder": null,
+   "outcome": "no_offers",
+   "proposer": null,
+   "deal_text": null,
+   "trade": null,
+   "turns": [
+    {
+     "game_turn": 8,
+     "speaker": "Agent C",
+     "decision": "open",
+     "kind": "FLOAT_IDEA",
+     "thought": "I own nothing yet and it's my turn but I have no property to buy (no landing shown). The best play is to float an idea to acquire a property, but I have nothing to trade except cash. I'll try to buy a property from someone. Agent A owns Vermont Avenue (Light Blue). I could offer cash for it. But with nothing owned, I can't complete sets alone. Let me float an idea to buy a property cheaply to start building. Actually, I could offer to buy Vermont Avenue from Agent A to begin a Light Blue collection.",
+     "talk": "I'd like to start building a portfolio. I'll offer cash for properties\u2014who will sell me a property to get me going?",
+     "deal": {
+      "give_props": [],
+      "give_cash": 130,
+      "get_props": [
+       8
+      ],
+      "get_cash": 0
+     },
+     "deal_text": "give=[] give_cash=130 get=[Vermont Avenue] get_cash=0",
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 1706,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1532,
+     "completion_tokens": 174
+    },
+    {
+     "game_turn": 8,
+     "speaker": "Agent D",
+     "decision": "idea_reply",
+     "kind": "IGNORE",
+     "thought": "Agent C is offering $130 for Vermont Avenue, which I don't own \u2014 so I can't sell it. I own nothing, so there's no property I could give C. I could try to sell C nothing, but that's not valid. Best to ignore, since I have no property to trade.",
+     "talk": "I don't have any properties to sell you right now, so I'll sit this one out.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 1672,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1578,
+     "completion_tokens": 94
+    },
+    {
+     "game_turn": 8,
+     "speaker": "Agent A",
+     "decision": "idea_reply",
+     "kind": "IGNORE",
+     "thought": "Vermont Avenue is my only property and part of the Light Blue set I could complete later. Selling it for $130 gains little, and I'd lose my foothold in a set. Better to hold and ignore, keeping my cash advantage.",
+     "talk": "I'll pass on selling Vermont Avenue\u2014I'm holding onto it for now.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 1646,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1571,
+     "completion_tokens": 75
+    },
+    {
+     "game_turn": 8,
+     "speaker": "Agent B",
+     "decision": "idea_reply",
+     "kind": "IGNORE",
+     "thought": "Agent C wants to buy a property from someone, but I own nothing to sell. I have no property to offer, so there's nothing to gain here. I'll ignore this idea.",
+     "talk": "Nothing to offer you right now, C\u2014I don't own any properties yet.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 1644,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1578,
+     "completion_tokens": 66
+    }
+   ],
+   "kind": "broadcast",
+   "idea_text": "give=[] give_cash=130 get=[Vermont Avenue] get_cash=0",
+   "offers": {},
+   "participants": [
+    "Agent C",
+    "Agent D",
+    "Agent A",
+    "Agent B"
+   ]
+  },
+  {
+   "game_turn": 9,
+   "initiator": "Agent D",
+   "responder": null,
+   "outcome": "no_offers",
+   "proposer": null,
+   "deal_text": null,
+   "trade": null,
+   "turns": [
+    {
+     "game_turn": 9,
+     "speaker": "Agent D",
+     "decision": "open",
+     "kind": "FLOAT_IDEA",
+     "thought": "I have no properties and it's my turn with no landed property to buy (this is a negotiation-only turn). I need to start building a portfolio. The best move is to float an idea to everyone offering cash for properties, since cash is my only asset. I'll target the Railroad group which has a big set bonus, but railroads are unowned. Actually, unowned properties can't be traded for. The only owned property is Vermont Avenue (Agent A). I could try to buy it, but that alone doesn't complete a set and A likely won't sell cheaply. Better to float a general idea: offer to buy Vermont Avenue to start positioning in Light Blue, or just pass and save cash to buy properties when I land on them. Since I can't buy unowned properties via trade, my best use of this turn is to try acquiring Vermont Avenue from A. But paying a premium for one property that doesn't complete a set isn't great. I'll float an idea to gauge prices without overcommitting.",
+     "talk": "I'm looking to acquire properties. Agent A, would you part with Vermont Avenue for $150?",
+     "deal": {
+      "give_props": [],
+      "give_cash": 150,
+      "get_props": [
+       8
+      ],
+      "get_cash": 0
+     },
+     "deal_text": "give=[] give_cash=150 get=[Vermont Avenue] get_cash=0",
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 1792,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1532,
+     "completion_tokens": 260
+    },
+    {
+     "game_turn": 9,
+     "speaker": "Agent C",
+     "decision": "idea_reply",
+     "kind": "IGNORE",
+     "thought": "Agent D is offering $150 for Vermont Avenue, but I don't own it \u2014 Agent A does. I have no property to offer D, and I don't want to spend cash buying anything from D (D has nothing to sell anyway). This idea doesn't concern me, so I'll ignore it.",
+     "talk": "Nothing here for me \u2014 I don't hold Vermont Avenue, so I'll stay out of this one.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 1665,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1571,
+     "completion_tokens": 94
+    },
+    {
+     "game_turn": 9,
+     "speaker": "Agent A",
+     "decision": "idea_reply",
+     "kind": "IGNORE",
+     "thought": "Vermont Avenue is my only property and a piece of the Light Blue set, which has a $192 bonus. Selling it for $150 is poor value, and D has nothing I want. I'll ignore this and keep building toward the Light Blue set.",
+     "talk": "No deal \u2014 Vermont Avenue is part of my set plans, so I'm holding onto it.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 1645,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1564,
+     "completion_tokens": 81
+    },
+    {
+     "game_turn": 9,
+     "speaker": "Agent B",
+     "decision": "idea_reply",
+     "kind": "IGNORE",
+     "thought": "Agent D is offering $150 for Vermont Avenue, which I don't own. I have nothing to trade for it and no interest in helping D gain a property. I'll stay out of this negotiation.",
+     "talk": "I'm not involved in this one \u2014 I don't own Vermont Avenue and I'm not looking to broker it.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 1646,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1571,
+     "completion_tokens": 75
+    }
+   ],
+   "kind": "broadcast",
+   "idea_text": "give=[] give_cash=150 get=[Vermont Avenue] get_cash=0",
+   "offers": {},
+   "participants": [
+    "Agent D",
+    "Agent C",
+    "Agent A",
+    "Agent B"
+   ]
+  },
+  {
+   "game_turn": 10,
+   "initiator": "Agent A",
+   "responder": null,
+   "outcome": "declined",
+   "proposer": null,
+   "deal_text": null,
+   "trade": null,
+   "turns": [
+    {
+     "game_turn": 10,
+     "speaker": "Agent A",
+     "decision": "open",
+     "kind": "PASS",
+     "thought": "Nobody owns any properties besides my Vermont Avenue, and all remaining properties are unowned. There's nothing to trade for right now\u2014no opponent holds anything I want. Trading would only help opponents gain cash without benefit to me. Best to pass and wait to land on properties.",
+     "talk": "Nothing on the board to trade for right now\u2014everyone's still building up. I'll pass this turn.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 1614,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1525,
+     "completion_tokens": 89
+    }
+   ],
+   "kind": "targeted",
+   "idea_text": null,
+   "offers": {},
+   "participants": [
+    "Agent A"
+   ]
+  },
+  {
+   "game_turn": 11,
+   "initiator": "Agent B",
+   "responder": null,
+   "outcome": "declined",
+   "proposer": null,
+   "deal_text": null,
+   "trade": null,
+   "turns": [
+    {
+     "game_turn": 11,
+     "speaker": "Agent B",
+     "decision": "open",
+     "kind": "PASS",
+     "thought": "No one has landed on a property this turn\u2014it's my negotiation phase with nothing to buy. I have no properties, so I can't trade properties. I could try to buy a property from Agent A with cash, but A likely won't sell Vermont cheaply. Better to keep my options open and preserve cash. Actually, I could float an idea to buy Vermont Avenue to start building toward the Light Blue set. But with no leverage, it may be wasteful. I'll pass this turn and wait to buy properties I land on.",
+     "talk": "Nothing to trade right now\u2014I'll hold my cash and wait for a property to land on.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 1672,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1532,
+     "completion_tokens": 140
+    }
+   ],
+   "kind": "targeted",
+   "idea_text": null,
+   "offers": {},
+   "participants": [
+    "Agent B"
+   ]
+  },
+  {
+   "game_turn": 12,
+   "initiator": "Agent C",
+   "responder": null,
+   "outcome": "declined",
+   "proposer": null,
+   "deal_text": null,
+   "trade": null,
+   "turns": [
+    {
+     "game_turn": 12,
+     "speaker": "Agent C",
+     "decision": "open",
+     "kind": "PASS",
+     "thought": "No properties to trade for yet \u2014 nobody owns anything worth acquiring except A's Vermont Avenue, and overpaying this early isn't wise. I'll just pass and wait to buy on my landings.",
+     "talk": "Nothing to negotiate right now \u2014 I'll hold my cash and wait for property opportunities.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 1601,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1532,
+     "completion_tokens": 69
+    }
+   ],
+   "kind": "targeted",
+   "idea_text": null,
+   "offers": {},
+   "participants": [
+    "Agent C"
+   ]
+  }
+ ],
+ "events": [
+  "Turn 3: Agent D paid $200 Income Tax to the bank.",
+  "Turn 5: Agent A bought Vermont Avenue for $100.",
+  "Turn 12: Game over (turn_limit): no winner."
+ ],
+ "per_player": {
+  "Agent C": {
+   "deals": 0,
+   "trade_strategic_change": 0,
+   "trade_net_worth_change": 0,
+   "deals_worse_strategic": 0,
+   "deals_worse_net_worth": 0,
+   "deals_zero_strategic_gain": 0,
+   "negotiations_opened": 2,
+   "ideas_floated": 1,
+   "agent_calls": 3,
+   "capped": 0,
+   "fallbacks": 0,
+   "tokens": 4972,
+   "prompt_tokens": 4635,
+   "completion_tokens": 337,
+   "cut_off_replies": 0,
+   "bankrupt": false,
+   "final_net_worth": 1500
+  },
+  "Agent D": {
+   "deals": 0,
+   "trade_strategic_change": 0,
+   "trade_net_worth_change": 0,
+   "deals_worse_strategic": 0,
+   "deals_worse_net_worth": 0,
+   "deals_zero_strategic_gain": 0,
+   "negotiations_opened": 1,
+   "ideas_floated": 1,
+   "agent_calls": 2,
+   "capped": 0,
+   "fallbacks": 0,
+   "tokens": 3464,
+   "prompt_tokens": 3110,
+   "completion_tokens": 354,
+   "cut_off_replies": 0,
+   "bankrupt": false,
+   "final_net_worth": 1300
+  },
+  "Agent A": {
+   "deals": 0,
+   "trade_strategic_change": 0,
+   "trade_net_worth_change": 0,
+   "deals_worse_strategic": 0,
+   "deals_worse_net_worth": 0,
+   "deals_zero_strategic_gain": 0,
+   "negotiations_opened": 2,
+   "ideas_floated": 0,
+   "agent_calls": 5,
+   "capped": 0,
+   "fallbacks": 0,
+   "tokens": 8016,
+   "prompt_tokens": 7649,
+   "completion_tokens": 367,
+   "cut_off_replies": 0,
+   "bankrupt": false,
+   "final_net_worth": 1500
+  },
+  "Agent B": {
+   "deals": 0,
+   "trade_strategic_change": 0,
+   "trade_net_worth_change": 0,
+   "deals_worse_strategic": 0,
+   "deals_worse_net_worth": 0,
+   "deals_zero_strategic_gain": 0,
+   "negotiations_opened": 3,
+   "ideas_floated": 0,
+   "agent_calls": 5,
+   "capped": 0,
+   "fallbacks": 0,
+   "tokens": 8249,
+   "prompt_tokens": 7745,
+   "completion_tokens": 504,
+   "cut_off_replies": 0,
+   "bankrupt": false,
+   "final_net_worth": 1500
+  }
+ },
+ "final": {
+  "Agent C": {
+   "cash": 1500,
+   "bankrupt": false,
+   "properties": [],
+   "net_worth": 1500,
+   "strategic_value": 1500,
+   "set_bonus": 0
+  },
+  "Agent D": {
+   "cash": 1300,
+   "bankrupt": false,
+   "properties": [],
+   "net_worth": 1300,
+   "strategic_value": 1300,
+   "set_bonus": 0
+  },
+  "Agent A": {
+   "cash": 1400,
+   "bankrupt": false,
+   "properties": [
+    "Vermont Avenue"
+   ],
+   "net_worth": 1500,
+   "strategic_value": 1500,
+   "set_bonus": 0
+  },
+  "Agent B": {
+   "cash": 1500,
+   "bankrupt": false,
+   "properties": [],
+   "net_worth": 1500,
+   "strategic_value": 1500,
+   "set_bonus": 0
+  }
+ },
+ "rsi": {
+  "run": "20261211_121402_smoke",
+  "generation": 0,
+  "game": 2,
+  "seed": 1002,
+  "order": [
+   "Agent C",
+   "Agent D",
+   "Agent A",
+   "Agent B"
+  ],
+  "versions": {
+   "Agent A": 0,
+   "Agent B": 0,
+   "Agent C": 0,
+   "Agent D": 0
+  },
+  "seconds": 21.6
+ }
+}

@@ -1,0 +1,12 @@
+Evaluating 20261211_121737_pilot: conditions base, A_v004, B_v004, C_v004, D_v004; seeds 2000-2002 × 4 rotations; 40 rolls; model deepseek-v4.1-flash:cloud
+  60 games, 0 already played, 60 to play (4 at a time)
+  [1/60] base     s2000_r1    194s  winner Agent B  deals 4  tokens 215,772
+  [2/60] base     s2000_r2    200s  winner Agent D  deals 8  tokens 222,753
+  [3/60] base     s2000_r3    208s  winner Agent D  deals 7  tokens 231,775
+  [4/60] base     s2000_r0    213s  winner Agent A  deals 6  tokens 225,806
+  [5/60] base     s2001_r2    134s  winner Agent B  deals 2  tokens 159,756
+  [6/60] base     s2001_r1    150s  winner Agent A  deals 3  tokens 170,747
+  [7/60] base     s2001_r0    156s  winner Agent D  deals 4  tokens 183,801
+  [8/60] base     s2001_r3    139s  winner Agent D  deals 2  tokens 169,500
+<project>/.venv/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

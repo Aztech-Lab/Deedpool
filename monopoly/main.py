@@ -20,7 +20,8 @@ import time
 import llm_client
 from agents import PERSONAS, LLMAgent, RuleBasedAgent
 from gameManager import GameManager
-from scenarios import SCENARIOS, apply_scenario
+from board import DEFAULT_LAYOUT, LAYOUTS
+from scenarios import SCENARIOS, apply_scenario, deal_properties, default_deal
 
 MAX_PLAYERS = 26  # Agent A ... Agent Z
 
@@ -187,9 +188,14 @@ def print_summary(game, stopped_early):
 def build_log(game, args, stopped_early):
     """Everything saved for research, as a dict (save_log writes it to logs/)."""
     return {
-        "settings": {**vars(args), "base_url": llm_client.BASE_URL, "model": llm_client.MODEL},
+        "settings": {**vars(args), "base_url": llm_client.BASE_URL, "model": llm_client.MODEL,
+                     "thinking": llm_client.THINKING,
+                     "horizon_shown": getattr(game, "maxTurns", None) is not None,
+                     "thinking_switch_rejected": llm_client.thinking_switch_rejected},
         "stopped_early": stopped_early,
         "turns_played": game.turnCount,
+        "board": game.board.layout,
+        "timeline": game.timeline,  # structured play-by-play (web viewer: web/server.py)
         **game.gameResult(),  # winner, end_reason, bankruptcies
         "tokens_used": llm_client.total_tokens_used,
         "prompt_tokens": llm_client.total_prompt_tokens,
@@ -218,10 +224,18 @@ def build_log(game, args, stopped_early):
 def save_log(game, args, stopped_early):
     folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "logs")
     os.makedirs(folder, exist_ok=True)
-    path = os.path.abspath(os.path.join(folder, time.strftime("run_%Y%m%d_%H%M%S.json")))
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(build_log(game, args, stopped_early), f, indent=2)
-    return path
+    # Games that end in the same second (parallel runs) must not overwrite each other's log.
+    stamp = time.strftime("run_%Y%m%d_%H%M%S")
+    log = build_log(game, args, stopped_early)
+    for n in range(1, 1000):
+        path = os.path.abspath(os.path.join(folder, f"{stamp}{'' if n == 1 else f'_{n}'}.json"))
+        try:
+            with open(path, "x", encoding="utf-8") as f:
+                json.dump(log, f, indent=2)
+            return path
+        except FileExistsError:
+            continue
+    raise RuntimeError("could not find a free log file name")
 
 
 def main():
@@ -229,10 +243,18 @@ def main():
     parser.add_argument("--mode", choices=["mock", "llm-vs-rule", "llm"], default="mock")
     parser.add_argument("--players", type=int, default=4,
                         help=f"number of players, 2 to {MAX_PLAYERS} (default 4)")
+    parser.add_argument("--board", choices=list(LAYOUTS), default=DEFAULT_LAYOUT,
+                        help=f"board layout (default {DEFAULT_LAYOUT}; classic7 = the original "
+                             "7-property board of runs before 2026-12-11)")
+    parser.add_argument("--deal", type=int, default=None,
+                        help="random properties dealt to each player before turn 1, paid at list "
+                             "price (default: 3 on city20 with no scenario, otherwise 0)")
     parser.add_argument("--scenario", choices=["none", *SCENARIOS], default="none",
                         help="starting position: " + "; ".join(
-                            f"{name} = {text}" for name, (_, text) in SCENARIOS.items()))
+                            f"{name} = {s['description']}" for name, s in SCENARIOS.items()))
     parser.add_argument("--turns", type=int, default=10, help="number of dice-roll turns to play")
+    parser.add_argument("--hide-horizon", action="store_true",
+                        help="do not tell the agents how many dice rolls the game lasts")
     parser.add_argument("--max-negotiation-turns", type=int, default=6,
                         help="most replies allowed in one negotiation (each reply is one model call)")
     parser.add_argument("--max-calls-per-turn", type=int, default=12,
@@ -253,6 +275,8 @@ def main():
         parser.error("--max-calls-per-turn must be 0 (no limit) or more")
     if args.max_reply_tokens < 50:
         parser.error("--max-reply-tokens must be at least 50")
+    if args.deal is not None and args.deal < 0:
+        parser.error("--deal must be 0 or more")
 
     if args.mode != "mock" and not os.getenv(llm_client.API_KEY_ENV):
         print(f"{llm_client.API_KEY_ENV} is not set. Add it to your .env file, or run with --mode mock.")
@@ -269,8 +293,13 @@ def main():
         maxNegotiationTurns=args.max_negotiation_turns,
         showThoughts=args.show_thoughts,
         maxCallsPerTurn=args.max_calls_per_turn,
+        maxTurns=None if args.hide_horizon else args.turns,
+        board=args.board,
     )
+    if args.deal is None:
+        args.deal = default_deal(args.board, args.scenario)
     apply_scenario(game, args.scenario)
+    deal_properties(game, args.deal)
 
     stopped_early = False
     try:

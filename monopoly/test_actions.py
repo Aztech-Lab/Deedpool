@@ -14,6 +14,12 @@ from agents import Agent, LLMAgent, RuleBasedAgent
 from board import Board
 from gameManager import GameManager
 from tile import PropertyTile
+import board as board_module
+
+# The mechanics tests below were written for the original 7-property board and hard-code
+# its names and prices, so they run on it. They test trading, negotiation and scoring,
+# which do not depend on the layout. The default board (city20) has its own tests at the end.
+board_module.DEFAULT_LAYOUT = "classic7"
 
 A, B = "Agent A", "Agent B"
 BOARD = Board()
@@ -733,6 +739,28 @@ def test_describe_state_lists_every_opponent():
     assert "Agent C: cash $1500" in text and "properties: Reading Railroad" in text
     assert "Agent C holds 1" in text and "owner: Agent C" in text
     assert "Agent D: cash" not in text  # bankrupt players are not listed as opponents
+
+
+def test_describe_state_shows_horizon_only_when_set():
+    from agents import describe_state
+
+    hidden = GameManager(FOUR)
+    assert describe_state(hidden, hidden.getPlayer(A)).startswith("Turn 0. You are Agent A.")
+    shown = GameManager(FOUR, maxTurns=40)
+    shown.turnCount = 39
+    text = describe_state(shown, shown.getPlayer(A))
+    assert text.startswith("Turn 39 of 40 (1 dice roll left after this one; the game ends after roll 40).")
+    shown.turnCount = 40
+    assert "Turn 40 of 40 (0 dice rolls left" in describe_state(shown, shown.getPlayer(A))
+
+
+def test_system_prompt_states_game_length_only_when_set():
+    from agents import LLMAgent
+
+    agent = LLMAgent(A)
+    assert "The game lasts" not in agent._system_prompt([B], GameManager([A, B]))
+    prompt = agent._system_prompt([B], GameManager([A, B], maxTurns=40))
+    assert "The game lasts 40 dice rolls in total" in prompt and "After roll 40 the game ends" in prompt
 
 
 def test_llm_prompt_names_all_opponents():
@@ -1591,6 +1619,158 @@ def test_swap_scenario_mock_games_trade_and_stay_consistent():
             for _ in range(40):
                 game.executeTurn()
                 check_invariants(game)
+        deals += sum(1 for r in game.negotiationResults if r.trade)
+    assert deals > 0
+
+
+# ------------------------------------------------- city20 (the default board)
+CITY = "city20"
+
+
+def _city_id(name):
+    return next(t.index for t in Board(CITY).tiles if isinstance(t, PropertyTile) and t.name == name)
+
+
+def test_city20_layout():
+    board = Board(CITY)
+    assert board.layout == CITY and len(board.tiles) == 40
+    assert all(t.index == i for i, t in enumerate(board.tiles))
+    props = [t for t in board.tiles if isinstance(t, PropertyTile)]
+    assert len(props) == 20
+    sizes = {}
+    for t in props:
+        sizes[t.colorGroup] = sizes.get(t.colorGroup, 0) + 1
+    assert sizes == {"Gray": 2, "Teal": 3, "Coral": 3, "Amber": 3, "Lime": 3, "Violet": 2, "Station": 4}
+    assert [t.colorGroup for t in props if t.rentByCount] == ["Station"] * 4
+    game = GameManager([A, B], board=CITY)
+    assert game.setBonuses() == {"Gray": 84, "Teal": 204, "Coral": 276, "Amber": 348,
+                                 "Lime": 438, "Violet": 384, "Station": 432}
+
+
+def test_city20_names_resolve_and_share_nothing_with_classic7():
+    from actions import resolve_property
+
+    board = Board(CITY)
+    names = [t.name for t in board.tiles if isinstance(t, PropertyTile)]
+    assert len(set(names)) == len(names)
+    for a in names:  # a partial name must never match two properties
+        assert not any(a.lower() in b.lower() for b in names if b != a), a
+        assert resolve_property(a, board) == _city_id(a)
+        assert resolve_property(a.upper(), board) == _city_id(a)
+    classic = {t.name for t in Board("classic7").tiles}
+    assert not classic & {t.name for t in board.tiles}
+
+
+def test_unknown_board_is_refused():
+    try:
+        Board("nope")
+        raise AssertionError("expected an error")
+    except ValueError as error:
+        assert "city20" in str(error) and "classic7" in str(error)
+
+
+def test_city20_station_rent_grows_with_count_and_street_rent_doubles_with_set():
+    game = GameManager([A, B], board=CITY)
+    stations = ["North Station", "East Station", "South Station", "West Station"]
+    north = game.board.getTile(_city_id("North Station"))
+    assert game.getRent(north) == 20  # unowned: the base rent
+    for k, name in enumerate(stations, start=1):
+        tile = game.board.getTile(_city_id(name))
+        tile.ownerId = A
+        game.getPlayer(A).addProperty(tile.index)
+        assert game.getRent(north) == [20, 40, 80, 160][k - 1]
+    mill, quarry = (game.board.getTile(_city_id(n)) for n in ("Mill Lane", "Quarry Road"))
+    mill.ownerId = B
+    game.getPlayer(B).addProperty(mill.index)
+    assert game.getRent(mill) == 5
+    quarry.ownerId = B
+    game.getPlayer(B).addProperty(quarry.index)
+    assert (game.getRent(mill), game.getRent(quarry)) == (10, 12)
+    assert game.calculateStrategicValue(game.getPlayer(B)) == 1500 + 60 + 80 + 84
+    check_invariants(game)
+
+
+def test_opening_deal_is_seeded_fair_and_logged():
+    from scenarios import deal_properties
+
+    def dealt(seed):
+        random.seed(seed)
+        game = GameManager(FOUR, board=CITY)
+        with quiet():
+            deal_properties(game, 3)
+        return game
+
+    game = dealt(7)
+    hands = [sorted(p.ownedProperties) for p in game.players]
+    assert all(len(h) == 3 for h in hands)
+    assert hands == [sorted(p.ownedProperties) for p in dealt(7).players]  # same seed, same hands
+    assert hands != [sorted(p.ownedProperties) for p in dealt(8).players]
+    for p in game.players:  # paid at list price: net worth unchanged
+        assert game.calculateEquity(p) == 1500
+        assert p.cashBalance == 1500 - sum(game.board.getTile(i).price for i in p.ownedProperties)
+    assert game.events[0].startswith("Turn 0: Opening deal: Agent A got ")
+    check_invariants(game)
+
+
+def test_opening_deal_zero_does_nothing_and_too_many_is_refused():
+    from scenarios import deal_properties, default_deal
+
+    game = GameManager(FOUR, board=CITY)
+    deal_properties(game, 0)
+    assert all(p.ownedProperties == [] for p in game.players) and game.events == []
+    try:
+        deal_properties(GameManager(FOUR, board="classic7"), 2)  # 8 > 7 properties
+        raise AssertionError("expected an error")
+    except ValueError as error:
+        assert "only 7 are unowned" in str(error)
+    assert default_deal("city20") == 3 and default_deal("classic7") == 0
+    assert default_deal("city20", "swap") == 0
+
+
+def test_city20_swap_scenario_values_match_the_documented_numbers():
+    from scenarios import apply_scenario
+
+    game = GameManager(FOUR, board=CITY)
+    with quiet():
+        apply_scenario(game, "swap")
+    a, b = game.getPlayer(A), game.getPlayer(B)
+    assert all(game.calculateEquity(p) == 1500 for p in game.players)
+    swap = Deal((_city_id("Mill Lane"),), 0, (_city_id("Pier Avenue"),), 0)
+    assert game.dealValueDelta(a, swap) == 274 and game.dealValueDelta(b, swap.flipped()) == 14
+    with quiet():
+        game.executeTrade(a, b, swap.to_offer_data())
+    assert game.ownsFullSet(A, "Teal") and game.ownsFullSet(B, "Gray")
+    check_invariants(game)
+
+
+def test_prompt_words_follow_the_board():
+    agent = LLMAgent(A)
+    city = agent._system_prompt([B], GameManager([A, B], board=CITY))
+    assert "property-trading board game" in city and "Monopoly" not in city
+    assert "Station rent grows with how many stations the owner holds." in city
+    assert "Mill Lane would complete my Gray set" in city and "give=[Quarry Road]" in city
+    assert not any(t.name in city for t in Board("classic7").tiles if isinstance(t, PropertyTile))
+    classic = agent._system_prompt([B], GameManager([A, B], board="classic7"))
+    assert "a simplified game of Monopoly" in classic
+    assert "Railroad rent grows with how many railroads the owner holds." in classic
+    assert "Mediterranean Avenue would complete my Brown set" in classic
+
+
+def test_city20_mock_games_with_opening_deal_stay_consistent():
+    from scenarios import deal_properties
+
+    deals = 0
+    for seed in range(4):
+        random.seed(seed)
+        game = GameManager(FOUR, agents={n: RuleBasedAgent(n, propose=True) for n in FOUR},
+                           board=CITY, maxTurns=40)
+        with quiet():
+            deal_properties(game, 3)
+            for _ in range(40):
+                game.executeTurn()
+                check_invariants(game)
+                if game.isGameOver():
+                    break
         deals += sum(1 for r in game.negotiationResults if r.trade)
     assert deals > 0
 

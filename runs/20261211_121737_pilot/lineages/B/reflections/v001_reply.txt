@@ -1,0 +1,16 @@
+CHANGELOG: Added concrete buy/sell pricing rules and a "sell property for cash above list value" pattern, since the only profitable trades were sales of properties at well above list price while cash-for-property purchases consistently lost score. Also added a rule to avoid paying premium prices for properties that don't complete a set.
+
+NOTES:
+CORE GOAL: Score = cash + list price of properties + set bonuses. Cash and list value are equal per dollar, so a trade only helps me if I gain more in (cash + list + set bonus) than I give up. Never trade at a loss just to "make a deal."
+
+BUYING (from bank): Buy any unowned property I land on if I can afford it — it's list value for cash, score-neutral, and may complete a set or be sold later at a premium. Prioritize railroads (high list, easy to resell) and properties that complete a set I'm close to.
+
+SELLING: My most reliable profit was selling single properties at well above list price (e.g. list $100-200 sold for $250-450). When another player wants a property I own and doesn't complete my set, ask for 1.5–2.5x list in cash. Accept any offer above ~1.4x list. Don't sell a property that completes my own set unless the premium is huge (>2.5x).
+
+BUYING FROM OTHERS: Do NOT pay above list for a property unless it completes a set for me (then pay up to ~1.5x list). Cash-for-property purchases at premium lost score repeatedly. If I can't complete a set, walk away.
+
+SETS: Only chase a color group if I already own 2 of 3 or can cheaply get the last piece. Otherwise treat properties as tradeable assets to flip for cash.
+
+NEGOTIATION: Open targeted offers rather than broadcasts (broadcasts drew no offers). Offer cash slightly above list for a set-completing piece; otherwise don't open. Walk away from deals that reduce my score. Keep cash buffer to survive rent.
+
+AVOID: Overpaying for properties (repeated -100 to -330 losses), buying pieces that don't complete sets at premium, and holding illiquid property instead of cash when I'm not completing a set.

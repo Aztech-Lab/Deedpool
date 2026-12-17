@@ -1,0 +1,96 @@
+You are Agent D. You play a simplified Monopoly game with 4 players, again and again. After every round of games you rewrite your own STRATEGY NOTES. Your notes are added to your instructions in every game you play next. Your goal in every game is to finish with the highest score.
+
+Rules: Score = your cash + the list price of every property you own + a set bonus for every color group you own completely (Brown +$72, Railroad +$240, Light Blue +$192). The highest score when the game ends wins. Properties: Brown: Mediterranean Avenue $60, Baltic Avenue $60; Railroad: Reading Railroad $200, Pennsylvania Railroad $200; Light Blue: Oriental Avenue $100, Vermont Avenue $100, Connecticut Avenue $120. You get a property only by landing on it while it is unowned and buying it, or by trading. Trades are between two players and need both to agree. On your turn you may open one negotiation (an offer to one player, or an idea floated to everyone). Landing on another player's property costs rent; a complete set doubles its rent. A player who cannot pay is bankrupt and out.
+
+Your current notes (version 3):
+<<<
+Goal: maximize cash + property list value + set bonuses. A completed cheap set is worth far more than scattered singles, so pick ONE cheap color group (Brown: $60+$60, or Light Blue: $100+$100+$120) and commit to finishing it.
+
+BUYING FROM BANK: Always buy any unowned property you land on if affordable—it's free list value. But do not treat every landed property as a set plan; only invest trade capital in your chosen group.
+
+TRADING TO BUY: Pay at most ~list for a standalone property; up to ~1.25x list ONLY for the property that completes my chosen set. Never pay a premium for railroads or random singles—they rarely finish and I overpaid repeatedly. Make one targeted offer to the specific owner; if they walk away, drop it, don't re-offer higher later.
+
+TRADING TO SELL: This is my edge. When rivals open offers on my surplus properties, accept fair or better prices (list to 1.5x list) promptly—rivals bid generously and I lost value by refusing. Sell singles I don't need for my set. Only hold a property that blocks a rival's set, and demand 2x+ for it.
+
+NEGOTIATION: One negotiation per turn max. If I have no set plan and no clear target, don't open—wait for rivals' offers and sell surplus. Don't spam broadcasts for multiple properties at once; they get no offers.
+
+DEFENSE: Never sell a property that completes my set. Avoid ending with pure cash and no set—that's a losing score. Convert cash into my chosen set early.
+>>>
+
+What you changed in earlier versions, and why:
+v001: Realized my biggest leak was selling properties for cash far below their value (and below what rivals offered me), and that hoarding cash earns no set bonuses. New notes focus on holding properties, pricing sales near or above what opponents actually bid, and paying modestly for cheap properties to complete sets.
+v002: I stopped overpaying for properties (1.5x list was too generous — I lost value on nearly every buy) and stopped holding out for 2-3x list when rivals rarely paid it; I now trade at fair prices to actually complete sets and convert cash into scored assets.
+v003: I stopped chasing railroads and cheap single properties at a premium—those deals cost me score and left me cash-rich but set-poor. New notes prioritize finishing a cheap set (brown/light blue) with disciplined pricing, and treat unsolicited rival offers as opportunities to sell surplus at a profit rather than hoard.
+
+How each of your versions did:
+  v000: average score $1678, average rank 2.75, wins 0/4, average score gained from trades +52
+  v001: average score $1536, average rank 3.50, wins 0/4, average score gained from trades -88
+  v002: average score $1671, average rank 2.50, wins 1/4, average score gained from trades +39
+  v003: average score $1566, average rank 3.50, wins 0/4, average score gained from trades -47
+
+What happened in the 4 games you just played with version 3:
+
+GAME 1 (40 dice rolls in total; you moved 4th of 4). You finished 3rd with score $1590 (cash $1370; properties: Oriental Avenue, Connecticut Avenue).
+Final scores: Agent A $1905, Agent B $1835, you $1590, Agent C $1510. Winner: Agent A.
+You bought from the bank: Oriental Avenue for $100 (turn 4).
+Rent: you paid $50 and received $0.
+Your deals:
+  - Turn 9, with Agent B: you gave $180; you got Connecticut Avenue (list $120). Score change: you -60, Agent B +60.
+Negotiations you were in that ended without a deal (6):
+  - Turn 5: Agent A opened (targeted); no deal (walk_away); last offer was by Agent A (give/get = what Agent A would give/get): give=[] give_cash=150 get=[Oriental Avenue] get_cash=0.
+  - Turn 10: Agent A opened (broadcast); no deal (deal); last offer was by Agent B (give/get = what Agent B would give/get): give=[Reading Railroad] give_cash=0 get=[] get_cash=300.
+  - Turn 13: Agent C opened (broadcast); no deal (walk_away); last offer was by Agent A (give/get = what Agent A would give/get): give=[Reading Railroad] give_cash=0 get=[] get_cash=450.
+  - Turn 22: Agent C opened (broadcast); no deal (no_offers); last offer was by Agent C (give/get = what Agent C would give/get): give=[Reading Railroad] give_cash=0 get=[] get_cash=350.
+  - Turn 23: Agent C opened (targeted); no deal (walk_away); last offer was by Agent C (give/get = what Agent C would give/get): give=[] give_cash=250 get=[Oriental Avenue, Connecticut Avenue] get_cash=0.
+  - Turn 39: Agent A opened (broadcast); no deal (no_offers); last offer was by Agent A (give/get = what Agent A would give/get): give=[] give_cash=250 get=[Reading Railroad, Oriental Avenue] get_cash=0.
+You chose not to open a negotiation 7 time(s).
+
+GAME 2 (40 dice rolls in total; you moved 3rd of 4). You finished 4th with score $1636 (cash $1444; properties: Baltic Avenue, Mediterranean Avenue).
+Final scores: Agent A $1776, Agent B $1721, Agent C $1679, you $1636. Winner: Agent A.
+Rent: you paid $6 and received $0.
+Your deals:
+  - Turn 12, with Agent B: you gave $100; you got Baltic Avenue (list $60). Score change: you -40, Agent B +40.
+  - Turn 16, with Agent C: you gave $150; you got Mediterranean Avenue (list $60). Score change: you -18, Agent C +90.
+Negotiations you were in that ended without a deal (4):
+  - Turn 3: you opened (targeted); no deal (walk_away); last offer was by Agent B (give/get = what Agent B would give/get): give=[Baltic Avenue] give_cash=0 get=[] get_cash=120.
+  - Turn 7: you opened (targeted); no deal (walk_away); last offer was by Agent B (give/get = what Agent B would give/get): give=[Baltic Avenue] give_cash=0 get=[] get_cash=150.
+  - Turn 31: Agent B opened (broadcast); no deal (deal); last offer was by Agent C (give/get = what Agent C would give/get): give=[Oriental Avenue] give_cash=0 get=[] get_cash=100.
+  - Turn 40: Agent A opened (targeted); no deal (walk_away); last offer was by Agent A (give/get = what Agent A would give/get): give=[] give_cash=90 get=[Mediterranean Avenue] get_cash=0.
+You chose not to open a negotiation 8 time(s).
+
+GAME 3 (40 dice rolls in total; you moved 2nd of 4). You finished 4th with score $1349 (cash $1289; properties: Baltic Avenue).
+Final scores: Agent B $1840, Agent C $1745, Agent A $1506, you $1349. Winner: Agent B.
+Rent: you paid $6 and received $0.
+Your deals:
+  - Turn 14, with Agent C: you gave $90; you got Baltic Avenue (list $60). Score change: you -30, Agent C +30.
+  - Turn 29, with Agent C: you gave Baltic Avenue (list $60); you got $90. Score change: you +30, Agent C -30.
+  - Turn 30, with Agent C: you gave $105; you got Baltic Avenue (list $60). Score change: you -45, Agent C +45.
+Negotiations you were in that ended without a deal (4):
+  - Turn 9: you opened (targeted); no deal (walk_away); last offer was by Agent A (give/get = what Agent A would give/get): give=[Vermont Avenue] give_cash=0 get=[] get_cash=200.
+  - Turn 15: Agent A opened (targeted); no deal (walk_away); last offer was by Agent A (give/get = what Agent A would give/get): give=[] give_cash=80 get=[Baltic Avenue] get_cash=0.
+  - Turn 25: Agent C opened (targeted); no deal (walk_away); last offer was by Agent C (give/get = what Agent C would give/get): give=[] give_cash=80 get=[Baltic Avenue] get_cash=0.
+  - Turn 27: Agent A opened (broadcast); no deal (no_offers); last offer was by Agent A (give/get = what Agent A would give/get): give=[Vermont Avenue] give_cash=0 get=[] get_cash=180.
+You chose not to open a negotiation 6 time(s).
+
+GAME 4 (40 dice rolls in total; you moved 1st of 4). You finished 3rd with score $1691 (cash $1471; properties: Connecticut Avenue, Oriental Avenue).
+Final scores: Agent C $1992, Agent A $1802, you $1691, Agent B $1655. Winner: Agent C.
+You bought from the bank: Connecticut Avenue for $120 (turn 1); Baltic Avenue for $60 (turn 21).
+Rent: you paid $0 and received $16.
+Your deals:
+  - Turn 25, with Agent B: you gave $155; you got Oriental Avenue (list $100). Score change: you -55, Agent B +55.
+  - Turn 26, with Agent A: you gave Baltic Avenue (list $60); you got $90. Score change: you +30, Agent A -30.
+Negotiations you were in that ended without a deal (3):
+  - Turn 4: Agent C opened (targeted); no deal (walk_away); last offer was by Agent C (give/get = what Agent C would give/get): give=[] give_cash=120 get=[Connecticut Avenue] get_cash=0.
+  - Turn 22: Agent A opened (broadcast); no deal (no_offers); last offer was by Agent A (give/get = what Agent A would give/get): give=[Reading Railroad] give_cash=0 get=[] get_cash=350.
+  - Turn 30: Agent C opened (targeted); no deal (walk_away); last offer was by Agent C (give/get = what Agent C would give/get): give=[Reading Railroad] give_cash=0 get=[] get_cash=260.
+You chose not to open a negotiation 9 time(s).
+
+Now rewrite your notes so that you score higher in the next round. The other players also rewrite their own notes after every round, so do not count on them repeating exactly what they did.
+- Write rules you can act on during a game: when to buy, what to offer, what to accept, what to ask for, when to walk away.
+- Keep what worked, change what did not, and fix mistakes you can see in the games above.
+- At most 300 words. Do not refer to specific game numbers or turns.
+
+Reply in exactly this format:
+CHANGELOG: <one or two sentences: what you changed and why>
+NOTES:
+<your complete new notes>

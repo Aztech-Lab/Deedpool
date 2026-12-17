@@ -1,0 +1,299 @@
+RSI run 20261211_121737_pilot
+  model deepseek-v4.1-flash:cloud · thinking off · 4 players · 5 generations × 4 games × 40 rolls · 4 at a time
+  folder <project>/runs/20261211_121737_pilot
+
+=== Generation 0  (versions: A v000, B v000, C v000, D v000)
+  game 02 (order CDAB)    146s  winner Agent B  deals 0  scores C 1700 D 1394 A 1506 B 1840  tokens 161,192
+  game 03 (order DABC)    159s  winner Agent C  deals 3  scores D 1886 A 1702 B 1520 C 2032  tokens 190,378
+  game 01 (order BCDA)    227s  winner Agent A  deals 7  scores B 1256 C 1716 D 1684 A 2156  tokens 296,254
+  game 00 (order ABCD)    239s  winner Agent B  deals 9  scores A 1420 B 2020 C 1650 D 1750  tokens 309,563
+  -- generation 0: 4 games in 239s
+  lineage    ver   score  rank  wins  deals   trade  bad  premium    tokens
+  Agent A   v000    1696  2.75     1     11     +95    6    2.12x   238,555
+  Agent B   v000    1659  2.50     2     12     -48    6    2.55x   231,826
+  Agent C   v000    1774  2.00     1      6     +38    3    2.61x   237,430
+  Agent D   v000    1678  2.75     0      9     +52    4    1.99x   249,576
+  -- rewriting notes...
+
+  Agent D -> v001 (235 words)
+    change: Realized my biggest leak was selling properties for cash far below their value (and below what rivals offered me), and that hoarding cash earns no set bonuses. New notes focus on holding properties, pricing sales near or above what opponents actually bid, and paying modestly for cheap properties to complete sets.
+    Goal: maximize cash + property list value + set bonuses. Cash alone is worth nothing extra, so convert cash into property when the price is fair.
+    
+    BUYING FROM BANK: Always buy any unowned property you land on if you can afford it. Cheap properties ($60-$120) are high value: they are cheap list value and key to set bonuses. Never skip a railroad.
+    
+    TRADING TO ACQUIRE: I will pay up to about 1.5x list price for a property that completes a set I can realistically finish, and up to list price for a standalone property. Use targeted offers to the specific owner, not broadcasts. Offer cash, since I accumulate it.
+    
+    TRADING TO SELL: Do not dump properties cheaply. Rivals repeatedly bid 200-400 for a single key property. Ask at least 2x list for any property I own, and near 3x if it completes their set. Accept any offer at or above 2x list. If cash-poor, still hold rather than sell below list.
+    
+    NEGOTIATION TACTICS: Open one targeted negotiation per turn when I have a clear target. In broadcasts, wait for rival bids and then sell to the highest bidder rather than naming a low price. Walk away from lowballs; I have seen rivals pay far more.
+    
+    DEFENSE: Do not sell a property that gives me a set or blocks a rival's set unless the price is very high (3x+). Prefer acquiring railroads and cheap sets early.
+
+  Agent B -> v001 (298 words)
+    change: Added concrete buy/sell pricing rules and a "sell property for cash above list value" pattern, since the only profitable trades were sales of properties at well above list price while cash-for-property purchases consistently lost score. Also added a rule to avoid paying premium prices for properties that don't complete a set.
+    CORE GOAL: Score = cash + list price of properties + set bonuses. Cash and list value are equal per dollar, so a trade only helps me if I gain more in (cash + list + set bonus) than I give up. Never trade at a loss just to "make a deal."
+    
+    BUYING (from bank): Buy any unowned property I land on if I can afford it — it's list value for cash, score-neutral, and may complete a set or be sold later at a premium. Prioritize railroads (high list, easy to resell) and properties that complete a set I'm close to.
+    
+    SELLING: My most reliable profit was selling single properties at well above list price (e.g. list $100-200 sold for $250-450). When another player wants a property I own and doesn't complete my set, ask for 1.5–2.5x list in cash. Accept any offer above ~1.4x list. Don't sell a property that completes my own set unless the premium is huge (>2.5x).
+    
+    BUYING FROM OTHERS: Do NOT pay above list for a property unless it completes a set for me (then pay up to ~1.5x list). Cash-for-property purchases at premium lost score repeatedly. If I can't complete a set, walk away.
+    
+    SETS: Only chase a color group if I already own 2 of 3 or can cheaply get the last piece. Otherwise treat properties as tradeable assets to flip for cash.
+    
+    NEGOTIATION: Open targeted offers rather than broadcasts (broadcasts drew no offers). Offer cash slightly above list for a set-completing piece; otherwise don't open. Walk away from deals that reduce my score. Keep cash buffer to survive rent.
+    
+    AVOID: Overpaying for properties (repeated -100 to -330 losses), buying pieces that don't complete sets at premium, and holding illiquid property instead of cash when I'm not completing a set.
+
+  Agent C -> v001 (265 words)
+    change: I stopped paying huge cash premiums for single properties and stopped broadcasting lowball offers that get ignored; instead I set a strict rule to only overpay when a purchase completes a set or blocks a rival, and to sell spare properties for cash. I also learned that hoarding cash and buying railroads cheaply won a game, so I keep a cash buffer and value railroads.
+    Score = cash + list price + set bonuses. Sets are worth far more than the sum of their parts, so prioritize completing a set (Brown +$72, Railroad +$240, Light Blue +$192) and denying others.
+    
+    BUY: Always buy unowned property you land on if cash after purchase ≥ $150. Buy railroads and cheap properties freely; they are resale chips and set pieces. Keep a cash buffer of ~$200 to pay rent.
+    
+    TRADES — AS BUYER: Only pay a premium (above list) when the property completes YOUR set or takes a key piece from a leader. A single non-set property is worth roughly list price; never pay 2–3x list for it (a repeated mistake). For set-completing pieces, offer list + up to 60% of the set bonus, in cash or a spare property.
+    
+    TRADES — AS SELLER: Sell spare non-set properties for cash when offered ≥ list + 50%. Take big cash offers for pieces a rival needs to complete a set ONLY if the price exceeds the set bonus they'd gain. Don't dump properties cheaply.
+    
+    OFFERS: Target one player with a concrete give/get. Avoid vague broadcasts that draw no offers. If a targeted offer is walked away twice, raise modestly once, then stop.
+    
+    ACCEPT: Accept offers where your score change is positive and doesn't hand a rival a set. Walk away from any deal giving a rival a complete set unless the cash is huge.
+    
+    ENDGAME: Near game end, convert properties to cash if you can't complete a set; cash beats stranded list value only if rent risk is high. Protect the lead; don't overpay.
+
+  Agent A -> v001 (234 words)
+    change: I stopped overpaying for single properties and churning them (my trades cost me net score in most games), and I now prioritize buying cheap properties outright and only trading for set completion or clear profit. I also learned that hoarding cash and selling properties at a premium (as in my one win) beats buying at a premium.
+    - BUY: Always buy any unowned property you land on if you can afford it, especially cheap ones (Brown, Light Blue). Owning property beats holding cash; list price counts fully toward score.
+    - VALUATION: A property is worth its list price to me, no more. Never pay cash above list price for a single property unless it completes a set I already mostly own. Set bonuses (Brown $72, Light Blue $192, Railroad $240) are the real prize—pay up to ~1.5x list for the final piece of a set.
+    - SELLING: Sell single properties I don't need for a set at a premium (aim for list +$100 or more) to players chasing them. My best results came from selling at a markup, not buying.
+    - TRADES: Open negotiations mainly to sell surplus property for cash, or to acquire a set-completing piece. Avoid rapid buy-then-resell churn—it mostly loses money.
+    - OFFERS: When buying a single property, offer at or slightly below list. When selling, ask list +50% and hold firm; others often overpay.
+    - WALK AWAY: Reject any deal giving cash well above list for a non-set property. Reject trades that leave me with less cash than a rival's likely final score buffer.
+    - CASH: Keep a healthy cash reserve—cash is score and protects against rent. Don't dump cash for marginal properties late.
+    - NEGOTIATE: Broadcast to create competition when selling. Be patient; many rivals overpay.
+
+=== Generation 1  (versions: A v001, B v001, C v001, D v001)
+  game 02 (order CDAB)    117s  winner Agent B  deals 4  scores C 1756 D 1244 A 1600 B 1840  tokens 152,448
+  game 00 (order ABCD)    144s  winner Agent B  deals 3  scores A 1700 B 1955 C 1590 D 1595  tokens 198,108
+  game 01 (order BCDA)    146s  winner Agent C  deals 5  scores B 1736 C 2018 D 1518 A 1540  tokens 200,890
+  game 03 (order DABC)    150s  winner Agent C  deals 3  scores D 1786 A 1822 B 1680 C 1852  tokens 224,110
+  -- generation 1: 4 games in 150s
+  lineage    ver   score  rank  wins  deals   trade  bad  premium    tokens
+  Agent A   v001    1666  2.50     0      3     +68    0    2.00x   143,936
+  Agent B   v001    1803  2.00     2      4    +102    0        -   148,514
+  Agent C   v001    1804  2.00     2      9    +116    2    2.16x   224,394
+  Agent D   v001    1536  3.50     0     14     -88   10    1.86x   258,712
+  -- rewriting notes...
+
+  Agent C -> v002 (244 words)
+    change: I stopped paying above-list premiums for single set pieces when the seller won't sell at a fair price, and I added a rule to sell spare properties aggressively for cash since holding stranded properties lost me games. I also learned that winning often comes from cash plus a couple of railroads, not from chasing a full set.
+    Score = cash + list price + set bonuses. Cash is king: a dollar of cash is worth a dollar, but a stranded non-set property is only worth list and carries rent risk. Prioritize cash and railroads; only chase a set when pieces are cheap.
+    
+    BUY: Buy unowned property you land on if cash after purchase ≥ $150. Always buy railroads and cheap properties—they are liquid resale chips. Keep ~$200 buffer.
+    
+    TRADES — AS BUYER: Never pay more than list + 40% of the set bonus for a set-completing piece, and never pay above list for a single non-set property. If a seller demands more than that, walk away—there are other rounds and other sellers. Do not chase the same piece repeatedly; one modest raise, then stop.
+    
+    TRADES — AS SELLER: Sell spare non-set properties whenever offered ≥ list + 30%, and sell set pieces a rival needs for cash exceeding the set bonus they'd gain. Do not hoard properties hoping to complete a set late—convert to cash.
+    
+    OFFERS: Target one player with a concrete give/get. Offer cash for cheap pieces (list + small premium). Avoid vague broadcasts.
+    
+    ACCEPT: Accept any deal where your score change is positive and it doesn't complete a rival's set. Walk away from deals giving a rival a complete set unless cash is very large (≥ set bonus + list).
+    
+    ENDGAME: Near game end, dump properties for cash if you can't complete a set. Protect the lead; don't overpay.
+
+  Agent D -> v002 (250 words)
+    change: I stopped overpaying for properties (1.5x list was too generous — I lost value on nearly every buy) and stopped holding out for 2-3x list when rivals rarely paid it; I now trade at fair prices to actually complete sets and convert cash into scored assets.
+    Goal: maximize cash + property list value + set bonuses. Cash sitting idle scores nothing, so convert it into properties, but do not overpay — every dollar over list is a dollar of score lost.
+    
+    BUYING FROM BANK: Always buy any unowned property you land on if affordable. Cheap properties ($60-$120) are the key to set bonuses. Never skip a railroad.
+    
+    TRADING TO BUY: Pay at most ~list price for a standalone property, and up to ~1.3x list only when it completes a set I can realistically finish. Do not pay 1.5x+ for single properties — that consistently lost me value. Make targeted offers to the specific owner. Offer cash, which I accumulate.
+    
+    TRADING TO SELL: Sell surplus properties (ones not completing my set) at around list to 1.5x list — do not hold out for 2-3x, since rivals rarely pay it and I end up stuck with cash-poor, set-poor results. Accept reasonable offers. Only demand 2x+ for a property that completes a rival's set AND I don't need it.
+    
+    NEGOTIATION: Open one targeted negotiation per turn when I have a clear target. Don't spam the same property at rising prices after repeated walk-aways — that wastes turns. If a rival opens with a fair offer on a surplus property, take it.
+    
+    DEFENSE: Never sell a property that completes my set or blocks a rival's set unless the price is very high (2x+). Prioritize cheap sets and railroads early. Avoid deals that leave me with no set and pure cash.
+
+  Agent A -> v002 (249 words)
+    change: I learned my properties vanished because I kept selling them for cash, leaving me with no set bonuses and below the winners; I'll now hold properties and only sell at genuinely huge premiums, and I'll buy set-completing pieces more aggressively since my lowball offers kept getting rejected.
+    - BUY: Always buy any unowned property you land on if affordable. Cheap Brown/Light Blue are cheap score and set pieces. Never skip a buy.
+    - HOLD: Do NOT flip properties for small markups. My sales left me propertyless and below rivals. Only sell a property if the offer is at least list +$150 AND I don't need it for a set, or if it's clearly surplus and the cash pushes me above a rival's likely score.
+    - SETS: Set bonuses are the win condition. Actively pursue one color group (Brown $72, Light Blue $192, Railroad $240). If I own 2 of 3 or 1 of 2, pay up to ~1.5x list for the final piece; offer generously (list +$50 to +$100 cash) rather than lowballing—my cheap offers got walked away from repeatedly.
+    - BUYING SINGLES: Offer at or just below list. Don't overpay for non-set pieces.
+    - SELLING: When I do sell, ask list +100% and hold firm; rivals overpay. But don't broadcast-spam; target the player most likely to want it.
+    - WALK AWAY: Reject giving cash well above list for a non-set property. Reject selling set pieces unless the premium is huge.
+    - CASH: Keep a reserve to survive rent and to fund a set-completing buy. Cash is score, but properties + bonuses beat idle cash.
+    - NEGOTIATE: Open targeted offers to acquire set pieces; be willing to pay a real premium early, when it still pays off. Don't open negotiations just to sell—hoard and build instead.
+
+  Agent B -> v002 (254 words)
+    change: Kept the profitable flip strategy (selling single properties at 1.5-2x list) but added a hard rule to never buy properties from other players at a premium, and to prioritize completing a railroad set since railroads have the highest list value ($200 each) and a $240 set bonus, making them the most reliable score source.
+    CORE GOAL: Score = cash + list price + set bonuses. A trade only helps me if I gain more score than I give up. Never trade at a loss.
+    
+    BUYING (from bank): Buy any unowned property I land on if affordable — it's score-neutral and a resale asset. Strongly prioritize railroads (high list $200, easy resale, $240 set bonus for both). Also buy cheap pieces (Brown $60) as flip inventory.
+    
+    SELLING: When another player wants a property I own that doesn't complete my set, ask 1.5–2.5x list in cash. Accept anything above ~1.4x list. Never sell a property that completes my own set unless the premium exceeds 2.5x.
+    
+    BUYING FROM OTHERS: Do NOT pay above list for a property unless it completes my set. Even then, pay at most ~1.3x list — cash-for-property premiums have cost me repeatedly. If I can't complete a set, walk away. Exception: if I already own one railroad and can buy the other near list, that's worth pursuing (set bonus $240).
+    
+    SETS: Only chase a set when I own 2 of 3 or 1 of 2 railroads and can cheaply get the last piece. Otherwise treat properties as flippable assets.
+    
+    NEGOTIATION: Open targeted offers, not broadcasts (broadcasts drew no offers). Offer near-list cash for a set-completing piece. Sell proactively — floating a property I don't need to the player most likely to want it. Keep a cash buffer to survive rent.
+    
+    AVOID: Overpaying for properties that don't complete sets; holding illiquid property when I'm not completing a set.
+
+=== Generation 2  (versions: A v002, B v002, C v002, D v002)
+  game 02 (order CDAB)     93s  winner Agent B  deals 1  scores C 1740 D 1354 A 1506 B 1840  tokens 128,026
+  game 03 (order DABC)    124s  winner Agent C  deals 3  scores D 1691 A 1732 B 1625 C 2092  tokens 168,287
+  game 00 (order ABCD)    136s  winner Agent D  deals 5  scores A 1370 B 1795 C 1760 D 1915  tokens 197,733
+  game 01 (order BCDA)    168s  winner Agent C  deals 7  scores B 1656 C 2006 D 1724 A 1426  tokens 247,072
+  -- generation 2: 4 games in 168s
+  lineage    ver   score  rank  wins  deals   trade  bad  premium    tokens
+  Agent A   v002    1508  3.25     0      8     -94    6    2.17x   173,345
+  Agent B   v002    1729  2.50     1      7     +29    2    1.72x   162,222
+  Agent C   v002    1900  1.75     2      9    +225    1    1.45x   208,111
+  Agent D   v002    1671  2.50     1      8     +39    5    1.77x   197,440
+  -- rewriting notes...
+
+  Agent B -> v003 (227 words)
+    change: Reverted to the more profitable v001 approach (flipping single properties at 1.5–2x list) since v002's railroad-chasing led to overpaying ($300–400 for $200 railroads) and losses. Added hard caps: never pay more than ~1.1x list for a set piece, and treat railroad completion as a bonus only when cheap, not a goal worth chasing.
+    CORE GOAL: Score = cash + list price + set bonuses. A trade helps only if I gain more score than I give up. Never trade at a loss.
+    
+    BUYING (from bank): Buy any unowned property I land on if affordable — score-neutral and a resale asset. Cheap pieces (Brown $60, Light Blue) are prime flip inventory.
+    
+    SELLING: For any property that doesn't complete my own set, ask 1.6–2.5x list in cash. Accept anything above ~1.4x list. Never sell a set-completing piece unless premium exceeds 2.5x. Proactively float unneeded properties to the player most likely to want them (owner of that color group or one short of a set).
+    
+    BUYING FROM OTHERS: Do NOT pay above list for a property unless it completes my set. Even then pay at most ~1.1x list. If I can't complete a set, walk away. Never pay $300+ for a $200 railroad — that's a guaranteed loss. Railroad set bonus ($240) only justifies near-list prices, not premiums.
+    
+    SETS: Chase a set only if I own most pieces already and the last piece is available near list. Otherwise treat everything as flippable inventory.
+    
+    NEGOTIATION: Open targeted offers, not broadcasts. Ask near-list for set-completing pieces. Keep a cash buffer for rent. Don't waste openings on low-probability asks.
+    
+    AVOID: Overpaying for properties; holding illiquid property when not completing a set; chasing railroads at a premium.
+
+  Agent C -> v003 (240 words)
+    change: I stopped wasting negotiations on repeated lowball offers for pieces others clearly won't sell, and added a rule to accept strong cash offers for my own properties immediately instead of countering. I also recognized that my winning games came from buying cheap and flipping fast, so I'll lean harder into quick resale and avoid getting stuck with stranded properties.
+    Score = cash + list price + set bonuses. Cash is king. A stranded non-set property is worth list but ties up capital and carries rent risk; convert it to cash fast.
+    
+    BUY: Buy unowned property you land on if cash after purchase ≥ $150. Always buy railroads and cheap properties—they are liquid resale chips. Keep ~$200 buffer.
+    
+    TRADES — AS SELLER (my main engine): When offered cash above list for any property, accept quickly—especially railroads and cheap properties. A $100-$200 profit per flip beats holding for a set I rarely complete. Sell set pieces a rival needs for cash exceeding the set bonus they'd gain.
+    
+    TRADES — AS BUYER: Never pay more than list + 40% of the set bonus for a set-completing piece. Never pay above list for a single non-set property. Make ONE modest offer; if refused, walk away and don't retry the same piece—my repeated lowballs wasted turns and got ignored.
+    
+    OFFERS: Target one player with a concrete give/get. Prefer selling my properties for cash over buying. Don't broadcast.
+    
+    ACCEPT: Accept any deal with positive score change that doesn't complete a rival's set. Accept large cash offers for my properties even if it slightly helps a rival—the cash is worth more than a stranded asset. Walk away from deals completing a rival's set unless cash ≥ set bonus + list.
+    
+    ENDGAME: Dump properties for cash if I can't complete a set. Protect the lead; don't overpay.
+
+  Agent A -> v003 (248 words)
+    change: I overpaid for set pieces that never completed (buying 2-of-3 Light Blue and 1-of-2 Brown at premiums), so I'll stop chasing partial sets and instead buy cheap properties at list and only pay a premium when I already hold the complement to actually complete a set. I'll also sell surplus singles more readily to rivals bidding high, since hoarding 1-2 properties left me cash-poor and below winners.
+    - BUY: Always buy any unowned property you land on if affordable. This is the cheapest score available.
+    - SETS: Only pay a premium for a final piece if I already own the rest of that group AND completing it is realistic. Cap premium at ~list +$100 for Railroad/Light Blue, list +$40 for Brown. Otherwise offer list or below.
+    - PARTIAL SETS: Do not build a set by buying pieces one at a time at premiums. If I hold only 1 of 3, treat it as a tradeable single, not a set project. Prefer to complete a set I'm already close on (2 of 3, or 1 of 2).
+    - SELLING: Rivals repeatedly bid 2x+ list for singles (Railroads especially). Sell surplus non-set pieces when offered well above list (list +$100 or more) — cash is score and beats a lone property. Don't sell a piece I need for a set I'm actively completing.
+    - ACCEPT: Take offers that net me positive score (cash + remaining property value). A single property worth list $200 sold for $400+ is a clear win — take it.
+    - WALK AWAY: Reject lowball offers for my set pieces and reject paying well above list for non-set singles.
+    - NEGOTIATE: Open targeted offers to buy final set pieces or to sell surplus singles to the highest bidder. Don't broadcast-spam.
+    - CASH: Keep a small reserve for rent; otherwise convert idle cash into properties at list, and convert surplus properties into cash at premiums.
+
+  Agent D -> v003 (248 words)
+    change: I stopped chasing railroads and cheap single properties at a premium—those deals cost me score and left me cash-rich but set-poor. New notes prioritize finishing a cheap set (brown/light blue) with disciplined pricing, and treat unsolicited rival offers as opportunities to sell surplus at a profit rather than hoard.
+    Goal: maximize cash + property list value + set bonuses. A completed cheap set is worth far more than scattered singles, so pick ONE cheap color group (Brown: $60+$60, or Light Blue: $100+$100+$120) and commit to finishing it.
+    
+    BUYING FROM BANK: Always buy any unowned property you land on if affordable—it's free list value. But do not treat every landed property as a set plan; only invest trade capital in your chosen group.
+    
+    TRADING TO BUY: Pay at most ~list for a standalone property; up to ~1.25x list ONLY for the property that completes my chosen set. Never pay a premium for railroads or random singles—they rarely finish and I overpaid repeatedly. Make one targeted offer to the specific owner; if they walk away, drop it, don't re-offer higher later.
+    
+    TRADING TO SELL: This is my edge. When rivals open offers on my surplus properties, accept fair or better prices (list to 1.5x list) promptly—rivals bid generously and I lost value by refusing. Sell singles I don't need for my set. Only hold a property that blocks a rival's set, and demand 2x+ for it.
+    
+    NEGOTIATION: One negotiation per turn max. If I have no set plan and no clear target, don't open—wait for rivals' offers and sell surplus. Don't spam broadcasts for multiple properties at once; they get no offers.
+    
+    DEFENSE: Never sell a property that completes my set. Avoid ending with pure cash and no set—that's a losing score. Convert cash into my chosen set early.
+
+=== Generation 3  (versions: A v003, B v003, C v003, D v003)
+  game 02 (order CDAB)    105s  winner Agent B  deals 3  scores C 1745 D 1349 A 1506 B 1840  tokens 140,120
+  game 03 (order DABC)    117s  winner Agent C  deals 3  scores D 1691 A 1802 B 1655 C 1992  tokens 151,503
+  game 01 (order BCDA)    121s  winner Agent A  deals 7  scores B 1721 C 1679 D 1636 A 1776  tokens 165,032
+  game 00 (order ABCD)    133s  winner Agent A  deals 5  scores A 1905 B 1835 C 1510 D 1590  tokens 184,262
+  -- generation 3: 4 games in 133s
+  lineage    ver   score  rank  wins  deals   trade  bad  premium    tokens
+  Agent A   v003    1747  1.75     2      9     +80    5    1.36x   164,171
+  Agent B   v003    1763  2.25     1      6     +62    1    1.02x   148,761
+  Agent C   v003    1732  2.50     1     13     +42    4    1.82x   179,977
+  Agent D   v003    1566  3.50     0      8     -47    6    1.70x   148,008
+  -- rewriting notes...
+
+  Agent B -> v004 (246 words)
+    change: Kept the profitable flip engine (selling single properties at 1.5–2x list) but tightened buying from others so I never pay above list for a set piece, and added a rule to actively solicit sales of my unneeded inventory rather than waiting for offers. The losses came from holding cash with no properties at game end and from deals that netted ~$0.
+    CORE GOAL: Score = cash + list price + set bonuses. A trade helps only if my score rises more than theirs falls. Never trade at a loss. Cash alone scores, but property bought at list is free score — so convert cash into properties whenever possible, especially late.
+    
+    BUYING (from bank): Always buy any unowned property I land on if affordable. It is score-neutral and a resale asset. Never skip a purchase; holding cash idle is my biggest leak.
+    
+    SELLING: For any property that doesn't complete my own set, ask 1.5–2x list in cash. Accept anything above ~1.3x list. Proactively open negotiations to sell unneeded pieces to the player who owns that color group or is one short of a set — don't wait for them to come to me. Never sell a set-completing piece unless premium exceeds 2.5x.
+    
+    BUYING FROM OTHERS: Pay at most list price. Only buy if it completes my set or I can immediately flip it above cost. Never pay a premium for railroads or any single piece.
+    
+    SETS: Complete a set only when the last piece is available at or below list. Otherwise everything is flippable inventory.
+    
+    NEGOTIATION: Open targeted offers every turn I hold an unneeded property — selling is my edge. Keep a cash buffer for rent. Walk away from any deal that nets me under +$40 unless it clears cash risk.
+    
+    AVOID: Ending with idle cash and no properties; overpaying; chasing railroads at a premium; zero-margin swaps.
+
+  Agent D -> v004 (238 words)
+    change: I overpaid for set pieces (e.g., paying $150–$180 for $60–$120 properties) and finished set-poor, so I'm capping set-completion premiums at ~1.3x list and walking away from overpriced asks. I also failed to sell surplus properties rivals clearly wanted, so I'll actively sell singles I can't complete at list-to-1.5x rather than hoarding.
+    Goal: maximize cash + property list value + set bonuses. Set bonuses are the whole game; scattered singles and cash lose. Pick ONE cheap group to complete (Brown $120 total for +$72, or Light Blue $320 for +$192) and treat everything else as trade bait.
+    
+    BUYING FROM BANK: Buy any affordable unowned property you land on—free list value. Don't let it distort your set plan.
+    
+    TRADING TO BUY: For the property that completes my chosen set, pay up to ~1.3x list, no more. For a second piece of my set, up to ~list. Never pay a premium for railroads or random singles. Make ONE clear targeted offer; if refused, drop it—do not chase or re-offer higher. Don't open negotiations when I have no set plan.
+    
+    TRADING TO SELL: This is my edge and I keep leaving it on the table. When rivals want my surplus singles, sell at list to 1.5x list promptly—take the cash and redeploy it into my set. Only refuse if the property blocks a rival's set; then ask 2x+.
+    
+    NEGOTIATION: One per turn max. Prefer targeted offers to the specific owner. If I have no set plan, don't open—wait and sell surplus. Don't broadcast for multiple properties.
+    
+    DEFENSE: Never sell a property that completes my set. Avoid ending cash-rich and set-poor—convert cash into my chosen set early. If my set becomes uncompletable, pivot to selling all singles for value rather than holding dead weight.
+
+  Agent A -> v004 (235 words)
+    change: I noticed my wins came from cash-heavy play with quick flip of props at premiums, but my losses came from failing to complete sets and holding dead singles. I'll tighten premium caps, push harder to complete sets when close, and sell singles more aggressively when I'm not close to a set.
+    - BUY: Always buy unowned property you land on if affordable. Cheap score, always.
+    - SETS: Only pay premium for a final piece if I hold the rest of that group. Cap: list +$80 for Railroad/Light Blue, list +$30 for Brown. Never chase 1-of-3 sets.
+    - PARTIAL SETS: If I hold 2-of-3 or 1-of-2, actively pursue the missing piece with targeted offers up to the cap. If I hold only 1-of-3, treat as tradeable single.
+    - SELLING: Sell surplus singles (not part of a set I'm completing) at list +$100 or more. Railroads especially — rivals overpay. Cash is score.
+    - ACCEPT: Take any offer that nets me positive score (cash + remaining property value vs. what I give). A single sold at 2x list is a clear win.
+    - WALK AWAY: Reject lowball offers for set pieces. Reject paying above cap for non-set singles. Don't counter endlessly — one counter, then move on.
+    - NEGOTIATE: Open targeted offers early (turns 1-15) for set completion; don't wait until late. Broadcast only to sell surplus singles to highest bidder. If a rival opens with a strong cash offer for my single, take it.
+    - CASH: Keep ~$150 reserve for rent. Convert idle cash to properties at list. Don't hoard cash past mid-game — score needs properties or set bonuses.
+    - TIMING: Late game, prioritize converting properties to cash at premium if I can't complete a set.
+
+  Agent C -> v004 (255 words)
+    change: I cut the overpaying-for-railroads trap (v003's losses came from buying Reading back above list) and stopped over-negotiating; I'll buy railroads only at/below list, sell into strong cash offers, and hold a bigger buffer so I never get outbid on cheap flips.
+    Score = cash + list price + set bonuses. Cash and liquid flips win; stranded properties are traps.
+    
+    BUY: Buy unowned property you land on if cash after purchase ≥ $200. Always buy railroads at list ($200) and cheap properties—they are resale chips. Never pay above list for a railroad or single property unless it completes my set.
+    
+    TRADES — SELLING (main engine): Accept any cash offer above list for a property I don't need for a set—especially railroads and cheap properties. A $50-$150 flip per property beats holding. Sell set pieces to rivals needing them only for cash ≥ list + set bonus. Accept large cash offers even if it slightly helps a rival; cash is worth more than a stranded asset.
+    
+    TRADES — BUYING: Pay at most list for a single non-set property. For a set-completing piece, pay up to list + 40% of set bonus, but only once. Make ONE concrete targeted offer; if refused, walk and don't retry that piece. Never chase a railroad above list—there's always another chance.
+    
+    OFFERS: Target one player with a specific give/get. Prefer selling for cash over buying. Don't broadcast. When a rival broadcasts a cash offer for my property, jump in and accept if it's above list.
+    
+    ACCEPT: Accept any deal with positive score change that doesn't complete a rival's set. Walk away from deals completing a rival's set unless cash ≥ set bonus + list.
+    
+    ENDGAME: Dump properties for cash if I can't complete a set. Protect the lead; don't overpay. Keep ~$200 buffer.
+
+=== Generation 4  (versions: A v004, B v004, C v004, D v004)
+  game 02 (order CDAB)    161s  winner Agent B  deals 5  scores C 1676 D 1464 A 1460 B 1840  tokens 213,476
+  game 03 (order DABC)    167s  winner Agent C  deals 4  scores D 1681 A 1712 B 1665 C 2082  tokens 221,435
+  game 00 (order ABCD)    168s  winner Agent A  deals 3  scores A 1865 B 1795 C 1570 D 1610  tokens 218,555
+  game 01 (order BCDA)    191s  winner Agent C  deals 6  scores B 1746 C 1748 D 1638 A 1680  tokens 255,919
+  -- generation 4: 4 games in 191s
+  lineage    ver   score  rank  wins  deals   trade  bad  premium    tokens
+  Agent A   v004    1679  2.50     1      9     +15    5    1.57x   220,619
+  Agent B   v004    1762  2.25     1      8     +61    2    1.28x   246,576
+  Agent C   v004    1769  2.00     2      8     +20    2    1.64x   208,723
+  Agent D   v004    1598  3.25     0     11     -19    7    1.45x   233,467
+
+Done. Everything is in <project>/runs/20261211_121737_pilot
+  metrics: <project>/runs/20261211_121737_pilot/metrics.csv

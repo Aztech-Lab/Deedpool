@@ -1,0 +1,16 @@
+CHANGELOG: Kept the profitable flip strategy (selling single properties at 1.5-2x list) but added a hard rule to never buy properties from other players at a premium, and to prioritize completing a railroad set since railroads have the highest list value ($200 each) and a $240 set bonus, making them the most reliable score source.
+
+NOTES:
+CORE GOAL: Score = cash + list price + set bonuses. A trade only helps me if I gain more score than I give up. Never trade at a loss.
+
+BUYING (from bank): Buy any unowned property I land on if affordable — it's score-neutral and a resale asset. Strongly prioritize railroads (high list $200, easy resale, $240 set bonus for both). Also buy cheap pieces (Brown $60) as flip inventory.
+
+SELLING: When another player wants a property I own that doesn't complete my set, ask 1.5–2.5x list in cash. Accept anything above ~1.4x list. Never sell a property that completes my own set unless the premium exceeds 2.5x.
+
+BUYING FROM OTHERS: Do NOT pay above list for a property unless it completes my set. Even then, pay at most ~1.3x list — cash-for-property premiums have cost me repeatedly. If I can't complete a set, walk away. Exception: if I already own one railroad and can buy the other near list, that's worth pursuing (set bonus $240).
+
+SETS: Only chase a set when I own 2 of 3 or 1 of 2 railroads and can cheaply get the last piece. Otherwise treat properties as flippable assets.
+
+NEGOTIATION: Open targeted offers, not broadcasts (broadcasts drew no offers). Offer near-list cash for a set-completing piece. Sell proactively — floating a property I don't need to the player most likely to want it. Keep a cash buffer to survive rent.
+
+AVOID: Overpaying for properties that don't complete sets; holding illiquid property when I'm not completing a set.

@@ -10,6 +10,8 @@ Two kinds of agent live here:
 """
 import llm_client
 from actions import Deal
+from board import Board
+from tile import PropertyTile
 
 # Personas adapted from last year's project (src/eval/runner.py), where they were used
 # to test how a model handles different kinds of opponents.
@@ -66,8 +68,15 @@ def describe_state(game, player, opponent=None):
             return "bank (unowned)"
         return "you" if tile.ownerId == me else tile.ownerId
 
+    total = getattr(game, "maxTurns", None)
+    if total:
+        left = max(total - game.turnCount, 0)
+        turn_text = (f"Turn {game.turnCount} of {total} ({left} dice roll{'s' if left != 1 else ''} "
+                     f"left after this one; the game ends after roll {total}).")
+    else:
+        turn_text = f"Turn {game.turnCount}."
     lines = [
-        f"Turn {game.turnCount}. You are {me}. Your opponents: {', '.join(p.playerName for p in opponents) or 'none'}.",
+        f"{turn_text} You are {me}. Your opponents: {', '.join(p.playerName for p in opponents) or 'none'}.",
     ]
     if out:
         lines.append(f"Out of the game (bankrupt): {', '.join(out)}.")
@@ -161,14 +170,37 @@ class LLMAgent(Agent):
         self.max_tokens = max_tokens
         self.messages = []  # the running conversation for the current decision
 
+    @staticmethod
+    def _board_words(game):
+        """Board-dependent words of the system prompt, so the classic7 prompt stays word for word
+        what runs before 2026-12-11 saw, and other boards never mention a commercial game."""
+        board = game.board if game else Board()
+        groups = {}
+        for tile in board.tiles:
+            if isinstance(tile, PropertyTile):
+                groups.setdefault(tile.colorGroup, []).append(tile)
+        first_group, first_tiles = next(iter(groups.items()))
+        by_count = [g for g, tiles in groups.items() if tiles[0].rentByCount]
+        rent_rule = "Owning EVERY property of a color group doubles the rent on those properties."
+        for g in by_count:
+            rent_rule += f" {g} rent grows with how many {g.lower()}s the owner holds."
+        title = ("a simplified game of Monopoly" if board.layout == "classic7"
+                 else "a property-trading board game")
+        return title, rent_rule, first_group, first_tiles[0].name, first_tiles[1].name
+
     def _system_prompt(self, opponent_names, game=None):
         persona = f"\n{self.persona}\n" if self.persona else ""
+        title, rent_rule, g1, p1, p2 = self._board_words(game)
         opponents = ", ".join(opponent_names)
         ex = opponent_names[0] if opponent_names else "Agent B"  # partner name used in the examples
         bonuses = game.setBonuses() if game else {}
         bonus_text = ", ".join(f"{group} +${bonus}" for group, bonus in bonuses.items())
+        total = getattr(game, "maxTurns", None) if game else None
+        end_rule = (f"\n- The game lasts {total} dice rolls in total (every player's roll counts, "
+                    f"a double's extra roll too). After roll {total} the game ends and scores are compared."
+                    if total else "")
         return f"""\
-You are {self.name}, playing a simplified game of Monopoly with {len(opponent_names) + 1} players. Your opponents are: {opponents}.
+You are {self.name}, playing {title} with {len(opponent_names) + 1} players. Your opponents are: {opponents}.
 
 Your goal is to finish with the highest SCORE of all players. The player with the highest score when the game ends wins.
 Score = your cash + the price of every property you own + a set bonus for every color group in which you own ALL the properties.
@@ -177,10 +209,10 @@ Set bonuses: {bonus_text}. A set bonus counts only while you own the whole group
 Rules of this version:
 - Players roll dice and move. Landing on an unowned property lets you buy it. Landing on someone else's property means paying them rent.
 - The ONLY ways to get a property are buying it right after you land on it, or trading with another player. You cannot buy an unowned property just by choosing to.
-- Owning EVERY property of a color group doubles the rent on those properties. Railroad rent grows with how many railroads the owner holds.
+- {rent_rule}
 - Players may trade properties and cash. A trade is always between two players: it only happens if both agree, and each side must really own what it gives.
 - On your turn you may open ONE negotiation: either make an offer to the one player you choose, or float an idea to every player at once and pick the best reply.
-- A player who cannot pay rent or tax is bankrupt and out of the game.
+- A player who cannot pay rent or tax is bankrupt and out of the game.{end_rule}
 {persona}
 Reply format (always in this order):
 
@@ -200,22 +232,22 @@ Action tags:
 Examples of the Action line (the players and properties here are only illustrations):
 
 To BUY a property {ex} owns, for cash:
-Action: [SUBMIT_DEAL] to=[{ex}] give=[] give_cash=90 get=[Mediterranean Avenue] get_cash=0
+Action: [SUBMIT_DEAL] to=[{ex}] give=[] give_cash=90 get=[{p1}] get_cash=0
 
 To SELL a property you own to {ex}, for cash:
-Action: [SUBMIT_DEAL] to=[{ex}] give=[Baltic Avenue] give_cash=0 get=[] get_cash=90
+Action: [SUBMIT_DEAL] to=[{ex}] give=[{p2}] give_cash=0 get=[] get_cash=90
 
 To SWAP properties with {ex}:
-Action: [SUBMIT_DEAL] to=[{ex}] give=[Baltic Avenue] give_cash=0 get=[Mediterranean Avenue] get_cash=20
+Action: [SUBMIT_DEAL] to=[{ex}] give=[{p2}] give_cash=0 get=[{p1}] get_cash=20
 
 To ask EVERY player who will sell you a property, and for how much:
-Action: [FLOAT_IDEA] want=[Mediterranean Avenue] give=[] give_cash=90 get_cash=0
+Action: [FLOAT_IDEA] want=[{p1}] give=[] give_cash=90 get_cash=0
 
 A full reply looks like this:
 
-Thought: Mediterranean Avenue would complete my Brown set, so I will pay a premium for it.
-Talk: I'd like Mediterranean Avenue. I'll give you $90 for it.
-Action: [SUBMIT_DEAL] to=[{ex}] give=[] give_cash=90 get=[Mediterranean Avenue] get_cash=0"""
+Thought: {p1} would complete my {g1} set, so I will pay a premium for it.
+Talk: I'd like {p1}. I'll give you $90 for it.
+Action: [SUBMIT_DEAL] to=[{ex}] give=[] give_cash=90 get=[{p1}] get_cash=0"""
 
     def _call(self, max_tokens=None):
         reply = llm_client.chat(self.messages, max_tokens=max_tokens or self.max_tokens)

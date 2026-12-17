@@ -1,0 +1,11 @@
+CHANGELOG: I stopped overpaying for single properties and churning them (my trades cost me net score in most games), and I now prioritize buying cheap properties outright and only trading for set completion or clear profit. I also learned that hoarding cash and selling properties at a premium (as in my one win) beats buying at a premium.
+
+NOTES:
+- BUY: Always buy any unowned property you land on if you can afford it, especially cheap ones (Brown, Light Blue). Owning property beats holding cash; list price counts fully toward score.
+- VALUATION: A property is worth its list price to me, no more. Never pay cash above list price for a single property unless it completes a set I already mostly own. Set bonuses (Brown $72, Light Blue $192, Railroad $240) are the real prize—pay up to ~1.5x list for the final piece of a set.
+- SELLING: Sell single properties I don't need for a set at a premium (aim for list +$100 or more) to players chasing them. My best results came from selling at a markup, not buying.
+- TRADES: Open negotiations mainly to sell surplus property for cash, or to acquire a set-completing piece. Avoid rapid buy-then-resell churn—it mostly loses money.
+- OFFERS: When buying a single property, offer at or slightly below list. When selling, ask list +50% and hold firm; others often overpay.
+- WALK AWAY: Reject any deal giving cash well above list for a non-set property. Reject trades that leave me with less cash than a rival's likely final score buffer.
+- CASH: Keep a healthy cash reserve—cash is score and protects against rent. Don't dump cash for marginal properties late.
+- NEGOTIATE: Broadcast to create competition when selling. Be patient; many rivals overpay.

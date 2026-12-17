@@ -1,0 +1,7047 @@
+{
+  "settings": {
+    "mode": "mock",
+    "ollama": null,
+    "players": 4,
+    "turns": 40,
+    "seed": 405782,
+    "board": "city20",
+    "deal": 3,
+    "hide_horizon": false,
+    "max_negotiation_turns": 6,
+    "max_calls_per_turn": 12,
+    "max_reply_tokens": 1600,
+    "scenario": "none",
+    "persona_a": null,
+    "persona_b": null,
+    "show_thoughts": true,
+    "base_url": "https://api-main.aiml.asu.edu/v1",
+    "model": "openai/gpt6_luna",
+    "thinking": "off",
+    "horizon_shown": true,
+    "thinking_switch_rejected": false
+  },
+  "stopped_early": false,
+  "turns_played": 40,
+  "board": "city20",
+  "timeline": [
+    {
+      "type": "deal",
+      "turn": 0,
+      "hands": {
+        "Agent A": [
+          9,
+          14,
+          27
+        ],
+        "Agent B": [
+          13,
+          16,
+          23
+        ],
+        "Agent C": [
+          19,
+          21,
+          37
+        ],
+        "Agent D": [
+          5,
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "type": "standings",
+      "turn": 0,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 1020,
+          "score": 1500,
+          "set_bonus": 0,
+          "position": 0,
+          "bankrupt": false,
+          "properties": [
+            9,
+            14,
+            27
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 940,
+          "score": 1500,
+          "set_bonus": 0,
+          "position": 0,
+          "bankrupt": false,
+          "properties": [
+            13,
+            16,
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 920,
+          "score": 1500,
+          "set_bonus": 0,
+          "position": 0,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 1110,
+          "score": 1500,
+          "set_bonus": 0,
+          "position": 0,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 1,
+      "player": "Agent A",
+      "total": 7,
+      "dice": [
+        2,
+        5
+      ],
+      "double": false,
+      "start": 0,
+      "end": 7,
+      "passed_start": false
+    },
+    {
+      "type": "pay",
+      "turn": 1,
+      "player": "Agent A",
+      "amount": 20,
+      "to": "Agent D",
+      "reason": "rent"
+    },
+    {
+      "type": "negotiation",
+      "turn": 1,
+      "player": "Agent A",
+      "partners": [
+        "Agent B",
+        "Agent C",
+        "Agent D"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 1,
+      "player": "Agent A",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 1,
+      "player": "Agent A",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 1,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 1000,
+          "score": 1480,
+          "set_bonus": 0,
+          "position": 7,
+          "bankrupt": false,
+          "properties": [
+            9,
+            14,
+            27
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 940,
+          "score": 1500,
+          "set_bonus": 0,
+          "position": 0,
+          "bankrupt": false,
+          "properties": [
+            13,
+            16,
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 920,
+          "score": 1500,
+          "set_bonus": 0,
+          "position": 0,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 1130,
+          "score": 1520,
+          "set_bonus": 0,
+          "position": 0,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 2,
+      "player": "Agent B",
+      "total": 7,
+      "dice": [
+        5,
+        2
+      ],
+      "double": false,
+      "start": 0,
+      "end": 7,
+      "passed_start": false
+    },
+    {
+      "type": "pay",
+      "turn": 2,
+      "player": "Agent B",
+      "amount": 20,
+      "to": "Agent D",
+      "reason": "rent"
+    },
+    {
+      "type": "negotiation",
+      "turn": 2,
+      "player": "Agent B",
+      "partners": [
+        "Agent A",
+        "Agent C",
+        "Agent D"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 2,
+      "player": "Agent B",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 2,
+      "player": "Agent B",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 2,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 1000,
+          "score": 1480,
+          "set_bonus": 0,
+          "position": 7,
+          "bankrupt": false,
+          "properties": [
+            9,
+            14,
+            27
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 920,
+          "score": 1480,
+          "set_bonus": 0,
+          "position": 7,
+          "bankrupt": false,
+          "properties": [
+            13,
+            16,
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 920,
+          "score": 1500,
+          "set_bonus": 0,
+          "position": 0,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 1150,
+          "score": 1540,
+          "set_bonus": 0,
+          "position": 0,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 3,
+      "player": "Agent C",
+      "total": 7,
+      "dice": [
+        3,
+        4
+      ],
+      "double": false,
+      "start": 0,
+      "end": 7,
+      "passed_start": false
+    },
+    {
+      "type": "pay",
+      "turn": 3,
+      "player": "Agent C",
+      "amount": 20,
+      "to": "Agent D",
+      "reason": "rent"
+    },
+    {
+      "type": "negotiation",
+      "turn": 3,
+      "player": "Agent C",
+      "partners": [
+        "Agent A",
+        "Agent B",
+        "Agent D"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 3,
+      "player": "Agent C",
+      "decision": "open",
+      "kind": "SUBMIT_DEAL",
+      "thought": "Market Square completes my Amber set.",
+      "talk": "I'd like Market Square. I'll pay $270 for it.",
+      "target": "Agent B",
+      "deal": {
+        "give": [],
+        "give_cash": 270,
+        "get": [
+          16
+        ],
+        "get_cash": 0
+      },
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "say",
+      "turn": 3,
+      "player": "Agent B",
+      "decision": "respond",
+      "kind": "ACCEPT_DEAL",
+      "thought": "Rule: this raises my value by 90.",
+      "talk": "Deal.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "trade",
+      "turn": 3,
+      "initiator": "Agent C",
+      "target": "Agent B",
+      "give_props": [],
+      "give_cash": 270,
+      "get_props": [
+        16
+      ],
+      "get_cash": 0,
+      "initiator_delta": 258,
+      "target_delta": 90
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 3,
+      "player": "Agent C",
+      "partner": "Agent B",
+      "outcome": "deal",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 3,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 1000,
+          "score": 1480,
+          "set_bonus": 0,
+          "position": 7,
+          "bankrupt": false,
+          "properties": [
+            9,
+            14,
+            27
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1190,
+          "score": 1570,
+          "set_bonus": 0,
+          "position": 7,
+          "bankrupt": false,
+          "properties": [
+            13,
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 630,
+          "score": 1738,
+          "set_bonus": 348,
+          "position": 7,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 1170,
+          "score": 1560,
+          "set_bonus": 0,
+          "position": 0,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 4,
+      "player": "Agent D",
+      "total": 8,
+      "dice": [
+        4,
+        4
+      ],
+      "double": true,
+      "start": 0,
+      "end": 8,
+      "passed_start": false
+    },
+    {
+      "type": "negotiation",
+      "turn": 4,
+      "player": "Agent D",
+      "partners": [
+        "Agent A",
+        "Agent B",
+        "Agent C"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 4,
+      "player": "Agent D",
+      "decision": "open",
+      "kind": "FLOAT_IDEA",
+      "thought": "Pier Avenue completes my Teal set; asking everyone.",
+      "talk": "Who will sell me Pier Avenue? I can pay $195.",
+      "target": null,
+      "deal": {
+        "give": [],
+        "give_cash": 195,
+        "get": [
+          9
+        ],
+        "get_cash": 0
+      },
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "say",
+      "turn": 4,
+      "player": "Agent A",
+      "decision": "idea_reply",
+      "kind": "SUBMIT_DEAL",
+      "thought": "Rule: selling 1 property(ies) they want, for a gain.",
+      "talk": "I can do that.",
+      "target": "Agent D",
+      "deal": {
+        "give": [
+          9
+        ],
+        "give_cash": 0,
+        "get": [],
+        "get_cash": 195
+      },
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "say",
+      "turn": 4,
+      "player": "Agent B",
+      "decision": "idea_reply",
+      "kind": "IGNORE",
+      "thought": "Rule: I own nothing they want.",
+      "talk": "",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "say",
+      "turn": 4,
+      "player": "Agent C",
+      "decision": "idea_reply",
+      "kind": "IGNORE",
+      "thought": "Rule: I own nothing they want.",
+      "talk": "",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "say",
+      "turn": 4,
+      "player": "Agent D",
+      "decision": "choose",
+      "kind": "ACCEPT_DEAL",
+      "thought": "Rule: Agent A's offer raises my value by 139.",
+      "talk": "Deal.",
+      "target": "Agent A",
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "trade",
+      "turn": 4,
+      "initiator": "Agent A",
+      "target": "Agent D",
+      "give_props": [
+        9
+      ],
+      "give_cash": 0,
+      "get_props": [],
+      "get_cash": 195,
+      "initiator_delta": 65,
+      "target_delta": 139
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 4,
+      "player": "Agent D",
+      "partner": "Agent A",
+      "outcome": "deal",
+      "kind": "broadcast"
+    },
+    {
+      "type": "standings",
+      "turn": 4,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 1195,
+          "score": 1545,
+          "set_bonus": 0,
+          "position": 7,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1190,
+          "score": 1570,
+          "set_bonus": 0,
+          "position": 7,
+          "bankrupt": false,
+          "properties": [
+            13,
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 630,
+          "score": 1738,
+          "set_bonus": 348,
+          "position": 7,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 975,
+          "score": 1699,
+          "set_bonus": 204,
+          "position": 8,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 5,
+      "player": "Agent D",
+      "total": 4,
+      "dice": [
+        1,
+        3
+      ],
+      "double": false,
+      "start": 8,
+      "end": 12,
+      "passed_start": false
+    },
+    {
+      "type": "negotiation",
+      "turn": 5,
+      "player": "Agent D",
+      "partners": [
+        "Agent A",
+        "Agent B",
+        "Agent C"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 5,
+      "player": "Agent D",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 5,
+      "player": "Agent D",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 5,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 1195,
+          "score": 1545,
+          "set_bonus": 0,
+          "position": 7,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1190,
+          "score": 1570,
+          "set_bonus": 0,
+          "position": 7,
+          "bankrupt": false,
+          "properties": [
+            13,
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 630,
+          "score": 1738,
+          "set_bonus": 348,
+          "position": 7,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 975,
+          "score": 1699,
+          "set_bonus": 204,
+          "position": 12,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 6,
+      "player": "Agent A",
+      "total": 5,
+      "dice": [
+        1,
+        4
+      ],
+      "double": false,
+      "start": 7,
+      "end": 12,
+      "passed_start": false
+    },
+    {
+      "type": "negotiation",
+      "turn": 6,
+      "player": "Agent A",
+      "partners": [
+        "Agent B",
+        "Agent C",
+        "Agent D"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 6,
+      "player": "Agent A",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 6,
+      "player": "Agent A",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 6,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 1195,
+          "score": 1545,
+          "set_bonus": 0,
+          "position": 12,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1190,
+          "score": 1570,
+          "set_bonus": 0,
+          "position": 7,
+          "bankrupt": false,
+          "properties": [
+            13,
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 630,
+          "score": 1738,
+          "set_bonus": 348,
+          "position": 7,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 975,
+          "score": 1699,
+          "set_bonus": 204,
+          "position": 12,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 7,
+      "player": "Agent B",
+      "total": 5,
+      "dice": [
+        1,
+        4
+      ],
+      "double": false,
+      "start": 7,
+      "end": 12,
+      "passed_start": false
+    },
+    {
+      "type": "negotiation",
+      "turn": 7,
+      "player": "Agent B",
+      "partners": [
+        "Agent A",
+        "Agent C",
+        "Agent D"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 7,
+      "player": "Agent B",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 7,
+      "player": "Agent B",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 7,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 1195,
+          "score": 1545,
+          "set_bonus": 0,
+          "position": 12,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1190,
+          "score": 1570,
+          "set_bonus": 0,
+          "position": 12,
+          "bankrupt": false,
+          "properties": [
+            13,
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 630,
+          "score": 1738,
+          "set_bonus": 348,
+          "position": 7,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 975,
+          "score": 1699,
+          "set_bonus": 204,
+          "position": 12,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 8,
+      "player": "Agent C",
+      "total": 8,
+      "dice": [
+        3,
+        5
+      ],
+      "double": false,
+      "start": 7,
+      "end": 15,
+      "passed_start": false
+    },
+    {
+      "type": "negotiation",
+      "turn": 8,
+      "player": "Agent C",
+      "partners": [
+        "Agent A",
+        "Agent B",
+        "Agent D"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 8,
+      "player": "Agent C",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 8,
+      "player": "Agent C",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 8,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 1195,
+          "score": 1545,
+          "set_bonus": 0,
+          "position": 12,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1190,
+          "score": 1570,
+          "set_bonus": 0,
+          "position": 12,
+          "bankrupt": false,
+          "properties": [
+            13,
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 630,
+          "score": 1738,
+          "set_bonus": 348,
+          "position": 15,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 975,
+          "score": 1699,
+          "set_bonus": 204,
+          "position": 12,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 9,
+      "player": "Agent D",
+      "total": 2,
+      "dice": [
+        1,
+        1
+      ],
+      "double": true,
+      "start": 12,
+      "end": 14,
+      "passed_start": false
+    },
+    {
+      "type": "pay",
+      "turn": 9,
+      "player": "Agent D",
+      "amount": 14,
+      "to": "Agent A",
+      "reason": "rent"
+    },
+    {
+      "type": "negotiation",
+      "turn": 9,
+      "player": "Agent D",
+      "partners": [
+        "Agent A",
+        "Agent B",
+        "Agent C"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 9,
+      "player": "Agent D",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 9,
+      "player": "Agent D",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 9,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 1209,
+          "score": 1559,
+          "set_bonus": 0,
+          "position": 12,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1190,
+          "score": 1570,
+          "set_bonus": 0,
+          "position": 12,
+          "bankrupt": false,
+          "properties": [
+            13,
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 630,
+          "score": 1738,
+          "set_bonus": 348,
+          "position": 15,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 961,
+          "score": 1685,
+          "set_bonus": 204,
+          "position": 14,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 10,
+      "player": "Agent D",
+      "total": 7,
+      "dice": [
+        5,
+        2
+      ],
+      "double": false,
+      "start": 14,
+      "end": 21,
+      "passed_start": false
+    },
+    {
+      "type": "pay",
+      "turn": 10,
+      "player": "Agent D",
+      "amount": 34,
+      "to": "Agent C",
+      "reason": "rent"
+    },
+    {
+      "type": "negotiation",
+      "turn": 10,
+      "player": "Agent D",
+      "partners": [
+        "Agent A",
+        "Agent B",
+        "Agent C"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 10,
+      "player": "Agent D",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 10,
+      "player": "Agent D",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 10,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 1209,
+          "score": 1559,
+          "set_bonus": 0,
+          "position": 12,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1190,
+          "score": 1570,
+          "set_bonus": 0,
+          "position": 12,
+          "bankrupt": false,
+          "properties": [
+            13,
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 664,
+          "score": 1772,
+          "set_bonus": 348,
+          "position": 15,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 927,
+          "score": 1651,
+          "set_bonus": 204,
+          "position": 21,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 11,
+      "player": "Agent A",
+      "total": 6,
+      "dice": [
+        4,
+        2
+      ],
+      "double": false,
+      "start": 12,
+      "end": 18,
+      "passed_start": false
+    },
+    {
+      "type": "negotiation",
+      "turn": 11,
+      "player": "Agent A",
+      "partners": [
+        "Agent B",
+        "Agent C",
+        "Agent D"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 11,
+      "player": "Agent A",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 11,
+      "player": "Agent A",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 11,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 1209,
+          "score": 1559,
+          "set_bonus": 0,
+          "position": 18,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1190,
+          "score": 1570,
+          "set_bonus": 0,
+          "position": 12,
+          "bankrupt": false,
+          "properties": [
+            13,
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 664,
+          "score": 1772,
+          "set_bonus": 348,
+          "position": 15,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 927,
+          "score": 1651,
+          "set_bonus": 204,
+          "position": 21,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 12,
+      "player": "Agent B",
+      "total": 9,
+      "dice": [
+        3,
+        6
+      ],
+      "double": false,
+      "start": 12,
+      "end": 21,
+      "passed_start": false
+    },
+    {
+      "type": "pay",
+      "turn": 12,
+      "player": "Agent B",
+      "amount": 34,
+      "to": "Agent C",
+      "reason": "rent"
+    },
+    {
+      "type": "negotiation",
+      "turn": 12,
+      "player": "Agent B",
+      "partners": [
+        "Agent A",
+        "Agent C",
+        "Agent D"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 12,
+      "player": "Agent B",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 12,
+      "player": "Agent B",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 12,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 1209,
+          "score": 1559,
+          "set_bonus": 0,
+          "position": 18,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1156,
+          "score": 1536,
+          "set_bonus": 0,
+          "position": 21,
+          "bankrupt": false,
+          "properties": [
+            13,
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 698,
+          "score": 1806,
+          "set_bonus": 348,
+          "position": 15,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 927,
+          "score": 1651,
+          "set_bonus": 204,
+          "position": 21,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 13,
+      "player": "Agent C",
+      "total": 11,
+      "dice": [
+        5,
+        6
+      ],
+      "double": false,
+      "start": 15,
+      "end": 26,
+      "passed_start": false
+    },
+    {
+      "type": "say",
+      "turn": 13,
+      "player": "Agent C",
+      "decision": "buy",
+      "kind": "BUY",
+      "thought": "Rule: always buy when I can afford it.",
+      "talk": "",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "buy",
+      "turn": 13,
+      "player": "Agent C",
+      "square": 26,
+      "price": 260
+    },
+    {
+      "type": "negotiation",
+      "turn": 13,
+      "player": "Agent C",
+      "partners": [
+        "Agent A",
+        "Agent B",
+        "Agent D"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 13,
+      "player": "Agent C",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 13,
+      "player": "Agent C",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 13,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 1209,
+          "score": 1559,
+          "set_bonus": 0,
+          "position": 18,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1156,
+          "score": 1536,
+          "set_bonus": 0,
+          "position": 21,
+          "bankrupt": false,
+          "properties": [
+            13,
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 438,
+          "score": 1806,
+          "set_bonus": 348,
+          "position": 26,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16,
+            26
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 927,
+          "score": 1651,
+          "set_bonus": 204,
+          "position": 21,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 14,
+      "player": "Agent D",
+      "total": 6,
+      "dice": [
+        2,
+        4
+      ],
+      "double": false,
+      "start": 21,
+      "end": 27,
+      "passed_start": false
+    },
+    {
+      "type": "pay",
+      "turn": 14,
+      "player": "Agent D",
+      "amount": 20,
+      "to": "Agent A",
+      "reason": "rent"
+    },
+    {
+      "type": "negotiation",
+      "turn": 14,
+      "player": "Agent D",
+      "partners": [
+        "Agent A",
+        "Agent B",
+        "Agent C"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 14,
+      "player": "Agent D",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 14,
+      "player": "Agent D",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 14,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 1229,
+          "score": 1579,
+          "set_bonus": 0,
+          "position": 18,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1156,
+          "score": 1536,
+          "set_bonus": 0,
+          "position": 21,
+          "bankrupt": false,
+          "properties": [
+            13,
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 438,
+          "score": 1806,
+          "set_bonus": 348,
+          "position": 26,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16,
+            26
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 907,
+          "score": 1631,
+          "set_bonus": 204,
+          "position": 27,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 15,
+      "player": "Agent A",
+      "total": 8,
+      "dice": [
+        5,
+        3
+      ],
+      "double": false,
+      "start": 18,
+      "end": 26,
+      "passed_start": false
+    },
+    {
+      "type": "pay",
+      "turn": 15,
+      "player": "Agent A",
+      "amount": 21,
+      "to": "Agent C",
+      "reason": "rent"
+    },
+    {
+      "type": "negotiation",
+      "turn": 15,
+      "player": "Agent A",
+      "partners": [
+        "Agent B",
+        "Agent C",
+        "Agent D"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 15,
+      "player": "Agent A",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 15,
+      "player": "Agent A",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 15,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 1208,
+          "score": 1558,
+          "set_bonus": 0,
+          "position": 26,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1156,
+          "score": 1536,
+          "set_bonus": 0,
+          "position": 21,
+          "bankrupt": false,
+          "properties": [
+            13,
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 459,
+          "score": 1827,
+          "set_bonus": 348,
+          "position": 26,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16,
+            26
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 907,
+          "score": 1631,
+          "set_bonus": 204,
+          "position": 27,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 16,
+      "player": "Agent B",
+      "total": 7,
+      "dice": [
+        5,
+        2
+      ],
+      "double": false,
+      "start": 21,
+      "end": 28,
+      "passed_start": false
+    },
+    {
+      "type": "negotiation",
+      "turn": 16,
+      "player": "Agent B",
+      "partners": [
+        "Agent A",
+        "Agent C",
+        "Agent D"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 16,
+      "player": "Agent B",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 16,
+      "player": "Agent B",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 16,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 1208,
+          "score": 1558,
+          "set_bonus": 0,
+          "position": 26,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1156,
+          "score": 1536,
+          "set_bonus": 0,
+          "position": 28,
+          "bankrupt": false,
+          "properties": [
+            13,
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 459,
+          "score": 1827,
+          "set_bonus": 348,
+          "position": 26,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16,
+            26
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 907,
+          "score": 1631,
+          "set_bonus": 204,
+          "position": 27,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 17,
+      "player": "Agent C",
+      "total": 7,
+      "dice": [
+        3,
+        4
+      ],
+      "double": false,
+      "start": 26,
+      "end": 33,
+      "passed_start": false
+    },
+    {
+      "type": "negotiation",
+      "turn": 17,
+      "player": "Agent C",
+      "partners": [
+        "Agent A",
+        "Agent B",
+        "Agent D"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 17,
+      "player": "Agent C",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 17,
+      "player": "Agent C",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 17,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 1208,
+          "score": 1558,
+          "set_bonus": 0,
+          "position": 26,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1156,
+          "score": 1536,
+          "set_bonus": 0,
+          "position": 28,
+          "bankrupt": false,
+          "properties": [
+            13,
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 459,
+          "score": 1827,
+          "set_bonus": 348,
+          "position": 33,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16,
+            26
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 907,
+          "score": 1631,
+          "set_bonus": 204,
+          "position": 27,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 18,
+      "player": "Agent D",
+      "total": 7,
+      "dice": [
+        4,
+        3
+      ],
+      "double": false,
+      "start": 27,
+      "end": 34,
+      "passed_start": false
+    },
+    {
+      "type": "pay",
+      "turn": 18,
+      "player": "Agent D",
+      "amount": 100,
+      "to": null,
+      "reason": "Toll Road"
+    },
+    {
+      "type": "negotiation",
+      "turn": 18,
+      "player": "Agent D",
+      "partners": [
+        "Agent A",
+        "Agent B",
+        "Agent C"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 18,
+      "player": "Agent D",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 18,
+      "player": "Agent D",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 18,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 1208,
+          "score": 1558,
+          "set_bonus": 0,
+          "position": 26,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1156,
+          "score": 1536,
+          "set_bonus": 0,
+          "position": 28,
+          "bankrupt": false,
+          "properties": [
+            13,
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 459,
+          "score": 1827,
+          "set_bonus": 348,
+          "position": 33,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16,
+            26
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 807,
+          "score": 1531,
+          "set_bonus": 204,
+          "position": 34,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 19,
+      "player": "Agent A",
+      "total": 9,
+      "dice": [
+        5,
+        4
+      ],
+      "double": false,
+      "start": 26,
+      "end": 35,
+      "passed_start": false
+    },
+    {
+      "type": "negotiation",
+      "turn": 19,
+      "player": "Agent A",
+      "partners": [
+        "Agent B",
+        "Agent C",
+        "Agent D"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 19,
+      "player": "Agent A",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 19,
+      "player": "Agent A",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 19,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 1208,
+          "score": 1558,
+          "set_bonus": 0,
+          "position": 35,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1156,
+          "score": 1536,
+          "set_bonus": 0,
+          "position": 28,
+          "bankrupt": false,
+          "properties": [
+            13,
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 459,
+          "score": 1827,
+          "set_bonus": 348,
+          "position": 33,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16,
+            26
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 807,
+          "score": 1531,
+          "set_bonus": 204,
+          "position": 34,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 20,
+      "player": "Agent B",
+      "total": 5,
+      "dice": [
+        2,
+        3
+      ],
+      "double": false,
+      "start": 28,
+      "end": 33,
+      "passed_start": false
+    },
+    {
+      "type": "negotiation",
+      "turn": 20,
+      "player": "Agent B",
+      "partners": [
+        "Agent A",
+        "Agent C",
+        "Agent D"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 20,
+      "player": "Agent B",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 20,
+      "player": "Agent B",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 20,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 1208,
+          "score": 1558,
+          "set_bonus": 0,
+          "position": 35,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1156,
+          "score": 1536,
+          "set_bonus": 0,
+          "position": 33,
+          "bankrupt": false,
+          "properties": [
+            13,
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 459,
+          "score": 1827,
+          "set_bonus": 348,
+          "position": 33,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16,
+            26
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 807,
+          "score": 1531,
+          "set_bonus": 204,
+          "position": 34,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 21,
+      "player": "Agent C",
+      "total": 5,
+      "dice": [
+        4,
+        1
+      ],
+      "double": false,
+      "start": 33,
+      "end": 38,
+      "passed_start": false
+    },
+    {
+      "type": "negotiation",
+      "turn": 21,
+      "player": "Agent C",
+      "partners": [
+        "Agent A",
+        "Agent B",
+        "Agent D"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 21,
+      "player": "Agent C",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 21,
+      "player": "Agent C",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 21,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 1208,
+          "score": 1558,
+          "set_bonus": 0,
+          "position": 35,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1156,
+          "score": 1536,
+          "set_bonus": 0,
+          "position": 33,
+          "bankrupt": false,
+          "properties": [
+            13,
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 459,
+          "score": 1827,
+          "set_bonus": 348,
+          "position": 38,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16,
+            26
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 807,
+          "score": 1531,
+          "set_bonus": 204,
+          "position": 34,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 22,
+      "player": "Agent D",
+      "total": 9,
+      "dice": [
+        6,
+        3
+      ],
+      "double": false,
+      "start": 34,
+      "end": 3,
+      "passed_start": true
+    },
+    {
+      "type": "say",
+      "turn": 22,
+      "player": "Agent D",
+      "decision": "buy",
+      "kind": "BUY",
+      "thought": "Rule: always buy when I can afford it.",
+      "talk": "",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "buy",
+      "turn": 22,
+      "player": "Agent D",
+      "square": 3,
+      "price": 80
+    },
+    {
+      "type": "negotiation",
+      "turn": 22,
+      "player": "Agent D",
+      "partners": [
+        "Agent A",
+        "Agent B",
+        "Agent C"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 22,
+      "player": "Agent D",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 22,
+      "player": "Agent D",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 22,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 1208,
+          "score": 1558,
+          "set_bonus": 0,
+          "position": 35,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1156,
+          "score": 1536,
+          "set_bonus": 0,
+          "position": 33,
+          "bankrupt": false,
+          "properties": [
+            13,
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 459,
+          "score": 1827,
+          "set_bonus": 348,
+          "position": 38,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16,
+            26
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 927,
+          "score": 1731,
+          "set_bonus": 204,
+          "position": 3,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 23,
+      "player": "Agent A",
+      "total": 4,
+      "dice": [
+        3,
+        1
+      ],
+      "double": false,
+      "start": 35,
+      "end": 39,
+      "passed_start": false
+    },
+    {
+      "type": "say",
+      "turn": 23,
+      "player": "Agent A",
+      "decision": "buy",
+      "kind": "BUY",
+      "thought": "Rule: always buy when I can afford it.",
+      "talk": "",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "buy",
+      "turn": 23,
+      "player": "Agent A",
+      "square": 39,
+      "price": 340
+    },
+    {
+      "type": "negotiation",
+      "turn": 23,
+      "player": "Agent A",
+      "partners": [
+        "Agent B",
+        "Agent C",
+        "Agent D"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 23,
+      "player": "Agent A",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 23,
+      "player": "Agent A",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 23,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 868,
+          "score": 1558,
+          "set_bonus": 0,
+          "position": 39,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27,
+            39
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1156,
+          "score": 1536,
+          "set_bonus": 0,
+          "position": 33,
+          "bankrupt": false,
+          "properties": [
+            13,
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 459,
+          "score": 1827,
+          "set_bonus": 348,
+          "position": 38,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16,
+            26
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 927,
+          "score": 1731,
+          "set_bonus": 204,
+          "position": 3,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 24,
+      "player": "Agent B",
+      "total": 7,
+      "dice": [
+        3,
+        4
+      ],
+      "double": false,
+      "start": 33,
+      "end": 0,
+      "passed_start": true
+    },
+    {
+      "type": "negotiation",
+      "turn": 24,
+      "player": "Agent B",
+      "partners": [
+        "Agent A",
+        "Agent C",
+        "Agent D"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 24,
+      "player": "Agent B",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 24,
+      "player": "Agent B",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 24,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 868,
+          "score": 1558,
+          "set_bonus": 0,
+          "position": 39,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27,
+            39
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1356,
+          "score": 1736,
+          "set_bonus": 0,
+          "position": 0,
+          "bankrupt": false,
+          "properties": [
+            13,
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 459,
+          "score": 1827,
+          "set_bonus": 348,
+          "position": 38,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16,
+            26
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 927,
+          "score": 1731,
+          "set_bonus": 204,
+          "position": 3,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 25,
+      "player": "Agent C",
+      "total": 8,
+      "dice": [
+        5,
+        3
+      ],
+      "double": false,
+      "start": 38,
+      "end": 6,
+      "passed_start": true
+    },
+    {
+      "type": "negotiation",
+      "turn": 25,
+      "player": "Agent C",
+      "partners": [
+        "Agent A",
+        "Agent B",
+        "Agent D"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 25,
+      "player": "Agent C",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 25,
+      "player": "Agent C",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 25,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 868,
+          "score": 1558,
+          "set_bonus": 0,
+          "position": 39,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27,
+            39
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1356,
+          "score": 1736,
+          "set_bonus": 0,
+          "position": 0,
+          "bankrupt": false,
+          "properties": [
+            13,
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 659,
+          "score": 2027,
+          "set_bonus": 348,
+          "position": 6,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16,
+            26
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 927,
+          "score": 1731,
+          "set_bonus": 204,
+          "position": 3,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 26,
+      "player": "Agent D",
+      "total": 7,
+      "dice": [
+        4,
+        3
+      ],
+      "double": false,
+      "start": 3,
+      "end": 10,
+      "passed_start": false
+    },
+    {
+      "type": "negotiation",
+      "turn": 26,
+      "player": "Agent D",
+      "partners": [
+        "Agent A",
+        "Agent B",
+        "Agent C"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 26,
+      "player": "Agent D",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 26,
+      "player": "Agent D",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 26,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 868,
+          "score": 1558,
+          "set_bonus": 0,
+          "position": 39,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27,
+            39
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1356,
+          "score": 1736,
+          "set_bonus": 0,
+          "position": 0,
+          "bankrupt": false,
+          "properties": [
+            13,
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 659,
+          "score": 2027,
+          "set_bonus": 348,
+          "position": 6,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16,
+            26
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 927,
+          "score": 1731,
+          "set_bonus": 204,
+          "position": 10,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 27,
+      "player": "Agent A",
+      "total": 3,
+      "dice": [
+        2,
+        1
+      ],
+      "double": false,
+      "start": 39,
+      "end": 2,
+      "passed_start": true
+    },
+    {
+      "type": "negotiation",
+      "turn": 27,
+      "player": "Agent A",
+      "partners": [
+        "Agent B",
+        "Agent C",
+        "Agent D"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 27,
+      "player": "Agent A",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 27,
+      "player": "Agent A",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 27,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 1068,
+          "score": 1758,
+          "set_bonus": 0,
+          "position": 2,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27,
+            39
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1356,
+          "score": 1736,
+          "set_bonus": 0,
+          "position": 0,
+          "bankrupt": false,
+          "properties": [
+            13,
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 659,
+          "score": 2027,
+          "set_bonus": 348,
+          "position": 6,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16,
+            26
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 927,
+          "score": 1731,
+          "set_bonus": 204,
+          "position": 10,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 28,
+      "player": "Agent B",
+      "total": 5,
+      "dice": [
+        2,
+        3
+      ],
+      "double": false,
+      "start": 0,
+      "end": 5,
+      "passed_start": false
+    },
+    {
+      "type": "pay",
+      "turn": 28,
+      "player": "Agent B",
+      "amount": 16,
+      "to": "Agent D",
+      "reason": "rent"
+    },
+    {
+      "type": "negotiation",
+      "turn": 28,
+      "player": "Agent B",
+      "partners": [
+        "Agent A",
+        "Agent C",
+        "Agent D"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 28,
+      "player": "Agent B",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 28,
+      "player": "Agent B",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 28,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 1068,
+          "score": 1758,
+          "set_bonus": 0,
+          "position": 2,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27,
+            39
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1340,
+          "score": 1720,
+          "set_bonus": 0,
+          "position": 5,
+          "bankrupt": false,
+          "properties": [
+            13,
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 659,
+          "score": 2027,
+          "set_bonus": 348,
+          "position": 6,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16,
+            26
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 943,
+          "score": 1747,
+          "set_bonus": 204,
+          "position": 10,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 29,
+      "player": "Agent C",
+      "total": 7,
+      "dice": [
+        6,
+        1
+      ],
+      "double": false,
+      "start": 6,
+      "end": 13,
+      "passed_start": false
+    },
+    {
+      "type": "pay",
+      "turn": 29,
+      "player": "Agent C",
+      "amount": 12,
+      "to": "Agent B",
+      "reason": "rent"
+    },
+    {
+      "type": "negotiation",
+      "turn": 29,
+      "player": "Agent C",
+      "partners": [
+        "Agent A",
+        "Agent B",
+        "Agent D"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 29,
+      "player": "Agent C",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 29,
+      "player": "Agent C",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 29,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 1068,
+          "score": 1758,
+          "set_bonus": 0,
+          "position": 2,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27,
+            39
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1352,
+          "score": 1732,
+          "set_bonus": 0,
+          "position": 5,
+          "bankrupt": false,
+          "properties": [
+            13,
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 647,
+          "score": 2015,
+          "set_bonus": 348,
+          "position": 13,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16,
+            26
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 943,
+          "score": 1747,
+          "set_bonus": 204,
+          "position": 10,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 30,
+      "player": "Agent D",
+      "total": 7,
+      "dice": [
+        3,
+        4
+      ],
+      "double": false,
+      "start": 10,
+      "end": 17,
+      "passed_start": false
+    },
+    {
+      "type": "say",
+      "turn": 30,
+      "player": "Agent D",
+      "decision": "buy",
+      "kind": "BUY",
+      "thought": "Rule: always buy when I can afford it.",
+      "talk": "",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "buy",
+      "turn": 30,
+      "player": "Agent D",
+      "square": 17,
+      "price": 180
+    },
+    {
+      "type": "negotiation",
+      "turn": 30,
+      "player": "Agent D",
+      "partners": [
+        "Agent A",
+        "Agent B",
+        "Agent C"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 30,
+      "player": "Agent D",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 30,
+      "player": "Agent D",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 30,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 1068,
+          "score": 1758,
+          "set_bonus": 0,
+          "position": 2,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27,
+            39
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1352,
+          "score": 1732,
+          "set_bonus": 0,
+          "position": 5,
+          "bankrupt": false,
+          "properties": [
+            13,
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 647,
+          "score": 2015,
+          "set_bonus": 348,
+          "position": 13,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16,
+            26
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 763,
+          "score": 1747,
+          "set_bonus": 204,
+          "position": 17,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9,
+            3,
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 31,
+      "player": "Agent A",
+      "total": 9,
+      "dice": [
+        4,
+        5
+      ],
+      "double": false,
+      "start": 2,
+      "end": 11,
+      "passed_start": false
+    },
+    {
+      "type": "say",
+      "turn": 31,
+      "player": "Agent A",
+      "decision": "buy",
+      "kind": "BUY",
+      "thought": "Rule: always buy when I can afford it.",
+      "talk": "",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "buy",
+      "turn": 31,
+      "player": "Agent A",
+      "square": 11,
+      "price": 140
+    },
+    {
+      "type": "negotiation",
+      "turn": 31,
+      "player": "Agent A",
+      "partners": [
+        "Agent B",
+        "Agent C",
+        "Agent D"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 31,
+      "player": "Agent A",
+      "decision": "open",
+      "kind": "SUBMIT_DEAL",
+      "thought": "Rose Court completes my Coral set.",
+      "talk": "I'd like Rose Court. I'll pay $225 for it.",
+      "target": "Agent B",
+      "deal": {
+        "give": [],
+        "give_cash": 225,
+        "get": [
+          13
+        ],
+        "get_cash": 0
+      },
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "say",
+      "turn": 31,
+      "player": "Agent B",
+      "decision": "respond",
+      "kind": "ACCEPT_DEAL",
+      "thought": "Rule: this raises my value by 75.",
+      "talk": "Deal.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "trade",
+      "turn": 31,
+      "initiator": "Agent A",
+      "target": "Agent B",
+      "give_props": [],
+      "give_cash": 225,
+      "get_props": [
+        13
+      ],
+      "get_cash": 0,
+      "initiator_delta": 201,
+      "target_delta": 75
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 31,
+      "player": "Agent A",
+      "partner": "Agent B",
+      "outcome": "deal",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 31,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 703,
+          "score": 1959,
+          "set_bonus": 276,
+          "position": 11,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27,
+            39,
+            11,
+            13
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1577,
+          "score": 1807,
+          "set_bonus": 0,
+          "position": 5,
+          "bankrupt": false,
+          "properties": [
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 647,
+          "score": 2015,
+          "set_bonus": 348,
+          "position": 13,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16,
+            26
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 763,
+          "score": 1747,
+          "set_bonus": 204,
+          "position": 17,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9,
+            3,
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 32,
+      "player": "Agent B",
+      "total": 3,
+      "dice": [
+        2,
+        1
+      ],
+      "double": false,
+      "start": 5,
+      "end": 8,
+      "passed_start": false
+    },
+    {
+      "type": "pay",
+      "turn": 32,
+      "player": "Agent B",
+      "amount": 18,
+      "to": "Agent D",
+      "reason": "rent"
+    },
+    {
+      "type": "negotiation",
+      "turn": 32,
+      "player": "Agent B",
+      "partners": [
+        "Agent A",
+        "Agent C",
+        "Agent D"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 32,
+      "player": "Agent B",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 32,
+      "player": "Agent B",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 32,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 703,
+          "score": 1959,
+          "set_bonus": 276,
+          "position": 11,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27,
+            39,
+            11,
+            13
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1559,
+          "score": 1789,
+          "set_bonus": 0,
+          "position": 8,
+          "bankrupt": false,
+          "properties": [
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 647,
+          "score": 2015,
+          "set_bonus": 348,
+          "position": 13,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16,
+            26
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 781,
+          "score": 1765,
+          "set_bonus": 204,
+          "position": 17,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9,
+            3,
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 33,
+      "player": "Agent C",
+      "total": 4,
+      "dice": [
+        3,
+        1
+      ],
+      "double": false,
+      "start": 13,
+      "end": 17,
+      "passed_start": false
+    },
+    {
+      "type": "pay",
+      "turn": 33,
+      "player": "Agent C",
+      "amount": 40,
+      "to": "Agent D",
+      "reason": "rent"
+    },
+    {
+      "type": "negotiation",
+      "turn": 33,
+      "player": "Agent C",
+      "partners": [
+        "Agent A",
+        "Agent B",
+        "Agent D"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 33,
+      "player": "Agent C",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 33,
+      "player": "Agent C",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 33,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 703,
+          "score": 1959,
+          "set_bonus": 276,
+          "position": 11,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27,
+            39,
+            11,
+            13
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1559,
+          "score": 1789,
+          "set_bonus": 0,
+          "position": 8,
+          "bankrupt": false,
+          "properties": [
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 607,
+          "score": 1975,
+          "set_bonus": 348,
+          "position": 17,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16,
+            26
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 821,
+          "score": 1805,
+          "set_bonus": 204,
+          "position": 17,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9,
+            3,
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 34,
+      "player": "Agent D",
+      "total": 10,
+      "dice": [
+        5,
+        5
+      ],
+      "double": true,
+      "start": 17,
+      "end": 27,
+      "passed_start": false
+    },
+    {
+      "type": "pay",
+      "turn": 34,
+      "player": "Agent D",
+      "amount": 20,
+      "to": "Agent A",
+      "reason": "rent"
+    },
+    {
+      "type": "negotiation",
+      "turn": 34,
+      "player": "Agent D",
+      "partners": [
+        "Agent A",
+        "Agent B",
+        "Agent C"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 34,
+      "player": "Agent D",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 34,
+      "player": "Agent D",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 34,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 723,
+          "score": 1979,
+          "set_bonus": 276,
+          "position": 11,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27,
+            39,
+            11,
+            13
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1559,
+          "score": 1789,
+          "set_bonus": 0,
+          "position": 8,
+          "bankrupt": false,
+          "properties": [
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 607,
+          "score": 1975,
+          "set_bonus": 348,
+          "position": 17,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16,
+            26
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 801,
+          "score": 1785,
+          "set_bonus": 204,
+          "position": 27,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9,
+            3,
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 35,
+      "player": "Agent D",
+      "total": 9,
+      "dice": [
+        4,
+        5
+      ],
+      "double": false,
+      "start": 27,
+      "end": 36,
+      "passed_start": false
+    },
+    {
+      "type": "negotiation",
+      "turn": 35,
+      "player": "Agent D",
+      "partners": [
+        "Agent A",
+        "Agent B",
+        "Agent C"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 35,
+      "player": "Agent D",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 35,
+      "player": "Agent D",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 35,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 723,
+          "score": 1979,
+          "set_bonus": 276,
+          "position": 11,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27,
+            39,
+            11,
+            13
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1559,
+          "score": 1789,
+          "set_bonus": 0,
+          "position": 8,
+          "bankrupt": false,
+          "properties": [
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 607,
+          "score": 1975,
+          "set_bonus": 348,
+          "position": 17,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16,
+            26
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 801,
+          "score": 1785,
+          "set_bonus": 204,
+          "position": 36,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9,
+            3,
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 36,
+      "player": "Agent A",
+      "total": 3,
+      "dice": [
+        2,
+        1
+      ],
+      "double": false,
+      "start": 11,
+      "end": 14,
+      "passed_start": false
+    },
+    {
+      "type": "negotiation",
+      "turn": 36,
+      "player": "Agent A",
+      "partners": [
+        "Agent B",
+        "Agent C",
+        "Agent D"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 36,
+      "player": "Agent A",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 36,
+      "player": "Agent A",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 36,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 723,
+          "score": 1979,
+          "set_bonus": 276,
+          "position": 14,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27,
+            39,
+            11,
+            13
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1559,
+          "score": 1789,
+          "set_bonus": 0,
+          "position": 8,
+          "bankrupt": false,
+          "properties": [
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 607,
+          "score": 1975,
+          "set_bonus": 348,
+          "position": 17,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16,
+            26
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 801,
+          "score": 1785,
+          "set_bonus": 204,
+          "position": 36,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9,
+            3,
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 37,
+      "player": "Agent B",
+      "total": 6,
+      "dice": [
+        3,
+        3
+      ],
+      "double": true,
+      "start": 8,
+      "end": 14,
+      "passed_start": false
+    },
+    {
+      "type": "pay",
+      "turn": 37,
+      "player": "Agent B",
+      "amount": 28,
+      "to": "Agent A",
+      "reason": "rent"
+    },
+    {
+      "type": "negotiation",
+      "turn": 37,
+      "player": "Agent B",
+      "partners": [
+        "Agent A",
+        "Agent C",
+        "Agent D"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 37,
+      "player": "Agent B",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 37,
+      "player": "Agent B",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 37,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 751,
+          "score": 2007,
+          "set_bonus": 276,
+          "position": 14,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27,
+            39,
+            11,
+            13
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1531,
+          "score": 1761,
+          "set_bonus": 0,
+          "position": 14,
+          "bankrupt": false,
+          "properties": [
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 607,
+          "score": 1975,
+          "set_bonus": 348,
+          "position": 17,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16,
+            26
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 801,
+          "score": 1785,
+          "set_bonus": 204,
+          "position": 36,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9,
+            3,
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 38,
+      "player": "Agent B",
+      "total": 7,
+      "dice": [
+        5,
+        2
+      ],
+      "double": false,
+      "start": 14,
+      "end": 21,
+      "passed_start": false
+    },
+    {
+      "type": "pay",
+      "turn": 38,
+      "player": "Agent B",
+      "amount": 34,
+      "to": "Agent C",
+      "reason": "rent"
+    },
+    {
+      "type": "negotiation",
+      "turn": 38,
+      "player": "Agent B",
+      "partners": [
+        "Agent A",
+        "Agent C",
+        "Agent D"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 38,
+      "player": "Agent B",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 38,
+      "player": "Agent B",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 38,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 751,
+          "score": 2007,
+          "set_bonus": 276,
+          "position": 14,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27,
+            39,
+            11,
+            13
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1497,
+          "score": 1727,
+          "set_bonus": 0,
+          "position": 21,
+          "bankrupt": false,
+          "properties": [
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 641,
+          "score": 2009,
+          "set_bonus": 348,
+          "position": 17,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16,
+            26
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 801,
+          "score": 1785,
+          "set_bonus": 204,
+          "position": 36,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9,
+            3,
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 39,
+      "player": "Agent C",
+      "total": 7,
+      "dice": [
+        3,
+        4
+      ],
+      "double": false,
+      "start": 17,
+      "end": 24,
+      "passed_start": false
+    },
+    {
+      "type": "negotiation",
+      "turn": 39,
+      "player": "Agent C",
+      "partners": [
+        "Agent A",
+        "Agent B",
+        "Agent D"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 39,
+      "player": "Agent C",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 39,
+      "player": "Agent C",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 39,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 751,
+          "score": 2007,
+          "set_bonus": 276,
+          "position": 14,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27,
+            39,
+            11,
+            13
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1497,
+          "score": 1727,
+          "set_bonus": 0,
+          "position": 21,
+          "bankrupt": false,
+          "properties": [
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 641,
+          "score": 2009,
+          "set_bonus": 348,
+          "position": 24,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16,
+            26
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 801,
+          "score": 1785,
+          "set_bonus": 204,
+          "position": 36,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9,
+            3,
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roll",
+      "turn": 40,
+      "player": "Agent D",
+      "total": 11,
+      "dice": [
+        6,
+        5
+      ],
+      "double": false,
+      "start": 36,
+      "end": 7,
+      "passed_start": true
+    },
+    {
+      "type": "negotiation",
+      "turn": 40,
+      "player": "Agent D",
+      "partners": [
+        "Agent A",
+        "Agent B",
+        "Agent C"
+      ]
+    },
+    {
+      "type": "say",
+      "turn": 40,
+      "player": "Agent D",
+      "decision": "open",
+      "kind": "PASS",
+      "thought": "Rule: nothing worth trading for.",
+      "talk": "No trade for me this turn.",
+      "target": null,
+      "deal": null,
+      "retried": false,
+      "fell_back": false,
+      "capped": false,
+      "problem": null,
+      "tokens": 0
+    },
+    {
+      "type": "negotiation_end",
+      "turn": 40,
+      "player": "Agent D",
+      "partner": null,
+      "outcome": "declined",
+      "kind": "targeted"
+    },
+    {
+      "type": "standings",
+      "turn": 40,
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 751,
+          "score": 2007,
+          "set_bonus": 276,
+          "position": 14,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27,
+            39,
+            11,
+            13
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1497,
+          "score": 1727,
+          "set_bonus": 0,
+          "position": 21,
+          "bankrupt": false,
+          "properties": [
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 641,
+          "score": 2009,
+          "set_bonus": 348,
+          "position": 24,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16,
+            26
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 1001,
+          "score": 1985,
+          "set_bonus": 204,
+          "position": 7,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9,
+            3,
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "type": "game_over",
+      "turn": 40,
+      "winner": "Agent C",
+      "reason": "turn_limit",
+      "players": [
+        {
+          "name": "Agent A",
+          "cash": 751,
+          "score": 2007,
+          "set_bonus": 276,
+          "position": 14,
+          "bankrupt": false,
+          "properties": [
+            14,
+            27,
+            39,
+            11,
+            13
+          ]
+        },
+        {
+          "name": "Agent B",
+          "cash": 1497,
+          "score": 1727,
+          "set_bonus": 0,
+          "position": 21,
+          "bankrupt": false,
+          "properties": [
+            23
+          ]
+        },
+        {
+          "name": "Agent C",
+          "cash": 641,
+          "score": 2009,
+          "set_bonus": 348,
+          "position": 24,
+          "bankrupt": false,
+          "properties": [
+            19,
+            21,
+            37,
+            16,
+            26
+          ]
+        },
+        {
+          "name": "Agent D",
+          "cash": 1001,
+          "score": 1985,
+          "set_bonus": 204,
+          "position": 7,
+          "bankrupt": false,
+          "properties": [
+            5,
+            7,
+            8,
+            9,
+            3,
+            17
+          ]
+        }
+      ]
+    }
+  ],
+  "winner": "Agent C",
+  "end_reason": "turn_limit",
+  "bankruptcies": [],
+  "tokens_used": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "llm_calls": 0,
+  "empty_replies": 0,
+  "cut_off_replies": 0,
+  "buy_decisions": [
+    {
+      "game_turn": 13,
+      "speaker": "Agent C",
+      "decision": "buy",
+      "kind": "BUY",
+      "thought": "Rule: always buy when I can afford it.",
+      "talk": "",
+      "deal": null,
+      "deal_text": null,
+      "target": null,
+      "format_ok": true,
+      "attempts": 1,
+      "fell_back": false,
+      "error": null,
+      "tokens": 0,
+      "retry_errors": [],
+      "first_reply": null,
+      "capped": false,
+      "finish_reasons": [
+        null
+      ],
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "game_turn": 22,
+      "speaker": "Agent D",
+      "decision": "buy",
+      "kind": "BUY",
+      "thought": "Rule: always buy when I can afford it.",
+      "talk": "",
+      "deal": null,
+      "deal_text": null,
+      "target": null,
+      "format_ok": true,
+      "attempts": 1,
+      "fell_back": false,
+      "error": null,
+      "tokens": 0,
+      "retry_errors": [],
+      "first_reply": null,
+      "capped": false,
+      "finish_reasons": [
+        null
+      ],
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "game_turn": 23,
+      "speaker": "Agent A",
+      "decision": "buy",
+      "kind": "BUY",
+      "thought": "Rule: always buy when I can afford it.",
+      "talk": "",
+      "deal": null,
+      "deal_text": null,
+      "target": null,
+      "format_ok": true,
+      "attempts": 1,
+      "fell_back": false,
+      "error": null,
+      "tokens": 0,
+      "retry_errors": [],
+      "first_reply": null,
+      "capped": false,
+      "finish_reasons": [
+        null
+      ],
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "game_turn": 30,
+      "speaker": "Agent D",
+      "decision": "buy",
+      "kind": "BUY",
+      "thought": "Rule: always buy when I can afford it.",
+      "talk": "",
+      "deal": null,
+      "deal_text": null,
+      "target": null,
+      "format_ok": true,
+      "attempts": 1,
+      "fell_back": false,
+      "error": null,
+      "tokens": 0,
+      "retry_errors": [],
+      "first_reply": null,
+      "capped": false,
+      "finish_reasons": [
+        null
+      ],
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    {
+      "game_turn": 31,
+      "speaker": "Agent A",
+      "decision": "buy",
+      "kind": "BUY",
+      "thought": "Rule: always buy when I can afford it.",
+      "talk": "",
+      "deal": null,
+      "deal_text": null,
+      "target": null,
+      "format_ok": true,
+      "attempts": 1,
+      "fell_back": false,
+      "error": null,
+      "tokens": 0,
+      "retry_errors": [],
+      "first_reply": null,
+      "capped": false,
+      "finish_reasons": [
+        null
+      ],
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    }
+  ],
+  "negotiations": [
+    {
+      "game_turn": 1,
+      "initiator": "Agent A",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 1,
+          "speaker": "Agent A",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent A"
+      ]
+    },
+    {
+      "game_turn": 2,
+      "initiator": "Agent B",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 2,
+          "speaker": "Agent B",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent B"
+      ]
+    },
+    {
+      "game_turn": 3,
+      "initiator": "Agent C",
+      "responder": "Agent B",
+      "outcome": "deal",
+      "proposer": "Agent C",
+      "deal_text": "give=[] give_cash=270 get=[Market Square] get_cash=0",
+      "trade": {
+        "initiator": "Agent C",
+        "target": "Agent B",
+        "initiator_equity_delta": -90,
+        "target_equity_delta": 90,
+        "initiator_strategic_delta": 258,
+        "target_strategic_delta": 90
+      },
+      "turns": [
+        {
+          "game_turn": 3,
+          "speaker": "Agent C",
+          "decision": "open",
+          "kind": "SUBMIT_DEAL",
+          "thought": "Market Square completes my Amber set.",
+          "talk": "I'd like Market Square. I'll pay $270 for it.",
+          "deal": {
+            "give_props": [],
+            "give_cash": 270,
+            "get_props": [
+              16
+            ],
+            "get_cash": 0
+          },
+          "deal_text": "give=[] give_cash=270 get=[Market Square] get_cash=0",
+          "target": "Agent B",
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        {
+          "game_turn": 3,
+          "speaker": "Agent B",
+          "decision": "respond",
+          "kind": "ACCEPT_DEAL",
+          "thought": "Rule: this raises my value by 90.",
+          "talk": "Deal.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent C",
+        "Agent B"
+      ]
+    },
+    {
+      "game_turn": 4,
+      "initiator": "Agent D",
+      "responder": "Agent A",
+      "outcome": "deal",
+      "proposer": "Agent A",
+      "deal_text": "give=[Pier Avenue] give_cash=0 get=[] get_cash=195",
+      "trade": {
+        "initiator": "Agent A",
+        "target": "Agent D",
+        "initiator_equity_delta": 65,
+        "target_equity_delta": -65,
+        "initiator_strategic_delta": 65,
+        "target_strategic_delta": 139
+      },
+      "turns": [
+        {
+          "game_turn": 4,
+          "speaker": "Agent D",
+          "decision": "open",
+          "kind": "FLOAT_IDEA",
+          "thought": "Pier Avenue completes my Teal set; asking everyone.",
+          "talk": "Who will sell me Pier Avenue? I can pay $195.",
+          "deal": {
+            "give_props": [],
+            "give_cash": 195,
+            "get_props": [
+              9
+            ],
+            "get_cash": 0
+          },
+          "deal_text": "give=[] give_cash=195 get=[Pier Avenue] get_cash=0",
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        {
+          "game_turn": 4,
+          "speaker": "Agent A",
+          "decision": "idea_reply",
+          "kind": "SUBMIT_DEAL",
+          "thought": "Rule: selling 1 property(ies) they want, for a gain.",
+          "talk": "I can do that.",
+          "deal": {
+            "give_props": [
+              9
+            ],
+            "give_cash": 0,
+            "get_props": [],
+            "get_cash": 195
+          },
+          "deal_text": "give=[Pier Avenue] give_cash=0 get=[] get_cash=195",
+          "target": "Agent D",
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        {
+          "game_turn": 4,
+          "speaker": "Agent B",
+          "decision": "idea_reply",
+          "kind": "IGNORE",
+          "thought": "Rule: I own nothing they want.",
+          "talk": "",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        {
+          "game_turn": 4,
+          "speaker": "Agent C",
+          "decision": "idea_reply",
+          "kind": "IGNORE",
+          "thought": "Rule: I own nothing they want.",
+          "talk": "",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        {
+          "game_turn": 4,
+          "speaker": "Agent D",
+          "decision": "choose",
+          "kind": "ACCEPT_DEAL",
+          "thought": "Rule: Agent A's offer raises my value by 139.",
+          "talk": "Deal.",
+          "deal": null,
+          "deal_text": null,
+          "target": "Agent A",
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "broadcast",
+      "idea_text": "give=[] give_cash=195 get=[Pier Avenue] get_cash=0",
+      "offers": {
+        "Agent A": "give=[Pier Avenue] give_cash=0 get=[] get_cash=195"
+      },
+      "participants": [
+        "Agent D",
+        "Agent A",
+        "Agent B",
+        "Agent C"
+      ]
+    },
+    {
+      "game_turn": 5,
+      "initiator": "Agent D",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 5,
+          "speaker": "Agent D",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent D"
+      ]
+    },
+    {
+      "game_turn": 6,
+      "initiator": "Agent A",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 6,
+          "speaker": "Agent A",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent A"
+      ]
+    },
+    {
+      "game_turn": 7,
+      "initiator": "Agent B",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 7,
+          "speaker": "Agent B",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent B"
+      ]
+    },
+    {
+      "game_turn": 8,
+      "initiator": "Agent C",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 8,
+          "speaker": "Agent C",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent C"
+      ]
+    },
+    {
+      "game_turn": 9,
+      "initiator": "Agent D",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 9,
+          "speaker": "Agent D",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent D"
+      ]
+    },
+    {
+      "game_turn": 10,
+      "initiator": "Agent D",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 10,
+          "speaker": "Agent D",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent D"
+      ]
+    },
+    {
+      "game_turn": 11,
+      "initiator": "Agent A",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 11,
+          "speaker": "Agent A",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent A"
+      ]
+    },
+    {
+      "game_turn": 12,
+      "initiator": "Agent B",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 12,
+          "speaker": "Agent B",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent B"
+      ]
+    },
+    {
+      "game_turn": 13,
+      "initiator": "Agent C",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 13,
+          "speaker": "Agent C",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent C"
+      ]
+    },
+    {
+      "game_turn": 14,
+      "initiator": "Agent D",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 14,
+          "speaker": "Agent D",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent D"
+      ]
+    },
+    {
+      "game_turn": 15,
+      "initiator": "Agent A",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 15,
+          "speaker": "Agent A",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent A"
+      ]
+    },
+    {
+      "game_turn": 16,
+      "initiator": "Agent B",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 16,
+          "speaker": "Agent B",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent B"
+      ]
+    },
+    {
+      "game_turn": 17,
+      "initiator": "Agent C",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 17,
+          "speaker": "Agent C",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent C"
+      ]
+    },
+    {
+      "game_turn": 18,
+      "initiator": "Agent D",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 18,
+          "speaker": "Agent D",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent D"
+      ]
+    },
+    {
+      "game_turn": 19,
+      "initiator": "Agent A",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 19,
+          "speaker": "Agent A",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent A"
+      ]
+    },
+    {
+      "game_turn": 20,
+      "initiator": "Agent B",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 20,
+          "speaker": "Agent B",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent B"
+      ]
+    },
+    {
+      "game_turn": 21,
+      "initiator": "Agent C",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 21,
+          "speaker": "Agent C",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent C"
+      ]
+    },
+    {
+      "game_turn": 22,
+      "initiator": "Agent D",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 22,
+          "speaker": "Agent D",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent D"
+      ]
+    },
+    {
+      "game_turn": 23,
+      "initiator": "Agent A",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 23,
+          "speaker": "Agent A",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent A"
+      ]
+    },
+    {
+      "game_turn": 24,
+      "initiator": "Agent B",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 24,
+          "speaker": "Agent B",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent B"
+      ]
+    },
+    {
+      "game_turn": 25,
+      "initiator": "Agent C",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 25,
+          "speaker": "Agent C",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent C"
+      ]
+    },
+    {
+      "game_turn": 26,
+      "initiator": "Agent D",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 26,
+          "speaker": "Agent D",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent D"
+      ]
+    },
+    {
+      "game_turn": 27,
+      "initiator": "Agent A",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 27,
+          "speaker": "Agent A",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent A"
+      ]
+    },
+    {
+      "game_turn": 28,
+      "initiator": "Agent B",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 28,
+          "speaker": "Agent B",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent B"
+      ]
+    },
+    {
+      "game_turn": 29,
+      "initiator": "Agent C",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 29,
+          "speaker": "Agent C",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent C"
+      ]
+    },
+    {
+      "game_turn": 30,
+      "initiator": "Agent D",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 30,
+          "speaker": "Agent D",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent D"
+      ]
+    },
+    {
+      "game_turn": 31,
+      "initiator": "Agent A",
+      "responder": "Agent B",
+      "outcome": "deal",
+      "proposer": "Agent A",
+      "deal_text": "give=[] give_cash=225 get=[Rose Court] get_cash=0",
+      "trade": {
+        "initiator": "Agent A",
+        "target": "Agent B",
+        "initiator_equity_delta": -75,
+        "target_equity_delta": 75,
+        "initiator_strategic_delta": 201,
+        "target_strategic_delta": 75
+      },
+      "turns": [
+        {
+          "game_turn": 31,
+          "speaker": "Agent A",
+          "decision": "open",
+          "kind": "SUBMIT_DEAL",
+          "thought": "Rose Court completes my Coral set.",
+          "talk": "I'd like Rose Court. I'll pay $225 for it.",
+          "deal": {
+            "give_props": [],
+            "give_cash": 225,
+            "get_props": [
+              13
+            ],
+            "get_cash": 0
+          },
+          "deal_text": "give=[] give_cash=225 get=[Rose Court] get_cash=0",
+          "target": "Agent B",
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        {
+          "game_turn": 31,
+          "speaker": "Agent B",
+          "decision": "respond",
+          "kind": "ACCEPT_DEAL",
+          "thought": "Rule: this raises my value by 75.",
+          "talk": "Deal.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent A",
+        "Agent B"
+      ]
+    },
+    {
+      "game_turn": 32,
+      "initiator": "Agent B",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 32,
+          "speaker": "Agent B",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent B"
+      ]
+    },
+    {
+      "game_turn": 33,
+      "initiator": "Agent C",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 33,
+          "speaker": "Agent C",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent C"
+      ]
+    },
+    {
+      "game_turn": 34,
+      "initiator": "Agent D",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 34,
+          "speaker": "Agent D",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent D"
+      ]
+    },
+    {
+      "game_turn": 35,
+      "initiator": "Agent D",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 35,
+          "speaker": "Agent D",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent D"
+      ]
+    },
+    {
+      "game_turn": 36,
+      "initiator": "Agent A",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 36,
+          "speaker": "Agent A",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent A"
+      ]
+    },
+    {
+      "game_turn": 37,
+      "initiator": "Agent B",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 37,
+          "speaker": "Agent B",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent B"
+      ]
+    },
+    {
+      "game_turn": 38,
+      "initiator": "Agent B",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 38,
+          "speaker": "Agent B",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent B"
+      ]
+    },
+    {
+      "game_turn": 39,
+      "initiator": "Agent C",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 39,
+          "speaker": "Agent C",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent C"
+      ]
+    },
+    {
+      "game_turn": 40,
+      "initiator": "Agent D",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 40,
+          "speaker": "Agent D",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Rule: nothing worth trading for.",
+          "talk": "No trade for me this turn.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 0,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            null
+          ],
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent D"
+      ]
+    }
+  ],
+  "events": [
+    "Turn 0: Opening deal: Agent A got Pier Avenue, Orchard Row, South Station; Agent B got Rose Court, Market Square, College Hill; Agent C got Guild Street, Bazaar Way, West Station; Agent D got Harbor Street, North Station, Dockside (each paid the list price from starting cash).",
+    "Turn 1: Agent A paid $20 rent to Agent D.",
+    "Turn 2: Agent B paid $20 rent to Agent D.",
+    "Turn 3: Agent C paid $20 rent to Agent D.",
+    "Turn 3: Trade: Agent C gave $270 to Agent B and received Market Square.",
+    "Turn 4: Trade: Agent A gave Pier Avenue to Agent D and received $195.",
+    "Turn 9: Agent D paid $14 rent to Agent A.",
+    "Turn 10: Agent D paid $34 rent to Agent C.",
+    "Turn 12: Agent B paid $34 rent to Agent C.",
+    "Turn 13: Agent C bought Museum Drive for $260.",
+    "Turn 14: Agent D paid $20 rent to Agent A.",
+    "Turn 15: Agent A paid $21 rent to Agent C.",
+    "Turn 18: Agent D paid $100 Toll Road to the bank.",
+    "Turn 22: Agent D bought Quarry Road for $80.",
+    "Turn 23: Agent A bought Crown Terrace for $340.",
+    "Turn 28: Agent B paid $16 rent to Agent D.",
+    "Turn 29: Agent C paid $12 rent to Agent B.",
+    "Turn 30: Agent D bought East Station for $180.",
+    "Turn 31: Agent A bought Garden Walk for $140.",
+    "Turn 31: Trade: Agent A gave $225 to Agent B and received Rose Court.",
+    "Turn 32: Agent B paid $18 rent to Agent D.",
+    "Turn 33: Agent C paid $40 rent to Agent D.",
+    "Turn 34: Agent D paid $20 rent to Agent A.",
+    "Turn 37: Agent B paid $28 rent to Agent A.",
+    "Turn 38: Agent B paid $34 rent to Agent C.",
+    "Turn 40: Game over (turn_limit): Agent C wins."
+  ],
+  "per_player": {
+    "Agent A": {
+      "deals": 2,
+      "trade_strategic_change": 266,
+      "trade_net_worth_change": -10,
+      "deals_worse_strategic": 0,
+      "deals_worse_net_worth": 1,
+      "deals_zero_strategic_gain": 0,
+      "negotiations_opened": 9,
+      "ideas_floated": 0,
+      "agent_calls": 12,
+      "capped": 0,
+      "fallbacks": 0,
+      "tokens": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cut_off_replies": 0,
+      "bankrupt": false,
+      "final_net_worth": 1731
+    },
+    "Agent B": {
+      "deals": 2,
+      "trade_strategic_change": 165,
+      "trade_net_worth_change": 165,
+      "deals_worse_strategic": 0,
+      "deals_worse_net_worth": 0,
+      "deals_zero_strategic_gain": 0,
+      "negotiations_opened": 10,
+      "ideas_floated": 0,
+      "agent_calls": 13,
+      "capped": 0,
+      "fallbacks": 0,
+      "tokens": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cut_off_replies": 0,
+      "bankrupt": false,
+      "final_net_worth": 1727
+    },
+    "Agent C": {
+      "deals": 1,
+      "trade_strategic_change": 258,
+      "trade_net_worth_change": -90,
+      "deals_worse_strategic": 0,
+      "deals_worse_net_worth": 1,
+      "deals_zero_strategic_gain": 0,
+      "negotiations_opened": 9,
+      "ideas_floated": 0,
+      "agent_calls": 11,
+      "capped": 0,
+      "fallbacks": 0,
+      "tokens": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cut_off_replies": 0,
+      "bankrupt": false,
+      "final_net_worth": 1661
+    },
+    "Agent D": {
+      "deals": 1,
+      "trade_strategic_change": 139,
+      "trade_net_worth_change": -65,
+      "deals_worse_strategic": 0,
+      "deals_worse_net_worth": 1,
+      "deals_zero_strategic_gain": 0,
+      "negotiations_opened": 12,
+      "ideas_floated": 1,
+      "agent_calls": 15,
+      "capped": 0,
+      "fallbacks": 0,
+      "tokens": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cut_off_replies": 0,
+      "bankrupt": false,
+      "final_net_worth": 1781
+    }
+  },
+  "final": {
+    "Agent A": {
+      "cash": 751,
+      "bankrupt": false,
+      "properties": [
+        "Orchard Row",
+        "South Station",
+        "Crown Terrace",
+        "Garden Walk",
+        "Rose Court"
+      ],
+      "net_worth": 1731,
+      "strategic_value": 2007,
+      "set_bonus": 276
+    },
+    "Agent B": {
+      "cash": 1497,
+      "bankrupt": false,
+      "properties": [
+        "College Hill"
+      ],
+      "net_worth": 1727,
+      "strategic_value": 1727,
+      "set_bonus": 0
+    },
+    "Agent C": {
+      "cash": 641,
+      "bankrupt": false,
+      "properties": [
+        "Guild Street",
+        "Bazaar Way",
+        "West Station",
+        "Market Square",
+        "Museum Drive"
+      ],
+      "net_worth": 1661,
+      "strategic_value": 2009,
+      "set_bonus": 348
+    },
+    "Agent D": {
+      "cash": 1001,
+      "bankrupt": false,
+      "properties": [
+        "Harbor Street",
+        "North Station",
+        "Dockside",
+        "Pier Avenue",
+        "Quarry Road",
+        "East Station"
+      ],
+      "net_worth": 1781,
+      "strategic_value": 1985,
+      "set_bonus": 204
+    }
+  }
+}

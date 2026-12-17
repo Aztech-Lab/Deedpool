@@ -7,11 +7,14 @@ class Tile:
         pass
 
 class PropertyTile(Tile):
-    def __init__(self, name, index, price, rentLevels, colorGroup):
+    def __init__(self, name, index, price, rentLevels, colorGroup, rentByCount=False):
         super().__init__(name, index)
         self.price = price
         self.rentLevels = rentLevels
         self.colorGroup = colorGroup
+        # True for stations: rent = rentLevels[k - 1] when the owner holds k of the group.
+        # False for streets: rent = rentLevels[houses], doubled when one owner holds the group.
+        self.rentByCount = rentByCount
         self.ownerId = None
         self.isMortgaged = False
         self.houseCount = 0

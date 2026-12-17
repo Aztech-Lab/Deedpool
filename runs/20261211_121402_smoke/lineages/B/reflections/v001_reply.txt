@@ -1,0 +1,18 @@
+CHANGELOG: I stopped overpaying for properties (my only completed deals lost me value) and added concrete trade pricing: never pay more than list value, sell spare properties for a premium, and accept trades only when they raise my score or complete a set. I also added endgame awareness about when to hold cash versus buy.
+
+NOTES:
+SCORE = cash + list value of properties + set bonuses. Trades that raise my score are good even if they cost cash, but never pay above list value for a property unless it completes a set that pays a bonus.
+
+BUYING: Always buy an unowned property I land on if I can afford it. List price is fair value; sets are worth more. Don't hoard cash early — property list value counts toward score and sets add bonuses. Buying is nearly always positive.
+
+TRADES — SELLING: If I own a property I don't need (no path to completing its set), sell it for cash at a premium (aim for 1.5–2x list). A spare property is worth its list value to me, so only sell if cash received exceeds list value.
+
+TRADES — BUYING: Offer up to list value for a property that completes a set (bonus makes it worth more). Offer at most list value for a standalone property. Never pay 2x+ list for a single property — that's a guaranteed loss (I lost ~$200–250 doing this).
+
+ACCEPTING OFFERS: Accept any trade where my score change is positive: cash gained + list value gained + set bonus gained > cash given + list value given + set bonus lost. Reject lowball cash offers for my properties unless cash > list value.
+
+WALK AWAY: From any deal that lowers my score. Don't chase broadcasts; only counter if I can profit.
+
+OPENING: Open a targeted offer when I can complete a set or buy a cheap property at/below list. Broadcast to sell spare properties for a premium.
+
+ENDGAME: With few rolls left, prefer holding cash over buying unless the property completes a set.

@@ -22,6 +22,10 @@ load_dotenv()
 BASE_URL = os.getenv("CREATEAI_BASE_URL", "https://api-main.aiml.asu.edu").rstrip("/") + "/v1"
 API_KEY_ENV = "CREATEAI_API_KEY"
 MODEL = os.getenv("LLM_MODEL") or "openai/gpt6_luna"  # lightweight model for testing the agents
+# Thinking (hidden reasoning) is OFF unless LLM_THINKING=on: in live runs it used up the reply
+# limit (cut-off and empty replies) and the quota. "Off" sends reasoning_effort="none", the
+# OpenAI-style switch; Ollama and CreateAI's GPT models accept it.
+THINKING = "on" if (os.getenv("LLM_THINKING") or "off").strip().lower() == "on" else "off"
 # ---------------------------------------------------------------------------
 
 TEMPERATURE = 0.7
@@ -33,7 +37,7 @@ class LLMError(RuntimeError):
 
 
 class DailyLimitError(LLMError):
-    """The free daily quota is used up. Waiting a few seconds will not help."""
+    """A daily quota or the monthly project budget is used up. Waiting will not help."""
 
 
 _client = None
@@ -52,6 +56,7 @@ last_reported_finish_reason = None  # exactly what the provider said
 # Options a model rejected once; remembered so later calls do not repeat the failed request.
 _use_max_completion_tokens = False
 _skip_temperature = False
+thinking_switch_rejected = False  # True if the model refused reasoning_effort="none" (thinking stays on)
 
 
 def _get_client():
@@ -75,19 +80,21 @@ def chat(messages, max_tokens=DEFAULT_MAX_TOKENS, temperature=None):
     """
     global total_tokens_used, total_calls, total_prompt_tokens, total_completion_tokens
     global empty_replies, cut_off_replies, last_finish_reason, last_reported_finish_reason
-    global _use_max_completion_tokens, _skip_temperature
+    global _use_max_completion_tokens, _skip_temperature, thinking_switch_rejected
     last_finish_reason = last_reported_finish_reason = None
     kwargs = dict(model=MODEL, messages=messages)
     kwargs["max_completion_tokens" if _use_max_completion_tokens else "max_tokens"] = max_tokens
     if not _skip_temperature:
         kwargs["temperature"] = TEMPERATURE if temperature is None else temperature
+    if THINKING == "off" and not thinking_switch_rejected:
+        kwargs["reasoning_effort"] = "none"
     for attempt in range(MAX_ATTEMPTS):
         try:
             response = _get_client().chat.completions.create(**kwargs)
         except RateLimitError as error:
             text = str(error).lower()
-            if "per day" in text or "tpd" in text or "rpd" in text:
-                raise DailyLimitError(f"Daily limit reached: {error}") from error
+            if "per day" in text or "tpd" in text or "rpd" in text or "budget" in text:
+                raise DailyLimitError(f"Quota used up (retrying will not help): {error}") from error
             wait = 5 * (2 ** attempt)
             print(f"  [LLM] Rate limited. Waiting {wait}s...")
             time.sleep(wait)
@@ -105,6 +112,12 @@ def chat(messages, max_tokens=DEFAULT_MAX_TOKENS, temperature=None):
                 print("  [LLM] This model rejected the temperature setting; retrying with its default.")
                 kwargs.pop("temperature")
                 _skip_temperature = True
+                continue
+            if "reasoning" in text and "reasoning_effort" in kwargs:
+                print("  [LLM] WARNING: this model rejected reasoning_effort=none, so its thinking "
+                      "CANNOT be turned off; retrying with its default.")
+                kwargs.pop("reasoning_effort")
+                thinking_switch_rejected = True
                 continue
             raise LLMError(f"The model rejected the request: {error}") from error
 

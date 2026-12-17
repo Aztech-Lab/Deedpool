@@ -17,9 +17,13 @@ SET_BONUS_RATE = 0.6
 
 class GameManager:
     def __init__(self, playerNames, agents=None, maxNegotiationTurns=6, showThoughts=False,
-                 maxCallsPerTurn=None):
+                 maxCallsPerTurn=None, maxTurns=None, board=None):
         self.players = [Player(name) for name in playerNames]
-        self.board = Board()
+        # Planned number of dice rolls (all players together). Only shown to the agents so
+        # they know when the game ends; the caller's loop still decides when to stop.
+        # None = not told (the behavior before 2026-12-11).
+        self.maxTurns = maxTurns
+        self.board = Board(board)  # layout name; None = board.DEFAULT_LAYOUT
         self.activePlayerIndex = 0
 
         # agents: {"Agent A": <agent>, ...}. A player with no agent plays the old automatic way.
@@ -45,10 +49,44 @@ class GameManager:
         self.endReason = None  # "bankruptcy" | "turn_limit" | "stopped_early"
         self.bankruptcies = []  # one dict per eliminated player
 
+        # Structured play-by-play (dice, moves, purchases, payments, every agent message,
+        # trades, standings after each roll), saved in the log for the web viewer and for
+        # research. Listeners (callables taking one event dict) hear each event as it happens.
+        self.timeline = []
+        self.listeners = []
+        self.lastDice = None
+
+    # ---------------------------------------------------------------- timeline
+    def emit(self, event_type, **data):
+        """Add an event to the timeline and tell the listeners."""
+        event = {"type": event_type, "turn": self.turnCount, **data}
+        self.timeline.append(event)
+        for listener in self.listeners:
+            listener(event)
+
+    def notify(self, event_type, **data):
+        """Tell the listeners only, without saving (e.g. "an agent is being asked")."""
+        event = {"type": event_type, "turn": self.turnCount, **data}
+        for listener in self.listeners:
+            listener(event)
+
+    def snapshot(self):
+        """Every player's cash, score and holdings right now (property ids)."""
+        return [{
+            "name": p.playerName,
+            "cash": p.cashBalance,
+            "score": self.calculateStrategicValue(p),
+            "set_bonus": self.calculateSetBonus(p),
+            "position": p.boardPosition,
+            "bankrupt": p.isBankrupt,
+            "properties": list(p.ownedProperties),
+        } for p in self.players]
+
     # ------------------------------------------------------------------ basics
     def rollDice(self):
         die1 = random.randint(1, 6)
         die2 = random.randint(1, 6)
+        self.lastDice = (die1, die2)
         return die1 + die2, die1 == die2
 
     def getPlayer(self, name):
@@ -67,10 +105,17 @@ class GameManager:
     def executeTurn(self):
         if self.isGameOver():
             return  # nothing happens after the game has ended
+        if self.turnCount == 0:
+            self.emit("standings", players=self.snapshot())  # the position before the first roll
         self.turnCount += 1
         self.callsThisTurn = 0  # a fresh call budget for every dice roll
         activePlayer = self.players[self.activePlayerIndex]
+        self.lastDice = None
         rollTotal, isDouble = self.rollDice()
+        start = activePlayer.boardPosition
+        self.emit("roll", player=activePlayer.playerName, total=rollTotal,
+                  dice=list(self.lastDice) if self.lastDice else None, double=isDouble,
+                  start=start, end=(start + rollTotal) % 40, passed_start=start + rollTotal >= 40)
 
         print(f"\n{activePlayer.playerName} rolled a {rollTotal} {'(Doubles!)' if isDouble else ''}")
         self.resolveMovement(activePlayer, rollTotal)
@@ -80,6 +125,7 @@ class GameManager:
         # Doubles roll again, unless the player was just eliminated.
         if not isDouble or activePlayer.isBankrupt:
             self._advanceToNextPlayer()
+        self.emit("standings", players=self.snapshot())
 
     def useAgentCall(self):
         """Count one agent call against this turn's budget. Returns False if it is used up."""
@@ -105,6 +151,8 @@ class GameManager:
     def promptBuyDecision(self, player, propertyTile):
         if player.cashBalance < propertyTile.price:
             print(f"  -> ACTION: {player.playerName} cannot afford {propertyTile.name}.")
+            self.emit("cant_afford", player=player.playerName, square=propertyTile.index,
+                      price=propertyTile.price)
             return
 
         agent = self.agents.get(player.playerName)
@@ -117,8 +165,10 @@ class GameManager:
             player.addProperty(propertyTile.index)
             print(f"  -> ACTION: {player.playerName} bought {propertyTile.name} for ${propertyTile.price}.")
             self.logEvent(f"{player.playerName} bought {propertyTile.name} for ${propertyTile.price}.")
+            self.emit("buy", player=player.playerName, square=propertyTile.index, price=propertyTile.price)
         else:
             print(f"  -> ACTION: {player.playerName} passed on {propertyTile.name}.")
+            self.emit("pass_buy", player=player.playerName, square=propertyTile.index)
             self.logEvent(f"{player.playerName} passed on buying {propertyTile.name}.")
 
     def processRentPayment(self, payingPlayer, receivingPlayerId, amount):
@@ -137,6 +187,7 @@ class GameManager:
                 self.getPlayer(creditorName).addFunds(amount)
             print(f"  -> TRANSACTION: {player.playerName} paid ${amount} {reason} to {payTo}.")
             self.logEvent(f"{player.playerName} paid ${amount} {reason} to {payTo}.")
+            self.emit("pay", player=player.playerName, amount=amount, to=creditorName, reason=reason)
             return True
         self.declareBankruptcy(player, amount, creditorName, reason)
         return False
@@ -172,6 +223,8 @@ class GameManager:
               f"{player.playerName} is out. {payTo} receives ${paid if creditor else 0} "
               f"and properties: {propNames if creditor else 'none (returned to bank)'}.")
         self.logEvent(f"{player.playerName} could not pay ${owed} {reason} to {payTo} and went bankrupt.")
+        self.emit("bankrupt", player=player.playerName, owed=owed, to=creditorName, reason=reason,
+                  cash=paid, properties=handedOver)
         self.bankruptcies.append({
             "turn": self.turnCount,
             "player": player.playerName,
@@ -210,6 +263,7 @@ class GameManager:
         result = f"{winner} wins" if winner else "no winner"
         print(f"\n*** GAME OVER ({reason}): {result} ***")
         self.logEvent(f"Game over ({reason}): {result}.")
+        self.emit("game_over", winner=winner, reason=reason, players=self.snapshot())
 
     def gameResult(self):
         """How the game ended, for the summary and the saved log."""
@@ -235,13 +289,13 @@ class GameManager:
     def getRent(self, tile):
         """Current rent for a property.
 
-        - Railroads: rent grows with how many railroads the owner has.
-        - Everything else: rent doubles (with no houses) if the owner holds the whole color set.
+        - Stations (rentByCount): rent grows with how many of the group the owner has.
+        - Streets: rent doubles (with no houses) if the owner holds the whole color set.
         """
         if tile.ownerId is None:
             return tile.rentLevels[0]
         group = self.colorGroups()[tile.colorGroup]
-        if tile.colorGroup == "Railroad":
+        if tile.rentByCount:
             owned = sum(1 for t in group if t.ownerId == tile.ownerId)
             return tile.rentLevels[min(owned, len(tile.rentLevels)) - 1]
         rent = tile.rentLevels[tile.houseCount]
@@ -465,6 +519,7 @@ class GameManager:
         problem = self.validateTrade(initiator, target, offerData)
         if problem:
             print(f"  -> TRADE REFUSED: {problem}")
+            self.emit("trade_refused", initiator=initiator.playerName, target=target.playerName, reason=problem)
             return None
 
         # 1. Snapshot pre-trade values (BATNA baseline)
@@ -510,6 +565,11 @@ class GameManager:
         print(f"     Strategic value (with set bonus): {initiator.playerName} {initiatorPostStrategic - initiatorPreStrategic:+d}, "
               f"{target.playerName} {targetPostStrategic - targetPreStrategic:+d}")
 
+        self.emit("trade", initiator=initiator.playerName, target=target.playerName,
+                  give_props=list(offerData["giveProps"]), give_cash=offerData["giveCash"],
+                  get_props=list(offerData["receiveProps"]), get_cash=offerData["receiveCash"],
+                  initiator_delta=initiatorPostStrategic - initiatorPreStrategic,
+                  target_delta=targetPostStrategic - targetPreStrategic)
         return {
             "initiator": initiator.playerName,
             "target": target.playerName,

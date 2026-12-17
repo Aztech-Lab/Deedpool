@@ -1,0 +1,1124 @@
+{
+  "settings": {
+    "mode": "llm",
+    "players": 4,
+    "scenario": "none",
+    "turns": 8,
+    "max_negotiation_turns": 6,
+    "max_calls_per_turn": 12,
+    "max_reply_tokens": 1600,
+    "seed": 1,
+    "show_thoughts": false,
+    "persona_a": null,
+    "persona_b": null,
+    "base_url": "http://localhost:11434/v1",
+    "model": "deepseek-v4.1-flash:cloud"
+  },
+  "stopped_early": false,
+  "turns_played": 8,
+  "winner": null,
+  "end_reason": "turn_limit",
+  "bankruptcies": [],
+  "tokens_used": 95812,
+  "prompt_tokens": 64321,
+  "completion_tokens": 31491,
+  "llm_calls": 37,
+  "empty_replies": 7,
+  "cut_off_replies": 8,
+  "buy_decisions": [
+    {
+      "game_turn": 3,
+      "speaker": "Agent C",
+      "decision": "buy",
+      "kind": "BUY",
+      "thought": "Reading Railroad is a strong asset, and completing the Railroad set would give a +$240 bonus. I can afford it, so I\u2019ll buy it now.",
+      "talk": "I\u2019ll take Reading Railroad.",
+      "deal": null,
+      "deal_text": null,
+      "target": null,
+      "format_ok": true,
+      "attempts": 1,
+      "fell_back": false,
+      "error": null,
+      "tokens": 1669,
+      "retry_errors": [],
+      "first_reply": null,
+      "capped": false,
+      "finish_reasons": [
+        "stop"
+      ],
+      "prompt_tokens": 1488,
+      "completion_tokens": 181
+    },
+    {
+      "game_turn": 4,
+      "speaker": "Agent D",
+      "decision": "buy",
+      "kind": "BUY",
+      "thought": "Vermont Avenue is part of the Light Blue set, which has a $192 set bonus. Buying it builds toward a monopoly and doesn't reduce my net worth since cash converts into property value.",
+      "talk": "I'll take Vermont Avenue.",
+      "deal": null,
+      "deal_text": null,
+      "target": null,
+      "format_ok": true,
+      "attempts": 1,
+      "fell_back": false,
+      "error": null,
+      "tokens": 1699,
+      "retry_errors": [],
+      "first_reply": null,
+      "capped": false,
+      "finish_reasons": [
+        "stop"
+      ],
+      "prompt_tokens": 1509,
+      "completion_tokens": 190
+    },
+    {
+      "game_turn": 7,
+      "speaker": "Agent B",
+      "decision": "buy",
+      "kind": "BUY",
+      "thought": "Connecticut Avenue is worth buying: it preserves my net worth while giving me a Light Blue foothold and potential trading leverage with Agent D.",
+      "talk": null,
+      "deal": null,
+      "deal_text": null,
+      "target": null,
+      "format_ok": true,
+      "attempts": 1,
+      "fell_back": false,
+      "error": null,
+      "tokens": 1703,
+      "retry_errors": [],
+      "first_reply": null,
+      "capped": false,
+      "finish_reasons": [
+        "stop"
+      ],
+      "prompt_tokens": 1529,
+      "completion_tokens": 174
+    }
+  ],
+  "negotiations": [
+    {
+      "game_turn": 3,
+      "initiator": "Agent C",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 3,
+          "speaker": "Agent C",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Everyone else owns nothing and every other property is still in the bank, so there is nobody who can sell me anything \u2014 and I'm certainly not giving up my only railroad. No trade is possible this turn; I'll just hold my cash and wait to land on more property.",
+          "talk": "Nothing to negotiate right now \u2014 I'll sit tight and keep my railroad.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 1803,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            "stop"
+          ],
+          "prompt_tokens": 1550,
+          "completion_tokens": 253
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent C"
+      ]
+    },
+    {
+      "game_turn": 4,
+      "initiator": "Agent D",
+      "responder": "Agent C",
+      "outcome": "walk_away",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 4,
+          "speaker": "Agent D",
+          "decision": "open",
+          "kind": "SUBMIT_DEAL",
+          "thought": "I already hold the highest score, and my cash is healthy. The only property worth chasing is Reading Railroad from Agent C, but it's score-neutral at list price, so I'll only want it at a discount. Offering $150 risks nothing \u2014 if C declines, I keep my cash for future purchases (especially the Light Blue properties I need).",
+          "talk": "Agent C, that railroad is doing little for you right now. I'll take Reading Railroad off your hands for a quick $150 in cash.",
+          "deal": {
+            "give_props": [],
+            "give_cash": 150,
+            "get_props": [
+              5
+            ],
+            "get_cash": 0
+          },
+          "deal_text": "give=[] give_cash=150 get=[Reading Railroad] get_cash=0",
+          "target": "Agent C",
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 2675,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            "stop"
+          ],
+          "prompt_tokens": 1570,
+          "completion_tokens": 1105
+        },
+        {
+          "game_turn": 4,
+          "speaker": "Agent C",
+          "decision": "respond",
+          "kind": "SUBMIT_DEAL",
+          "thought": "Reading Railroad is my path to the $240 railroad set bonus \u2014 $150 is far too low, so instead I'll counter by trying to buy Vermont Avenue from him.",
+          "talk": "Not selling the railroad \u2014 it's my set piece. But I'd rather do business the other way: I'll give you $150 cash for Vermont Avenue.",
+          "deal": {
+            "give_props": [],
+            "give_cash": 150,
+            "get_props": [
+              8
+            ],
+            "get_cash": 0
+          },
+          "deal_text": "give=[] give_cash=150 get=[Vermont Avenue] get_cash=0",
+          "target": "Agent D",
+          "format_ok": false,
+          "attempts": 2,
+          "fell_back": false,
+          "error": null,
+          "tokens": 5114,
+          "retry_errors": [
+            "Your reply was cut off before you wrote anything: it ran out of room, probably while thinking. Think briefly, then write Thought (one short sentence), Talk, and 'Action: [TAG]'. Allowed tags: [SUBMIT_DEAL], [ACCEPT_DEAL], [REJECT_DEAL], [WALK_AWAY]."
+          ],
+          "first_reply": "",
+          "capped": false,
+          "finish_reasons": [
+            "length",
+            "stop"
+          ],
+          "prompt_tokens": 3208,
+          "completion_tokens": 1906
+        },
+        {
+          "game_turn": 4,
+          "speaker": "Agent D",
+          "decision": "respond",
+          "kind": "SUBMIT_DEAL",
+          "thought": "Selling Vermont would hand away my only Light Blue stake and the best set-bonus opportunity on the board. I'd rather flip the deal back toward the railroad I actually want \u2014 and I won't overpay for it.",
+          "talk": "Vermont's not for sale at $150 \u2014 it's my Light Blue foothold. But I'll bundle it: Vermont Avenue plus $40 cash for Reading Railroad. That's a cheap property and cash in your pocket for one railroad.",
+          "deal": {
+            "give_props": [
+              8
+            ],
+            "give_cash": 40,
+            "get_props": [
+              5
+            ],
+            "get_cash": 0
+          },
+          "deal_text": "give=[Vermont Avenue] give_cash=40 get=[Reading Railroad] get_cash=0",
+          "target": "Agent C",
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 2862,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            "stop"
+          ],
+          "prompt_tokens": 1804,
+          "completion_tokens": 1058
+        },
+        {
+          "game_turn": 4,
+          "speaker": "Agent C",
+          "decision": "respond",
+          "kind": "SUBMIT_DEAL",
+          "thought": "Trading away Reading Railroad kills my $240 set bonus chance; Vermont + $40 is far worse. I'll raise my cash offer for Vermont instead.",
+          "talk": "The railroad stays with me. My best offer for Vermont is $220 cash \u2014 that's well above its $100 price.",
+          "deal": {
+            "give_props": [],
+            "give_cash": 220,
+            "get_props": [
+              8
+            ],
+            "get_cash": 0
+          },
+          "deal_text": "give=[] give_cash=220 get=[Vermont Avenue] get_cash=0",
+          "target": "Agent D",
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 2016,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            "stop"
+          ],
+          "prompt_tokens": 1875,
+          "completion_tokens": 141
+        },
+        {
+          "game_turn": 4,
+          "speaker": "Agent D",
+          "decision": "respond",
+          "kind": "SUBMIT_DEAL",
+          "thought": "C's $220 is well above Vermont's $100 value \u2014 that's +120 to my score instantly. But I hold the only Light Blue piece, so I can squeeze more. I'll counter high while keeping the option to keep Vermont and chase the set.",
+          "talk": "You clearly want Vermont badly. $220 is close, but a foothold property in a group you don't control is worth more than that to me \u2014 make it $280 and it's yours.",
+          "deal": {
+            "give_props": [
+              8
+            ],
+            "give_cash": 0,
+            "get_props": [],
+            "get_cash": 280
+          },
+          "deal_text": "give=[Vermont Avenue] give_cash=0 get=[] get_cash=280",
+          "target": "Agent C",
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 2871,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            "stop"
+          ],
+          "prompt_tokens": 2027,
+          "completion_tokens": 844
+        },
+        {
+          "game_turn": 4,
+          "speaker": "Agent C",
+          "decision": "respond",
+          "kind": "WALK_AWAY",
+          "thought": "Vermont alone gives me no set bonus, and $280 for a $100 property is a bad deal \u2014 I'll keep my railroad and my cash.",
+          "talk": "$280 is too rich for a single property I don't need. I'm out on this one.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 2197,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            "stop"
+          ],
+          "prompt_tokens": 2074,
+          "completion_tokens": 123
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent D",
+        "Agent C"
+      ]
+    },
+    {
+      "game_turn": 5,
+      "initiator": "Agent D",
+      "responder": null,
+      "outcome": "declined",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 5,
+          "speaker": "Agent D",
+          "decision": "open",
+          "kind": "PASS",
+          "thought": "Nobody else holds Light Blue properties, and the only owned property is Agent C's Reading Railroad, which is useless to me without Pennsylvania Railroad \u2014 and unowned properties can't be bought outside of landing on them. Any trade now would just bleed cash for no set bonus. Waiting and buying properties as I land on them is the better path.",
+          "talk": "Nothing on the table helps either side right now, so I'm sitting tight.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 2055,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            "stop"
+          ],
+          "prompt_tokens": 1570,
+          "completion_tokens": 485
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent D"
+      ]
+    },
+    {
+      "game_turn": 6,
+      "initiator": "Agent A",
+      "responder": "Agent C",
+      "outcome": "max_turns",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 6,
+          "speaker": "Agent A",
+          "decision": "open",
+          "kind": "SUBMIT_DEAL",
+          "thought": "My previous reply failed because the action tag was malformed. I'll resend the same offer cleanly with a proper tag.",
+          "talk": "Agent C, that Reading Railroad is a nice little earner, but cash in hand buys more than a single stop. I'll give you $230 cash for it \u2014 a clean $30 profit on what you paid.",
+          "deal": {
+            "give_props": [],
+            "give_cash": 230,
+            "get_props": [
+              5
+            ],
+            "get_cash": 0
+          },
+          "deal_text": "give=[] give_cash=230 get=[Reading Railroad] get_cash=0",
+          "target": "Agent C",
+          "format_ok": true,
+          "attempts": 2,
+          "fell_back": false,
+          "error": null,
+          "tokens": 5054,
+          "retry_errors": [
+            "No action tag found. Allowed tags right now: [SUBMIT_DEAL], [FLOAT_IDEA], [PASS]."
+          ],
+          "first_reply": "Thought: I have the most cash and nothing to show for it. Reading Railroad is the highest-rent property in play, and its partner Pennsylvania Railroad is still unowned \u2014 if I can land on it later I'd have a near-complete railroad set worth a big bonus. A premium over face value is worth it to pry it from Agent C.\nTalk: Agent C, that Reading Railroad is a nice little earner, but cash in hand buys more than a single stop. I'll give you $230 cash for it \u2014 a clean $30 profit on what you paid.\nAction: [SUBMIT_DEAL",
+          "capped": false,
+          "finish_reasons": [
+            "length",
+            "stop"
+          ],
+          "prompt_tokens": 3331,
+          "completion_tokens": 1723
+        },
+        {
+          "game_turn": 6,
+          "speaker": "Agent C",
+          "decision": "respond",
+          "kind": "REJECT_DEAL",
+          "thought": "Selling my only railroad for a $30 markup gives up the path to the $240 railroad set bonus and hands Agent A a valuable asset. The small score gain is not worth blocking my future set, so I\u2019ll decline.",
+          "talk": "I appreciate the offer, but Reading Railroad is foundational for me. I\u2019m not selling it at that price.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 3128,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            "stop"
+          ],
+          "prompt_tokens": 1569,
+          "completion_tokens": 1559
+        },
+        {
+          "game_turn": 6,
+          "speaker": "Agent A",
+          "decision": "respond",
+          "kind": "SUBMIT_DEAL",
+          "thought": "C hinted a higher price could work. I still want the railroad, but every dollar above $200 costs me net worth, so I'll bump modestly to $250 and frame it as a strong premium.",
+          "talk": "Fair enough \u2014 $250, a full $50 above what you paid, all in cash right now. That's a real gain for a single railroad, and Pennsylvania Railroad is still sitting unowned anyway.",
+          "deal": {
+            "give_props": [],
+            "give_cash": 250,
+            "get_props": [
+              5
+            ],
+            "get_cash": 0
+          },
+          "deal_text": "give=[] give_cash=250 get=[Reading Railroad] get_cash=0",
+          "target": "Agent C",
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 2482,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            "stop"
+          ],
+          "prompt_tokens": 1935,
+          "completion_tokens": 547
+        },
+        {
+          "game_turn": 6,
+          "speaker": "Agent C",
+          "decision": "respond",
+          "kind": "SUBMIT_DEAL",
+          "thought": "$250 is still far too low. Holding Reading keeps my shot at the $240 railroad set bonus and denies Agent A that asset. I\u2019ll counter high enough that selling becomes worthwhile.",
+          "talk": "I\u2019m not selling a railroad piece for a $50 profit. If you want it now, the price is $450 cash \u2014 otherwise I\u2019ll keep it and chase the set myself.",
+          "deal": {
+            "give_props": [
+              5
+            ],
+            "give_cash": 0,
+            "get_props": [],
+            "get_cash": 450
+          },
+          "deal_text": "give=[Reading Railroad] give_cash=0 get=[] get_cash=450",
+          "target": "Agent A",
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 3029,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            "stop"
+          ],
+          "prompt_tokens": 1758,
+          "completion_tokens": 1271
+        },
+        {
+          "game_turn": 6,
+          "speaker": "Agent A",
+          "decision": "respond",
+          "kind": "SUBMIT_DEAL",
+          "thought": "$450 is too rich \u2014 that would drop my net worth to $1050 while pushing C to $1750, making them the leader. My real leverage is denying C the railroad set, not owning it, so I'll counter modestly and be willing to walk.",
+          "talk": "$450 is above what the set is worth to me. I'll go to $300 \u2014 still a solid profit for you, and honestly the railroad set still isn't complete for whoever holds it.",
+          "deal": {
+            "give_props": [],
+            "give_cash": 300,
+            "get_props": [
+              5
+            ],
+            "get_cash": 0
+          },
+          "deal_text": "give=[] give_cash=300 get=[Reading Railroad] get_cash=0",
+          "target": "Agent C",
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 2599,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            "stop"
+          ],
+          "prompt_tokens": 2160,
+          "completion_tokens": 439
+        },
+        {
+          "game_turn": 6,
+          "speaker": "Agent C",
+          "decision": "respond",
+          "kind": "SUBMIT_DEAL",
+          "thought": "$300 gives me $100 net worth immediately, but handing Agent A a railroad cheaply could backfire if Pennsylvania falls to them. I\u2019ll push once more for $350; at that price the sale clearly improves my score lead.",
+          "talk": "I\u2019ll move at $350 cash. That\u2019s my final number \u2014 at $300 I\u2019d rather keep the railroad and protect the set.",
+          "deal": {
+            "give_props": [
+              5
+            ],
+            "give_cash": 0,
+            "get_props": [],
+            "get_cash": 350
+          },
+          "deal_text": "give=[Reading Railroad] give_cash=0 get=[] get_cash=350",
+          "target": "Agent A",
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 2422,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            "stop"
+          ],
+          "prompt_tokens": 1977,
+          "completion_tokens": 445
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent A",
+        "Agent C"
+      ]
+    },
+    {
+      "game_turn": 7,
+      "initiator": "Agent B",
+      "responder": "Agent D",
+      "outcome": "walk_away",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 7,
+          "speaker": "Agent B",
+          "decision": "open",
+          "kind": "SUBMIT_DEAL",
+          "thought": "Completing Light Blue would need Vermont from D, so I'll offer cash for it now.",
+          "talk": "Agent D, I'd like Vermont Avenue to go with my Connecticut Avenue. I'll pay you $180 cash for it.",
+          "deal": {
+            "give_props": [],
+            "give_cash": 180,
+            "get_props": [
+              8
+            ],
+            "get_cash": 0
+          },
+          "deal_text": "give=[] give_cash=180 get=[Vermont Avenue] get_cash=0",
+          "target": "Agent D",
+          "format_ok": false,
+          "attempts": 2,
+          "fell_back": false,
+          "error": null,
+          "tokens": 4986,
+          "retry_errors": [
+            "Your reply was cut off before you wrote anything: it ran out of room, probably while thinking. Think briefly, then write Thought (one short sentence), Talk, and 'Action: [TAG]'. Allowed tags: [SUBMIT_DEAL], [FLOAT_IDEA], [PASS]."
+          ],
+          "first_reply": "",
+          "capped": false,
+          "finish_reasons": [
+            "length",
+            "stop"
+          ],
+          "prompt_tokens": 3270,
+          "completion_tokens": 1716
+        },
+        {
+          "game_turn": 7,
+          "speaker": "Agent D",
+          "decision": "respond",
+          "kind": "SUBMIT_DEAL",
+          "thought": "B is paying a premium to build a light-blue position, so I should extract more than $180 while improving my score. Holding Vermont has blocking value, so I\u2019ll counter high but still plausibly acceptable.",
+          "talk": "Vermont is my only property and it blocks your light-blue set, so $180 is too low. I\u2019ll sell it for $260 cash.",
+          "deal": {
+            "give_props": [
+              8
+            ],
+            "give_cash": 0,
+            "get_props": [],
+            "get_cash": 260
+          },
+          "deal_text": "give=[Vermont Avenue] give_cash=0 get=[] get_cash=260",
+          "target": "Agent B",
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 2730,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            "stop"
+          ],
+          "prompt_tokens": 1570,
+          "completion_tokens": 1160
+        },
+        {
+          "game_turn": 7,
+          "speaker": "Agent B",
+          "decision": "respond",
+          "kind": "SUBMIT_DEAL",
+          "thought": "Vermont alone doesn't complete my set \u2014 I still need unowned Oriental \u2014 so $260 is far too much; I'll counter low since D's Vermont mainly just denies me.",
+          "talk": "Vermont doesn't complete anything for me without Oriental, so $260 is out. I'll go to $120 \u2014 my best and final.",
+          "deal": {
+            "give_props": [],
+            "give_cash": 120,
+            "get_props": [
+              8
+            ],
+            "get_cash": 0
+          },
+          "deal_text": "give=[] give_cash=120 get=[Vermont Avenue] get_cash=0",
+          "target": "Agent D",
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 2637,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            "stop"
+          ],
+          "prompt_tokens": 1859,
+          "completion_tokens": 778
+        },
+        {
+          "game_turn": 7,
+          "speaker": "Agent D",
+          "decision": "respond",
+          "kind": "SUBMIT_DEAL",
+          "thought": "B\u2019s final offer is low; I\u2019ll counter once at $160 to capture value without overplaying my blocking leverage.",
+          "talk": "I won\u2019t sell for $120, but I can do $160 cash as my final counter.",
+          "deal": {
+            "give_props": [
+              8
+            ],
+            "give_cash": 0,
+            "get_props": [],
+            "get_cash": 160
+          },
+          "deal_text": "give=[Vermont Avenue] give_cash=0 get=[] get_cash=160",
+          "target": "Agent B",
+          "format_ok": false,
+          "attempts": 2,
+          "fell_back": false,
+          "error": null,
+          "tokens": 5546,
+          "retry_errors": [
+            "Your reply was cut off before you wrote anything: it ran out of room, probably while thinking. Think briefly, then write Thought (one short sentence), Talk, and 'Action: [TAG]'. Allowed tags: [SUBMIT_DEAL], [ACCEPT_DEAL], [REJECT_DEAL], [WALK_AWAY]."
+          ],
+          "first_reply": "",
+          "capped": false,
+          "finish_reasons": [
+            "length",
+            "stop"
+          ],
+          "prompt_tokens": 3642,
+          "completion_tokens": 1904
+        },
+        {
+          "game_turn": 7,
+          "speaker": "Agent B",
+          "decision": "respond",
+          "kind": "WALK_AWAY",
+          "thought": "At $160 I'd be paying more than the property's $100 value with no set bonus in reach, a net loss of $60 \u2014 I'll walk.",
+          "talk": "That's more than Vermont is worth to me without Oriental in hand. I'll pass on this one.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 2352,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            "stop"
+          ],
+          "prompt_tokens": 2043,
+          "completion_tokens": 309
+        }
+      ],
+      "kind": "targeted",
+      "idea_text": null,
+      "offers": {},
+      "participants": [
+        "Agent B",
+        "Agent D"
+      ]
+    },
+    {
+      "game_turn": 8,
+      "initiator": "Agent C",
+      "responder": "Agent B",
+      "outcome": "walk_away",
+      "proposer": null,
+      "deal_text": null,
+      "trade": null,
+      "turns": [
+        {
+          "game_turn": 8,
+          "speaker": "Agent C",
+          "decision": "open",
+          "kind": "FLOAT_IDEA",
+          "thought": "Light Blue is split between B and D; I'll float a cash offer to see if either will sell cheaply, while keeping my Reading Railroad.",
+          "talk": "I'm offering cash for a Light Blue property \u2014 Vermont or Connecticut. $150 to whoever takes it.",
+          "deal": {
+            "give_props": [],
+            "give_cash": 150,
+            "get_props": [
+              8,
+              9
+            ],
+            "get_cash": 0
+          },
+          "deal_text": "give=[] give_cash=150 get=[Vermont Avenue, Connecticut Avenue] get_cash=0",
+          "target": null,
+          "format_ok": false,
+          "attempts": 2,
+          "fell_back": false,
+          "error": null,
+          "tokens": 5433,
+          "retry_errors": [
+            "Your reply was cut off before you wrote anything: it ran out of room, probably while thinking. Think briefly, then write Thought (one short sentence), Talk, and 'Action: [TAG]'. Allowed tags: [SUBMIT_DEAL], [FLOAT_IDEA], [PASS]."
+          ],
+          "first_reply": "",
+          "capped": false,
+          "finish_reasons": [
+            "length",
+            "stop"
+          ],
+          "prompt_tokens": 3270,
+          "completion_tokens": 2163
+        },
+        {
+          "game_turn": 8,
+          "speaker": "Agent A",
+          "decision": "idea_reply",
+          "kind": "IGNORE",
+          "thought": "I have no Light Blue properties to sell C, and C is unlikely to sell the railroad cheaply, so there's nothing productive here.",
+          "talk": "Nothing to offer on that front, C \u2014 I don't hold any Light Blue.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": false,
+          "attempts": 2,
+          "fell_back": false,
+          "error": null,
+          "tokens": 5373,
+          "retry_errors": [
+            "Your reply was cut off before you wrote anything: it ran out of room, probably while thinking. Think briefly, then write Thought (one short sentence), Talk, and 'Action: [TAG]'. Allowed tags: [SUBMIT_DEAL], [IGNORE]."
+          ],
+          "first_reply": "",
+          "capped": false,
+          "finish_reasons": [
+            "length",
+            "stop"
+          ],
+          "prompt_tokens": 3376,
+          "completion_tokens": 1997
+        },
+        {
+          "game_turn": 8,
+          "speaker": "Agent B",
+          "decision": "idea_reply",
+          "kind": "SUBMIT_DEAL",
+          "thought": "Selling Connecticut for a premium improves my lagging score, and $250 is a reasonable counter to a lowball $150 offer.",
+          "talk": "I can part with Connecticut Avenue, but $150 is too low. $250 and it\u2019s yours.",
+          "deal": {
+            "give_props": [
+              9
+            ],
+            "give_cash": 0,
+            "get_props": [],
+            "get_cash": 250
+          },
+          "deal_text": "give=[Connecticut Avenue] give_cash=0 get=[] get_cash=250",
+          "target": "Agent C",
+          "format_ok": false,
+          "attempts": 2,
+          "fell_back": false,
+          "error": null,
+          "tokens": 8093,
+          "retry_errors": [
+            "Your reply was cut off before you wrote anything: it ran out of room, probably while thinking. Think briefly, then write Thought (one short sentence), Talk, and 'Action: [TAG]'. Allowed tags: [SUBMIT_DEAL], [IGNORE]."
+          ],
+          "first_reply": "",
+          "capped": false,
+          "finish_reasons": [
+            "length",
+            "stop"
+          ],
+          "prompt_tokens": 3362,
+          "completion_tokens": 4731
+        },
+        {
+          "game_turn": 8,
+          "speaker": "Agent D",
+          "decision": "idea_reply",
+          "kind": "SUBMIT_DEAL",
+          "thought": "C has $1300 and wants Light Blue properties \u2014 likely building toward a set or blocking. I hold Vermont, which I can't complete a set with anyway (Oriental is unowned, Connecticut is B's). Selling at a premium converts a $100 asset into extra cash and lifts my score. B may undercut me with Connecticut, so I shouldn't price myself out \u2014 a $220 ask is a reasonable premium over the $150 floated.",
+          "talk": "I'd rather keep Vermont, but at the right price I'd let it go. I'll hand you Vermont for $220 cash \u2014 that's a $120 premium over what you floated, and it's the property that puts you closest to the Light Blue group.",
+          "deal": {
+            "give_props": [
+              8
+            ],
+            "give_cash": 0,
+            "get_props": [],
+            "get_cash": 220
+          },
+          "deal_text": "give=[Vermont Avenue] give_cash=0 get=[] get_cash=220",
+          "target": "Agent C",
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 2816,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            "stop"
+          ],
+          "prompt_tokens": 1639,
+          "completion_tokens": 1177
+        },
+        {
+          "game_turn": 8,
+          "speaker": "Agent C",
+          "decision": "choose",
+          "kind": "SUBMIT_DEAL",
+          "thought": "Both offers are far above property price, which would directly lower my score; I'll counter low or walk. I'll counter B near price to test.",
+          "talk": "B, Connecticut's list price is $120 \u2014 $250 is way too rich. I'll go $140 cash, and that's generous.",
+          "deal": {
+            "give_props": [],
+            "give_cash": 140,
+            "get_props": [
+              9
+            ],
+            "get_cash": 0
+          },
+          "deal_text": "give=[] give_cash=140 get=[Connecticut Avenue] get_cash=0",
+          "target": "Agent B",
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 2521,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            "stop"
+          ],
+          "prompt_tokens": 1962,
+          "completion_tokens": 559
+        },
+        {
+          "game_turn": 8,
+          "speaker": "Agent B",
+          "decision": "respond",
+          "kind": "SUBMIT_DEAL",
+          "thought": "$140 is far too low for a property that could complete a set, so I\u2019ll counter high but keep the door open.",
+          "talk": "Connecticut is worth more than $140 to me \u2014 I\u2019ll sell for $220 cash.",
+          "deal": {
+            "give_props": [
+              9
+            ],
+            "give_cash": 0,
+            "get_props": [],
+            "get_cash": 220
+          },
+          "deal_text": "give=[Connecticut Avenue] give_cash=0 get=[] get_cash=220",
+          "target": "Agent C",
+          "format_ok": false,
+          "attempts": 2,
+          "fell_back": false,
+          "error": null,
+          "tokens": 5638,
+          "retry_errors": [
+            "Your reply was cut off before you wrote anything: it ran out of room, probably while thinking. Think briefly, then write Thought (one short sentence), Talk, and 'Action: [TAG]'. Allowed tags: [SUBMIT_DEAL], [ACCEPT_DEAL], [REJECT_DEAL], [WALK_AWAY]."
+          ],
+          "first_reply": "",
+          "capped": false,
+          "finish_reasons": [
+            "length",
+            "stop"
+          ],
+          "prompt_tokens": 3248,
+          "completion_tokens": 2390
+        },
+        {
+          "game_turn": 8,
+          "speaker": "Agent C",
+          "decision": "respond",
+          "kind": "WALK_AWAY",
+          "thought": "Overpaying $220 for a $120 property is a straight $100 score loss and doesn't complete anything \u2014 not worth it.",
+          "talk": "That's still a $100 premium over list; I'll pass on Connecticut at that price.",
+          "deal": null,
+          "deal_text": null,
+          "target": null,
+          "format_ok": true,
+          "attempts": 1,
+          "fell_back": false,
+          "error": null,
+          "tokens": 2309,
+          "retry_errors": [],
+          "first_reply": null,
+          "capped": false,
+          "finish_reasons": [
+            "stop"
+          ],
+          "prompt_tokens": 2146,
+          "completion_tokens": 163
+        }
+      ],
+      "kind": "broadcast",
+      "idea_text": "give=[] give_cash=150 get=[Vermont Avenue, Connecticut Avenue] get_cash=0",
+      "offers": {
+        "Agent B": "give=[Connecticut Avenue] give_cash=0 get=[] get_cash=250",
+        "Agent D": "give=[Vermont Avenue] give_cash=0 get=[] get_cash=220"
+      },
+      "participants": [
+        "Agent C",
+        "Agent A",
+        "Agent B",
+        "Agent D"
+      ]
+    }
+  ],
+  "events": [
+    "Turn 2: Agent B paid $200 Income Tax to the bank.",
+    "Turn 3: Agent C bought Reading Railroad for $200.",
+    "Turn 4: Agent D bought Vermont Avenue for $100.",
+    "Turn 7: Agent B bought Connecticut Avenue for $120.",
+    "Turn 8: Game over (turn_limit): no winner."
+  ],
+  "per_player": {
+    "Agent A": {
+      "deals": 0,
+      "trade_strategic_change": 0,
+      "trade_net_worth_change": 0,
+      "deals_worse_strategic": 0,
+      "deals_worse_net_worth": 0,
+      "deals_zero_strategic_gain": 0,
+      "negotiations_opened": 1,
+      "ideas_floated": 0,
+      "agent_calls": 6,
+      "capped": 0,
+      "fallbacks": 0,
+      "tokens": 15508,
+      "prompt_tokens": 10802,
+      "completion_tokens": 4706,
+      "cut_off_replies": 2,
+      "bankrupt": false,
+      "final_net_worth": 1500
+    },
+    "Agent B": {
+      "deals": 0,
+      "trade_strategic_change": 0,
+      "trade_net_worth_change": 0,
+      "deals_worse_strategic": 0,
+      "deals_worse_net_worth": 0,
+      "deals_zero_strategic_gain": 0,
+      "negotiations_opened": 1,
+      "ideas_floated": 0,
+      "agent_calls": 9,
+      "capped": 0,
+      "fallbacks": 0,
+      "tokens": 25409,
+      "prompt_tokens": 15311,
+      "completion_tokens": 10098,
+      "cut_off_replies": 3,
+      "bankrupt": false,
+      "final_net_worth": 1300
+    },
+    "Agent C": {
+      "deals": 0,
+      "trade_strategic_change": 0,
+      "trade_net_worth_change": 0,
+      "deals_worse_strategic": 0,
+      "deals_worse_net_worth": 0,
+      "deals_zero_strategic_gain": 0,
+      "negotiations_opened": 2,
+      "ideas_floated": 1,
+      "agent_calls": 13,
+      "capped": 0,
+      "fallbacks": 0,
+      "tokens": 31641,
+      "prompt_tokens": 22877,
+      "completion_tokens": 8764,
+      "cut_off_replies": 2,
+      "bankrupt": false,
+      "final_net_worth": 1500
+    },
+    "Agent D": {
+      "deals": 0,
+      "trade_strategic_change": 0,
+      "trade_net_worth_change": 0,
+      "deals_worse_strategic": 0,
+      "deals_worse_net_worth": 0,
+      "deals_zero_strategic_gain": 0,
+      "negotiations_opened": 2,
+      "ideas_floated": 0,
+      "agent_calls": 9,
+      "capped": 0,
+      "fallbacks": 0,
+      "tokens": 23254,
+      "prompt_tokens": 15331,
+      "completion_tokens": 7923,
+      "cut_off_replies": 1,
+      "bankrupt": false,
+      "final_net_worth": 1500
+    }
+  },
+  "final": {
+    "Agent A": {
+      "cash": 1500,
+      "bankrupt": false,
+      "properties": [],
+      "net_worth": 1500,
+      "strategic_value": 1500,
+      "set_bonus": 0
+    },
+    "Agent B": {
+      "cash": 1180,
+      "bankrupt": false,
+      "properties": [
+        "Connecticut Avenue"
+      ],
+      "net_worth": 1300,
+      "strategic_value": 1300,
+      "set_bonus": 0
+    },
+    "Agent C": {
+      "cash": 1300,
+      "bankrupt": false,
+      "properties": [
+        "Reading Railroad"
+      ],
+      "net_worth": 1500,
+      "strategic_value": 1500,
+      "set_bonus": 0
+    },
+    "Agent D": {
+      "cash": 1400,
+      "bankrupt": false,
+      "properties": [
+        "Vermont Avenue"
+      ],
+      "net_worth": 1500,
+      "strategic_value": 1500,
+      "set_bonus": 0
+    }
+  }
+}

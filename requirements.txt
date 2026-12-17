@@ -1,0 +1,3 @@
+# Python 3.10 or newer (developed on 3.11). Everything else is the standard library.
+openai==3.66.0
+python-dotenv==1.2.4

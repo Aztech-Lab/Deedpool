@@ -161,6 +161,7 @@ def get_valid_action(game, agent, speaker, listener, decision, first_call,
 
     def ask(call):
         """Run one agent call and note why the model's reply ended (None if no model was used)."""
+        game.notify("ask", player=speaker.playerName, decision=decision)
         calls_before = llm_client.total_calls
         text = call()
         finish_reasons.append(llm_client.last_finish_reason if llm_client.total_calls > calls_before else None)
@@ -232,7 +233,19 @@ def get_valid_action(game, agent, speaker, listener, decision, first_call,
     )
 
 
+def _deal_dict(deal):
+    """A Deal as plain data (property ids), from the speaker's point of view."""
+    if deal is None:
+        return None
+    return {"give": list(deal.give_props), "give_cash": deal.give_cash,
+            "get": list(deal.get_props), "get_cash": deal.get_cash}
+
+
 def _print_turn(game, turn):
+    game.emit("say", player=turn.speaker, decision=turn.decision, kind=turn.kind,
+              thought=turn.thought, talk=turn.talk, target=turn.target, deal=_deal_dict(turn.deal),
+              retried=turn.attempts > 1, fell_back=turn.fell_back, capped=turn.capped,
+              problem=turn.error if (turn.fell_back or turn.capped) else None, tokens=turn.tokens)
     if game.showThoughts and turn.thought:
         print(f"     [thought] {turn.thought}")
     if turn.talk:
@@ -418,6 +431,7 @@ def run_negotiation(game, initiator, responder=None, max_turns=6):
     choices = [responder] if responder else game.tradePartners(initiator)
     print(f"  [NEGOTIATION] {initiator.playerName} may open a trade with "
           f"{', '.join(p.playerName for p in choices)}.")
+    game.emit("negotiation", player=initiator.playerName, partners=[p.playerName for p in choices])
     try:
         for index in range(max_turns):
             agent = agents[speaker.playerName]
@@ -491,6 +505,8 @@ def run_negotiation(game, initiator, responder=None, max_turns=6):
         game.releaseLocks()  # every offer closes when the negotiation ends, however it ends
 
     result.participants = list(dict.fromkeys(t["speaker"] for t in result.turns))
+    game.emit("negotiation_end", player=initiator.playerName, partner=result.responder,
+              outcome=result.outcome, kind=result.kind)
     if result.outcome != "declined":
         print(f"  [NEGOTIATION] Outcome: {result.outcome}")
     return result

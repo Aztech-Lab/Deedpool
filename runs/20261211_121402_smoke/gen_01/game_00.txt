@@ -1,0 +1,221 @@
+
+Agent A rolled a 10 
+  -> Landed on: Jail (Just Visiting) (Space 10)
+
+Agent B rolled a 5 
+  -> Landed on: Reading Railroad (Space 5)
+  -> [DECISION] Agent B considers Reading Railroad ($200).
+     [thought] Reading Railroad is a solid buy — $200 list value, and railroads have the biggest set bonus ($240). Always buy an unowned property I land on.
+     Agent B: "I'll take Reading Railroad for $200."
+     -> [BUY]
+  -> ACTION: Agent B bought Reading Railroad for $200.
+  [NEGOTIATION] Agent B may open a trade with Agent A, Agent C, Agent D.
+     [thought] Nobody owns anything yet, so there's no property to trade for right now. I'll save my negotiation for when there's something worth acquiring.
+     Agent B: "Nothing to negotiate yet — I'll hold my turn."
+     -> [PASS]
+
+Agent C rolled a 4 
+  -> Landed on: Income Tax (Space 4)
+  -> TRANSACTION: Agent C paid $200 Income Tax to the bank.
+  [NEGOTIATION] Agent C may open a trade with Agent A, Agent B, Agent D.
+     [thought] I have no properties and $1300 cash. No one has properties worth trading for except B's Reading Railroad, which B won't sell cheaply and I can't complete a railroad set anyway (only one other railroad exists). No properties are available to buy since I didn't land on one this turn's action. Best to pass and wait to buy on my own landings.
+     Agent C: "Nothing to trade for right now—I'll hold my cash and wait for a property to land on."
+     -> [PASS]
+
+Agent D rolled a 6 
+  -> Landed on: Oriental Avenue (Space 6)
+  -> [DECISION] Agent D considers Oriental Avenue ($100).
+     [thought] Oriental Avenue is a cheap unowned property and I can easily afford it. Always buy unowned properties I land on—free option value and trade fodder.
+     Agent D: "Buying Oriental Avenue to start building my position."
+     -> [BUY]
+  -> ACTION: Agent D bought Oriental Avenue for $100.
+  [NEGOTIATION] Agent D may open a trade with Agent A, Agent B, Agent C.
+     [thought] I don't own anything I want to sell, and no opponent holds a property I need for my Light Blue set (Vermont and Connecticut are still unowned). Agent B has Reading Railroad but paying a premium there isn't worth it yet. Best to preserve cash and wait for a chance to buy Light Blue pieces when I land on them. No productive trade to open now.
+     Agent D: "Nothing on the table right now—I'll hold my position and wait for the board to develop."
+     -> [PASS]
+
+Agent A rolled a 9 
+  -> Landed on: Placeholder 19 (Space 19)
+  [NEGOTIATION] Agent A may open a trade with Agent B, Agent C, Agent D.
+     [thought] No property landed on this turn is given, so I should use my negotiation to convert idle cash into properties. Agent C has the most cash but no properties — most willing seller? Actually C owns nothing to sell. Agent D owns Oriental Avenue, a Light Blue piece; buying it from D would give me a foothold. But D may not sell cheap. Best move: float an idea to everyone asking for properties, since I have $1500 and nothing. I'll target the Light Blue group and Railroad. Let me float a broad idea wanting a property, offering cash.
+     Agent A: "I've got plenty of cash and no properties. Anyone willing to sell me a property for a fair price? I'm especially interested in Oriental Avenue or Reading Railroad."
+     -> [FLOAT_IDEA] gives $250 and gets Oriental Avenue + Reading Railroad
+     [thought] Agent A offers $250 for Reading Railroad (list $200). That's above list, but selling it would drop my score by $200 property and gain $250 cash — a net +$50. However, holding Reading Railroad is my only path to the Railroad set bonus ($240) if Pennsylvania Railroad comes up. Also, $250 for a $200 property is only 1.25x, below my 1.5x target. I'll counter at a higher price to sell a spare I don't strictly need, but honestly Railroad is my set path. Let me counter at $350 — if A bites, that's a strong premium; if not, I keep my railroad.
+     Agent B: "Reading Railroad is my only property and my path to a railroad set, so it'd take a real premium. I'll sell it for $350."
+     -> [SUBMIT_DEAL] to Agent A: gives Reading Railroad and gets $350
+     [thought] Agent A is broadcasting for properties and has cash to spend. I own nothing, so I can't sell him anything. But I could sell him... nothing. I have no properties to offer. I could try to buy a property from him—but he owns none. Best move is to ignore this idea; there's nothing productive here for me.
+     Agent C: "Nothing to offer here—I don't own any properties yet."
+     -> [IGNORE]
+     [thought] Agent A wants Oriental Avenue and offers around $250 for it. My list value is $100, so selling for $250 is a big flip profit (+$150 cash over list). Cash is king and I don't have the Light Blue set yet. I'll sell at a premium, asking $300 for it—well above list, and A has $1500 so can afford it.
+     Agent D: "Oriental Avenue is yours for $300 cash—that's a clean premium over its $100 list, and it's the only property I own. Take it and you're on the board."
+     -> [SUBMIT_DEAL] to Agent A: gives Oriental Avenue and gets $300
+     [thought] Both offers are big premiums. Reading Railroad at $350 is $150 over list — but if I get it, I only need Pennsylvania Railroad (unowned, $200) to complete the railroad set for a $240 bonus. That's a strong path. However, B is my rival and selling me the railroad means I could complete the set — B wants a premium, and $350 is steep. Oriental at $300 is $200 over list, and I'd still need two more Light Blue properties (Vermont $100, Connecticut $120) to complete that set, total investment $520+ for a $192 bonus — worse. The railroad path is better: $350 + $200 = $550 for a $240 bonus plus rising rent and two properties worth $400. But I can't guarantee landing on Pennsylvania. Still, railroad rent grows and it's a solid asset. Let me counter B down a bit but the offer is acceptable. I'll try to negotiate B down to ~$300, but I risk losing it. Actually B said it'd take a real premium and set $350. I'll counter at $300; if rejected I can reconsider. But better to secure it — accept at $350? My strategy says pay up to list + half set bonus for the final piece of a set. This isn't the final piece though. I'll counter B at $300 and keep D as backup.
+     Agent A: "Reading Railroad at $350 is steep for a single piece. I'll give you $300 cash — a solid premium over its $200 list — and you keep your cash flexible to grab Pennsylvania later."
+     -> [SUBMIT_DEAL] to Agent B: gives $300 and gets Reading Railroad
+     [thought] Agent A offers $300 for Reading Railroad, which is above its $200 list value. My score would drop by $200 (property) and gain $300 cash — net +$100. But holding Reading gives me a path to the Railroad set bonus of $240 if I can get Pennsylvania. Still, I can't count on landing on Pennsylvania, and $300 cash is a guaranteed +$100 score gain. However, selling my only property means no rent income and no set potential. Let me counter higher — ask for $400, which would be a clear +$200 gain, or at least push toward a number that makes selling worthwhile given I lose the set path.
+
+Actually, let me think about score: selling at $300 = +$100 score now. Keeping it = $200 value + potential $240 bonus later. The premium isn't huge. I'll counter at $400 to maximize, and if he balks I keep the railroad.
+     Agent B: "$300 is a fair premium, but Reading is my only path to the Railroad set bonus. Make it $400 and it's yours."
+     -> [SUBMIT_DEAL] to Agent A: gives Reading Railroad and gets $400
+     [thought] B is now asking $400, going up — that's $200 over list, and I'd still need Pennsylvania ($200) to complete the set, total $600 for a $240 bonus. That's too much; the set bonus wouldn't justify it and B is squeezing me. B clearly doesn't want to sell and is anchoring high. Better to walk away from B and instead secure Oriental Avenue from D, which is a real property I can build on. But D's $300 is also steep. Let me reject B's $400 and counter D down toward list.
+
+Actually, I should decide: reject B, then this negotiation is over (one negotiation per turn — but this is still the same negotiation). I can only continue with B or walk away. Let me walk away from B and not overpay.
+     Agent A: "$400 is too rich for a single railroad — I'd be paying $600 total with Pennsylvania just for a $240 bonus. I'll pass."
+     -> [REJECT_DEAL]
+     [thought] Agent A walked away from $400. He earlier offered $300. Selling at $300 gives me +$100 net score immediately, but loses my only property and the Railroad set path. Given A won't go higher, and I value keeping the set path, I'll hold. Actually, +$100 guaranteed vs uncertain set bonus — but I can still buy Pennsylvania myself if I land on it. Holding Reading keeps that alive. I'll walk away and keep my railroad.
+     Agent B: "Understood — I'll hold onto Reading and chase Pennsylvania myself."
+     -> [WALK_AWAY]
+  [NEGOTIATION] Outcome: walk_away
+
+Agent B rolled a 4 (Doubles!)
+  -> Landed on: Connecticut Avenue (Space 9)
+  -> [DECISION] Agent B considers Connecticut Avenue ($120).
+     [thought] Connecticut Avenue is a solid buy at list price; property value counts toward my score and buying is nearly always positive. I can afford it easily.
+     Agent B: "I'll take Connecticut Avenue for $120."
+     -> [BUY]
+  -> ACTION: Agent B bought Connecticut Avenue for $120.
+  [NEGOTIATION] Agent B may open a trade with Agent A, Agent C, Agent D.
+     [thought] I hold Reading Railroad and Connecticut Avenue. Both Pennsylvania Railroad ($200) and Vermont Avenue ($100) are unowned, so I can't trade for them — only buy when I land. My only tradeable target is Oriental Avenue from Agent D, which would complete my Light Blue set (+$192 bonus). Oriental's list is $100, and completing the set is worth it, but D holds only one property and may not sell cheap. I'll offer a modest premium — up to list plus a bit — but my notes say don't overpay. Let me offer $130, which is list + $30, still profitable given the $192 bonus (I'd gain $100 list + $192 bonus = $292 in score for $130 cash — clearly positive). Actually I should keep the offer lower to start; $120 is list + $20. I'll offer $120.
+     Agent B: "Agent D, I'd like Oriental Avenue to round out my Light Blue group. I'll give you $120 cash for it — a fair premium over its $100 price."
+     -> [SUBMIT_DEAL] to Agent D: gives $120 and gets Oriental Avenue
+     [thought] B wants Oriental Avenue to complete the Light Blue set — that's worth $192 bonus plus doubled rents, so the $120 offer is far too cheap. I should counter high. If I sell, I want a big premium, or I could ask for Connecticut Avenue instead to block B's set while building toward my own. Let me counter for a strong cash premium — list is $100, and completing their set is very valuable to them. I'll ask $300.
+     Agent D: "Oriental Avenue is the missing piece of your Light Blue set, so $120 is way too low. I'll part with it for $300 cash."
+     -> [SUBMIT_DEAL] to Agent B: gives Oriental Avenue and gets $300
+     [thought] D wants $300 for Oriental, list $100. Completing the set gives me +$100 list +$192 bonus = $292 in score value, but I'd pay $300 cash — a net loss of ~$8. That's not worth it. My notes warn against paying 2x+ list for a single property. I'll counter at $180 — that keeps my net positive (gain $292, pay $180 = +$112). If D won't come down, I walk.
+     Agent B: "$300 is too rich for me — that's triple list. I'll meet you at $180 cash, which is a solid premium for a single property."
+     -> [SUBMIT_DEAL] to Agent D: gives $180 and gets Oriental Avenue
+     [thought] $180 is still below what completing their set is worth to them, but it's a solid premium (1.8x list) and cash is king per my doctrine. However, giving B the Light Blue set hands them a $192 bonus plus doubled rents — that's a real swing. Let me push for a bit more, around $240, which is still a good flip for me while making them pay closer to set value. If they won't budge, $180 is arguably acceptable but I'll try one more raise.
+     Agent D: "$180 is closer, but you're getting a $192 set bonus and doubled rents out of this. Meet me at $240 and it's yours."
+     -> [SUBMIT_DEAL] to Agent B: gives Oriental Avenue and gets $240
+     [thought] At $240, I gain $100 list + $192 bonus = $292 in score, pay $240 cash — net +$52. That's positive, so it's a good deal. Accepting is clearly better than walking. I'll accept.
+     Agent B: "Fair enough — $240 completes my set and still leaves me ahead. Deal."
+     -> [ACCEPT_DEAL]
+  -> ACTION: Trade Accepted and Executed.
+
+  -> [BATNA EVALUATOR]:
+     Agent D Equity Shift: $1500 -> $1640 (Delta: $140)
+     Agent B Equity Shift: $1500 -> $1360 (Delta: $-140)
+     Strategic value (with set bonus): Agent D +140, Agent B -140
+  [NEGOTIATION] Outcome: deal
+
+Agent B rolled a 8 
+  -> Landed on: Community Chest (Space 17)
+  -> ACTION: Agent B drew a card on Community Chest.
+  [NEGOTIATION] Agent B may open a trade with Agent A, Agent C, Agent D.
+     [thought] I don't own any unowned property to buy this turn (no landing info given, so I'm just negotiating). My best path to a set bonus is completing the Light Blue set (need Vermont Avenue) or Railroad set (need Pennsylvania Railroad). Both are unowned though — no opponent owns them, so I can't trade for them. Since no opponent owns any properties, there's nothing to trade for. Best to pass and wait to land on Vermont or Pennsylvania.
+     Agent B: "Nothing to trade for right now since no one owns any properties — I'll hold my cash and wait."
+     -> [PASS]
+
+Agent C rolled a 9 
+  -> Landed on: Placeholder 13 (Space 13)
+  [NEGOTIATION] Agent C may open a trade with Agent A, Agent B, Agent D.
+     [thought] I have $1300 cash but no properties, which is a weak score position. Agent B holds two Light Blue properties and one Railroad, and is the only one with properties. I should try to acquire a property. The cheapest path to real score is to buy a property from Agent B — but B likely won't sell cheaply. Better: target Agent A or D who have no properties and no reason to hold out? They have none either. So my only trade partner with properties is B. I could offer to buy Reading Railroad or a Light Blue, but B is building sets and won't sell. Alternatively, I should just pass and wait to buy on my own landing — but I have no properties and limited rolls. Let me try buying Pennsylvania Railroad? It's unowned — can't buy without landing. 
+
+Best move: try to acquire a property from B at a fair price. B owns Oriental and Connecticut (2 of 3 Light Blue). B needs Vermont (unowned). B doesn't need to sell. But cash flexibility might tempt. I'll offer to buy Reading Railroad for list ($200) — but that breaks nothing for B's sets. Actually B holds only 1 railroad, so selling Reading doesn't lose a bonus. Offer $200 for Reading Railroad. That gives me a property and score. But B may refuse since railroads grow with count and B might want Pennsylvania.
+
+Let me instead offer for Connecticut or Oriental — no, B is completing Light Blue set.
+
+I'll target Reading Railroad at list price. If refused, fine.
+
+Actually, a smarter play: float an idea to all to sell me any property at list price. That maximizes chance someone bites. But broadcast at list price — B might sell Reading. Let me do targeted to B for Reading Railroad at $200.
+     Agent C: "I'll offer $220 for Reading Railroad — slight premium to tempt."
+     -> [SUBMIT_DEAL] to Agent B: gives $220 and gets Reading Railroad
+     [thought] Agent C offers $220 for Reading Railroad, which is only $20 above list value ($200). That's a poor premium — my strategy says aim for 1.5–2x list for spare properties, and Reading is my only railroad. Selling it would lose me my path to the $240 railroad set bonus (I'd need Pennsylvania). $220 < list + potential bonus value. I should reject or counter higher. Let me counter at $350 to see if they bite, but $220 is clearly too low. Actually, cash counts fully toward score, so $220 vs $200 list is a small gain but loses my railroad set path. I'll counter high.
+     Agent B: "$220 is barely above list — Reading is my railroad and I'm chasing the set bonus. I'd need $360 to part with it."
+     -> [SUBMIT_DEAL] to Agent C: gives Reading Railroad and gets $360
+     [thought] $360 for Reading Railroad is above list ($200) plus the full railroad set bonus ($240) would be $440 — so $360 is within my acceptable ceiling if it unlocked the set. But I don't own Pennsylvania Railroad, so buying Reading only gives me a lone railroad worth $200 to my score; I'd be paying $360 for a $200 asset, a net loss of $160 unless I later get Pennsylvania. Pennsylvania is unowned and I can't buy it without landing. That's too speculative. I should reject — paying $360 for a $200 property is a bad deal.
+     Agent C: "That's too steep — Reading alone is worth $200 to my score and I don't hold the other railroad, so $360 would be a straight loss for me. I'll pass."
+     -> [REJECT_DEAL]
+     [thought] Agent C won't pay a premium and doesn't value Reading beyond list. No profitable deal here — selling at $220 would gain me only $20 cash but lose my railroad set path. I should walk away and keep Reading.
+     Agent B: "Fair enough — I'll hold onto Reading then. No deal."
+     -> [WALK_AWAY]
+  [NEGOTIATION] Outcome: walk_away
+
+Agent D rolled a 6 
+  -> Landed on: Placeholder 12 (Space 12)
+  [NEGOTIATION] Agent D may open a trade with Agent A, Agent B, Agent C.
+     [thought] I have no properties and lots of cash. Agent B holds two Light Blue properties and a Railroad. I could try to buy a set piece, but B's properties are worth a lot to B (near-complete sets). Better to wait for landing opportunities rather than overpay. However, I have a turn to negotiate. A cheap approach: offer to buy Pennsylvania Railroad isn't possible (unowned). I could try to buy Connecticut/Oriental from B, but B would demand a premium. Let me try to acquire Reading Railroad or a Light Blue piece cheaply — but B knows I'd be building toward a set. A modest offer to B for Connecticut Avenue at list+premium. Actually with no properties, my cash is my strength; flipping isn't relevant. Let me make a fair offer to B for a Light Blue property to start a set, but not overpay. I'll offer $150 for Oriental Avenue (list $100). That's modest and might get rejected; better to float an idea to all to see who sells cheap. But A and C have no properties. Only B has properties. So float idea to B only effectively.
+
+Let me just make a direct offer to B for Connecticut Avenue at $180 (1.5x list) — but that hands B cash and gives me a set piece. The set bonus is $192 for full Light Blue; I'd need all three. B holds two. Getting both would be expensive. Not worth chasing now.
+
+Better: pass and keep cash, wait to land on properties. Actually opening a negotiation is optional. I'll make a lowball offer to B for Reading Railroad ($200 list) at $220 to test, but that's giving cash for a property — neutral-ish. Not clearly profitable.
+
+I'll just PASS to preserve cash and buy when I land.
+     Agent D: "(to no one) I'll hold my cash and wait for landing opportunities."
+     -> [PASS]
+
+Agent A rolled a 12 (Doubles!)
+  -> Landed on: Placeholder 31 (Space 31)
+  [NEGOTIATION] Agent A may open a trade with Agent B, Agent C, Agent D.
+     [thought] I have no properties and lots of cash. Agent B holds two Light Blue properties and a Railroad, but Agent C and D own nothing — they have nothing to trade. My best move is to convert cash into property by buying from Agent B. B owns Connecticut and Oriental (Light Blue) and Reading Railroad. I could try to buy one property. Let me float an idea to everyone, but only B owns properties. Actually, only B has anything to sell. Let me make a targeted offer to B for a property. Reading Railroad at $200 list; I'll offer above list to get a valuable piece. But B holding two Light Blue means B might want to complete that set — B would be reluctant to sell Light Blue. Reading Railroad: B has only 1 railroad, and Pennsylvania is unowned, so B doesn't have the set. I could buy Reading Railroad. Let me offer cash for it.
+
+Actually, better: float an idea to all players asking for any property, so C and D (who have cash but no properties) can't help, but B can respond. But floating won't get me much. Let me directly offer B for Reading Railroad — a property B doesn't have a set in.
+     Agent A: "I'll buy Reading Railroad from you for $260 — a solid premium over its $200 price."
+     -> [SUBMIT_DEAL] to Agent B: gives $260 and gets Reading Railroad
+     [thought] A offers $260 for Reading Railroad, which is $60 above list. But Reading is my only railroad and it's part of a set bonus ($240 if I complete it) — though I don't own Pennsylvania. Still, selling Reading loses me $200 list value for $260 cash, net +$60, which is positive. However, holding it keeps me at net worth $1360 with cash $940; selling gives cash $1200 + Oriental $100 + Connecticut $120 = $1420, actually +$60. But I'd rather keep the railroad for the set potential and it's only a small gain. Actually a +$60 score gain is real. But I want to maximize score — and keeping Reading denies others a railroad. Let me counter for more, aiming $300, since it's worth denying. Actually accepting nets +$60 cleanly. Let me push for a bit more but risk losing the deal. I'll counter at $300.
+     Agent B: "Reading Railroad is my only railroad and blocks anyone from the set bonus — $260 is too low. I'll sell for $300."
+     -> [SUBMIT_DEAL] to Agent A: gives Reading Railroad and gets $300
+     [thought] B wants $300 for Reading Railroad. List is $200. A railroad set bonus is $240 but I'd need Pennsylvania too (unowned). Paying $300 is a premium but Reading is worth having — it blocks others and I can grab Pennsylvania later. However, $300 is well above list + half bonus consideration. Let me counter at $280 to split the difference, staying reasonable.
+     Agent A: "$300 is steep. Let's meet at $280 and we're done."
+     -> [SUBMIT_DEAL] to Agent B: gives $280 and gets Reading Railroad
+     [thought] $280 for Reading Railroad: I give up a $200 list property for $280 cash, net +$80 to my score. That's a clean positive gain, and I have no path to the railroad set anyway (Pennsylvania is unowned but I can't guarantee landing on it). Accept.
+     Agent B: "$280 works — deal."
+     -> [ACCEPT_DEAL]
+  -> ACTION: Trade Accepted and Executed.
+
+  -> [BATNA EVALUATOR]:
+     Agent A Equity Shift: $1500 -> $1420 (Delta: $-80)
+     Agent B Equity Shift: $1360 -> $1440 (Delta: $80)
+     Strategic value (with set bonus): Agent A -80, Agent B +80
+  [NEGOTIATION] Outcome: deal
+
+Agent A rolled a 5 
+  -> Landed on: Chance (Space 36)
+  -> ACTION: Agent A drew a card on Chance.
+  [NEGOTIATION] Agent A may open a trade with Agent B, Agent C, Agent D.
+     [thought] I have $1220 in idle cash and only one property. The best conversion is to grab Pennsylvania Railroad to complete the Railroad set ($240 bonus). It's unowned, so I can't buy it directly — but I can float an idea. Actually, no one owns it, so a trade won't work. Let me instead try to buy a property from an opponent. Agent B has two Light Blue properties but is unlikely to sell cheaply. Better: float an idea to everyone to sell me any property for cash, since I'm cash-rich and property-poor.
+     Agent A: "I've got plenty of cash and want to turn it into property. I'll pay well above list price to anyone willing to sell me a property this turn."
+     -> [FLOAT_IDEA] gives $200 and gets Connecticut Avenue + Oriental Avenue
+     [thought] Agent A wants both my Light Blue properties, which would destroy my path to the $192 set bonus. I hold 2 of 3 Light Blue; Vermont is still unowned. Selling both for $200 is a big loss (list value $220 plus potential set). I could counter by offering to sell just one at a premium, but A's offer is for both. Actually, I don't need to sell at all — A is the buyer. I'll just ignore; no profitable deal here since selling would cost me my set path and $200 is below list.
+     Agent B: "No deal — those two are my Light Blue set pieces and I'm not parting with them for $200."
+     -> [IGNORE]
+     [thought] Agent A wants to buy properties, but I own none to sell. I have only cash. I could try to buy Reading Railroad from Agent A, but he just paid $280 for it and clearly wants to accumulate property, not sell. No realistic deal for me here.
+     Agent C: "Nothing for me in this one—I've got no properties to sell."
+     -> [IGNORE]
+     [thought] Agent A wants properties from Agent B, not from me. I own nothing, so I have nothing to sell. But I have cash and could try to buy Reading Railroad from Agent A—though he just paid $280 for it and clearly wants to accumulate property, not sell. Unlikely to work, and floating a buy offer here doesn't fit his "I want to buy" idea. Best to stay out of this one and keep my cash.
+     Agent D: "Nothing to offer here—I don't hold the properties you're after. Good luck with the bidding."
+     -> [IGNORE]
+  [NEGOTIATION] Outcome: no_offers
+
+Agent B rolled a 6 
+  -> Landed on: Placeholder 23 (Space 23)
+  [NEGOTIATION] Agent B may open a trade with Agent A, Agent C, Agent D.
+     [thought] Vermont Avenue is the last Light Blue property I need to complete my set, worth a $192 bonus. It's unowned, so no one can trade it to me — I can only buy it by landing on it. No trade can help me complete a set right now, and I don't want to give up cash for properties I don't need. Best to pass and hope to land on Vermont.
+     Agent B: "Nothing on the table helps me right now, so I'll hold my cash and position."
+     -> [PASS]
+
+*** GAME OVER (turn_limit): Agent D wins ***
+
+============================================================
+GAME SUMMARY
+============================================================
+Turns played: 12
+Winner: Agent D (highest score after 12 turns)
+Agent A: cash $1220, net worth $1420, score $1420 (net worth + set bonus)
+    properties: Reading Railroad
+Agent B: cash $1220, net worth $1440, score $1440 (net worth + set bonus)
+    properties: Connecticut Avenue, Oriental Avenue
+Agent C: cash $1300, net worth $1300, score $1300 (net worth + set bonus)
+    properties: none
+Agent D: cash $1640, net worth $1640, score $1640 (net worth + set bonus)
+    properties: none
+Negotiation phases: 11  {'declined': 6, 'walk_away': 2, 'deal': 2, 'no_offers': 1}  (ideas floated: 2)
+Agent replies: 34  (format problems: 0, retried after an invalid reply: 0, used default after retry: 0)
+Deals executed: 2
+Per player (trades scored against not trading; worse = below 0, score/net worth):
+  player     deals      score  net worth  worse s/n  zero gain  opened  ideas  calls  capped  tokens
+  Agent A        1        -80        -80        1/1          0       3      2      6       0   14569
+  Agent B        2        -60        -60        1/1          0       4      0     16       0   35273
+  Agent C        0         +0         +0        0/0          0       2      0      5       0   11260
+  Agent D        1       +140       +140        0/0          0       2      0      7       0   15457
+LLM calls: 34   tokens used: 76559 (sent 70878, replies 5681)   empty replies: 0   cut off by the reply limit: 0

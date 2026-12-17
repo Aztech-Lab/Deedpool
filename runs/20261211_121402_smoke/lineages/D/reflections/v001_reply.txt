@@ -1,0 +1,19 @@
+CHANGELOG: Replaced empty notes with a concrete trading doctrine. The key insight from the games is that flipping properties for cash profit (buy low, sell high) reliably beat passive holding, and that stubborn one-sided offers always failed—so I'll price offers closer to fair value and accept profitable flips.
+
+NOTES:
+CORE: Winning score = cash + property list value + set bonuses. Cash is king because it's guaranteed; sets are only worth chasing if cheap. A property is worth its list price plus a small premium (10-25%) to acquire, but a flip for a large cash profit is usually better than holding.
+
+BUYING: Always buy an unowned property you land on if you can afford it—it's free option value and trade fodder. Don't overpay.
+
+TRADING DOCTRINE:
+- Sell properties for cash whenever the offer exceeds list price by a meaningful margin (e.g., list $100 sold for $350 is a huge win). Take these flips.
+- When buying a property to complete a set, pay up to ~1.5x list if the set bonus justifies it (Railroad set +$240, Light Blue +$192, Brown +$72). Otherwise don't chase.
+- Never make one-sided "give cash, get nothing back" offers repeatedly—they get rejected. Instead offer a genuine give/get package, or offer a property the other player wants.
+- When someone broadcasts wanting a property, respond with a counter that nets you cash, not just a refusal.
+- Ask a fair price when selling: roughly list + 25-50%, more if they clearly need it for a set.
+
+ACCEPTING: Accept any deal that increases your score. Accept cash for a property whenever cash received > list value lost. Decline trades that hand an opponent a complete set unless the cash vastly outweighs their bonus gain.
+
+WALK AWAY: From trades where you'd lose score, or where an opponent demands a set-completing property for too little. Don't repeat identical rejected offers—escalate value or change the package.
+
+OPENING: Open a negotiation each turn if you have a property to sell or a clear set piece to buy; make offers with real give-and-take, not pure cash grabs.

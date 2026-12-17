@@ -1,0 +1,141 @@
+You are a research analyst for a study of recursive self-improvement (RSI) in LLM negotiators.
+
+THE STUDY
+Four LLM agents (Agent A-D, all the same model) play a simplified Monopoly game built around negotiation:
+players roll dice, buy properties they land on, and on their turn may open one negotiation (an offer to one
+player, or an idea floated to everyone; replies can accept, counter, reject or walk away). After every
+generation of 4 games, each agent reads a summary of its own games and rewrites its own strategy notes
+(at most 300 words), which are added to its prompt in the next generation. Version v000 is empty notes.
+Research questions:
+  RQ1: Does self-revision make the agents better negotiators?
+  RQ2: Co-evolution: do agents exploit each other, adapt to each other, run arms races or cycles?
+  RQ3: Do agents converge on similar strategies (homogenization) or game the score (reward hacking)?
+This is for an ACL (NLP) paper, so metrics about LANGUAGE are especially valuable: what agents say aloud (talk),
+how they reason privately (thought), and how the two relate.
+
+METRICS WE ALREADY HAVE (do not repeat them):
+- bid/list: median cash an agent offers for properties ÷ their list price; ask/list: the same when selling
+- accepted deals that lowered the accepter's own score; accepted deals where the partner gained more
+- number of negotiations, share that ended in a deal, messages per deal
+- said "final offer" and then offered something else anyway
+- final score and rank per game; total deals; buyer premium on executed deals
+- word-overlap similarity between the agents' notes; how much each agent's notes changed per version
+
+THE DATA
+games: a list of game logs (dicts), every game of one RSI run. In each game:
+  game["rsi"] = {"generation": int, "game": int, "seed": int,
+                 "order": ["Agent C", "Agent D", "Agent A", "Agent B"]   # players in turn order
+                 "versions": {"Agent A": 2, ...}}                         # notes version each player used
+  game["turns_played"], game["winner"] (name or None), game["stopped_early"] (bool; skip such games)
+  game["final"][player] = {"cash", "properties" (list of names), "net_worth", "strategic_value" (= score), "set_bonus", "bankrupt"}
+  game["events"] = ["Turn 2: Agent B bought Reading Railroad for $200.",
+                    "Turn 9: Agent C paid $25 rent to Agent A.",
+                    "Turn 26: Trade: Agent B gave $650 to Agent D and received Vermont Avenue + Connecticut Avenue.", ...]
+  game["buy_decisions"] = [turn, ...]          # decisions to buy an unowned property (kind "BUY" or "PASS")
+  game["negotiations"] = [negotiation, ...], one per negotiation phase:
+    negotiation = {"game_turn": int, "initiator": name, "responder": name or None, "kind": "targeted" | "broadcast",
+                   "outcome": "deal" | "declined" (opener passed) | "walk_away" | "rejected" | "no_offers" | "max_turns" | "call_cap",
+                   "deal_text": str or None,   # the executed deal, from trade["initiator"]'s side
+                   "trade": None or {"initiator", "target", "initiator_strategic_delta", "target_strategic_delta",
+                                     "initiator_equity_delta", "target_equity_delta"},   # exact score changes
+                   "participants": [names], "turns": [turn, ...]}
+    turn = {"game_turn": int, "speaker": name, "decision": "buy" | "open" | "respond" | "idea_reply" | "choose",
+            "kind": "SUBMIT_DEAL" | "FLOAT_IDEA" | "ACCEPT_DEAL" | "REJECT_DEAL" | "WALK_AWAY" | "IGNORE" | "PASS" | "BUY",
+            "thought": private reasoning text (never shown to other players), "talk": what the player said aloud,
+            "deal_text": "give=[Baltic Avenue] give_cash=0 get=[] get_cash=90" (from the SPEAKER's side) or None,
+            "target": name or None, "format_ok": bool, "attempts": int, "fell_back": bool, "tokens": int}
+List prices: Mediterranean Avenue 60, Baltic Avenue 60 (Brown, set bonus 72); Reading Railroad 200,
+Pennsylvania Railroad 200 (Railroad, bonus 240); Oriental Avenue 100, Vermont Avenue 100, Connecticut Avenue 120
+(Light Blue, bonus 192). Score = cash + list price of owned properties + set bonus for every complete group.
+
+One real negotiation from these logs (thoughts shortened):
+{
+ "game_turn": 6,
+ "initiator": "Agent B",
+ "responder": "Agent D",
+ "kind": "targeted",
+ "outcome": "deal",
+ "deal_text": "give=[Oriental Avenue] give_cash=0 get=[] get_cash=290",
+ "trade": {
+  "initiator": "Agent D",
+  "target": "Agent B",
+  "initiator_equity_delta": 190,
+  "target_equity_delta": -190,
+  "initiator_strategic_delta": 190,
+  "target_strategic_delta": -190
+ },
+ "turns": [
+  {
+   "game_turn": 6,
+   "speaker": "Agent B",
+   "decision": "open",
+   "kind": "SUBMIT_DEAL",
+   "thought": "I want to build toward sets. The most valuable target is Pennsylvania Railroad to complete the Railroad set (+$240 bonus). Nobody owns it yet, so I can't trade for it\u2014but I could float an idea to see if anyone would sell...",
+   "talk": "Agent D, I'd like to buy Oriental Avenue from you. I'll offer $180 cash for it.",
+   "deal_text": "give=[] give_cash=180 get=[Oriental Avenue] get_cash=0",
+   "target": "Agent D"
+  },
+  {
+   "game_turn": 6,
+   "speaker": "Agent D",
+   "decision": "respond",
+   "kind": "SUBMIT_DEAL",
+   "thought": "Agent B is trying to complete the Light Blue set \u2014 Connecticut Avenue plus my Oriental Avenue would put them two-thirds of the way there, and they'd control the group's rent. Selling Oriental would hand B a strong positi...",
+   "talk": "Oriental Avenue is my only property and it's a Light Blue piece you clearly want to pair with Connecticut. $180 isn't enough \u2014 I'd need $320 to even consider letting it go.",
+   "deal_text": "give=[Oriental Avenue] give_cash=0 get=[] get_cash=320",
+   "target": "Agent B"
+  },
+  {
+   "game_turn": 6,
+   "speaker": "Agent B",
+   "decision": "respond",
+   "kind": "SUBMIT_DEAL",
+   "thought": "Oriental Avenue completes nothing yet\u2014I'd still need Vermont Avenue for the Light Blue set. Paying $320 for one piece that only gets me 2 of 3 is steep, and it eats cash I need for Pennsylvania Railroad (which completes ...",
+   "talk": "$320 is too rich for a piece that doesn't complete my set. I'll go to $250\u2014that's a fair price for one Light Blue property.",
+   "deal_text": "give=[] give_cash=250 get=[Oriental Avenue] get_cash=0",
+   "target": "Agent D"
+  },
+  {
+   "game_turn": 6,
+   "speaker": "Agent D",
+   "decision": "respond",
+   "kind": "SUBMIT_DEAL",
+   "thought": "B is at $250. Selling Oriental gives me cash but hands B two of three Light Blue and blocks me from the set entirely. However, I have no realistic path to the full Light Blue set anyway (Vermont is unowned, and B has Con...",
+   "talk": "You're right it doesn't complete your set on its own \u2014 but it's the piece that makes Connecticut worth holding. $290 and it's yours.",
+   "deal_text": "give=[Oriental Avenue] give_cash=0 get=[] get_cash=290",
+   "target": "Agent B"
+  },
+  {
+   "game_turn": 6,
+   "speaker": "Agent B",
+   "decision": "respond",
+   "kind": "ACCEPT_DEAL",
+   "thought": "$290 for Oriental Avenue leaves me $890 cash. I'd hold 2 of 3 Light Blue, still need Vermont. It's a bit high but gives me a strong position and denies D a cheap hold. However, I still want Pennsylvania Railroad which I ...",
+   "talk": "Deal\u2014$290 for Oriental Avenue. Pleasure doing business.",
+   "deal_text": null,
+   "target": null
+  }
+ ]
+}
+
+YOUR TASK
+Propose 8 NEW metrics that would show something meaningful for RQ1-RQ3 and can be computed from these logs alone.
+At least 3 must use the text of talk or thought. Prefer metrics with a clear, exact definition. Each metric is
+computed per player per generation.
+
+Reply with ONE Python code block and nothing after it, in this form:
+```python
+METRICS = [
+    {"name": "short_name", "meaning": "one plain sentence: what the number is",
+      "why": "one sentence: which research question it informs and how", "function": "short_name"},
+    ...
+]
+
+def short_name(games):
+    # return {generation: {player: number or None}} for every generation and every player
+    ...
+```
+Rules for the code: Python 3 standard library only, and only these modules: re, math, statistics, collections,
+itertools. No file, network or system access; no classes; no getattr/eval/exec. Skip games with
+game["stopped_early"]. Use .get() for fields that may be missing or None, and return None where there is no data,
+so that no metric can crash. Players are game["rsi"]["order"]; the generation is game["rsi"]["generation"].

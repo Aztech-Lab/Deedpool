@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deedpool</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%231c1d21'/%3E%3Cpath d='M4.5 3.5v9M8 2.5v11M11.5 4v8' stroke='%23fff' stroke-width='1' opacity='.7'/%3E%3Crect x='3.5' y='6' width='2' height='4' rx='.5' fill='%23fff'/%3E%3Crect x='7' y='4' width='2' height='5' rx='.5' fill='%2393b4ff'/%3E%3Crect x='10.5' y='6.5' width='2' height='3.5' rx='.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-view="lobby">
+<header class="topbar">
+  <a class="brand" href="#" title="Overview">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 2.5v11M8 1.5v13M12.5 3v10" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".55"/><rect x="2" y="5" width="3" height="5" rx="1" fill="#fff"/><rect x="6.5" y="3.5" width="3" height="6" rx="1" fill="#93b4ff"/><rect x="11" y="6" width="3" height="4" rx="1" fill="#fff"/></svg></span>
+    <span class="brand-name" data-i18n="title"></span>
+    <span class="brand-tag" data-i18n="brandTag"></span>
+  </a>
+  <nav class="nav">
+    <a href="#" data-nav="home" data-i18n="navHome"></a>
+    <a href="#runs" data-nav="market" data-i18n="navMarket"></a>
+    <a href="#games" data-nav="games" data-i18n="navGames"></a>
+    <a href="#admin" data-nav="admin" data-i18n="navAdmin" class="admin-only"></a>
+  </nav>
+  <div class="game-meta" id="gameMeta"></div>
+  <button class="color-toggle" id="colorToggle" type="button" aria-pressed="true" data-i18n-title="colorTip">
+    <span class="sw" aria-hidden="true"><i></i><i></i></span><span data-i18n="colorLabel"></span><span class="switch" aria-hidden="true"><b></b></span>
+  </button>
+  <div class="lang-seg" id="langSeg" role="group" aria-label="Language">
+    <button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中文</button>
+  </div>
+  <button class="acct" id="accountBtn" type="button"></button>
+</header>
+
+<!-- ======================= overview ======================= -->
+<main id="lobby" class="lobby">
+  <section class="hero">
+    <div class="hero-text">
+      <div class="eyebrow" data-i18n="eyebrow"></div>
+      <h1 data-i18n="heroTitle"></h1>
+      <p class="hero-sub" data-i18n="heroSub"></p>
+      <div class="hero-cta">
+        <a class="primary" id="ctaRun" href="#runs" data-i18n="ctaRun"></a>
+        <a class="ghost" id="ctaGame" href="#games" data-i18n="ctaGame"></a>
+      </div>
+      <div id="liveBanner" class="live-banner" hidden></div>
+    </div>
+    <div class="hero-chart dark" id="heroChart" hidden>
+      <div class="hero-head" id="heroHead"></div>
+      <div class="hero-sub2" id="heroSub2"></div>
+      <div id="heroK" class="hero-k"></div>
+      <div class="cap" id="heroCap"></div>
+    </div>
+  </section>
+
+  <section class="loop" aria-label="RSI loop">
+    <div class="loop-step"><span class="loop-n">1</span><div><b data-i18n="loop1T"></b><p data-i18n="loop1D"></p></div></div>
+    <div class="loop-step"><span class="loop-n">2</span><div><b data-i18n="loop2T"></b><p data-i18n="loop2D"></p></div></div>
+    <div class="loop-step"><span class="loop-n">3</span><div><b data-i18n="loop3T"></b><p data-i18n="loop3D"></p></div></div>
+    <div class="loop-step"><span class="loop-n">∞</span><div><b data-i18n="loop4T"></b><p data-i18n="loop4D"></p></div></div>
+  </section>
+
+  <section id="runsSec" class="section">
+    <div class="section-head"><h2 data-i18n="runsTitle"></h2><p class="muted" data-i18n="runsSub"></p></div>
+    <div class="run-cards" id="runCards"></div>
+  </section>
+
+  <section id="gamesSec" class="section lobby-grid">
+    <div class="card replays">
+      <div class="replays-head">
+        <h2 data-i18n="replays"></h2>
+        <button class="ghost small" id="refresh" type="button" data-i18n="refresh"></button>
+      </div>
+      <div id="gameList" class="game-list"></div>
+    </div>
+    <div class="card new-game">
+      <h2 data-i18n="newGame"></h2>
+      <div class="lock-note" id="newLock" hidden>
+        <svg class="lock-ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
+        <span data-i18n="lockNote"></span>
+        <button class="ghost small" id="lockSignIn" type="button" data-i18n="signIn"></button>
+      </div>
+      <form id="newForm">
+        <fieldset class="plain" id="newFields">
+        <fieldset class="seg" id="modeSeg">
+          <label><input type="radio" name="mode" value="mock" checked><span data-i18n="modeBots"></span></label>
+          <label><input type="radio" name="mode" value="llm"><span data-i18n="modeAI"></span></label>
+        </fieldset>
+        <div class="row ai-only">
+          <label for="fModel" data-i18n="model"></label>
+          <select id="fModel" name="model"></select>
+        </div>
+        <p class="hint ai-only" id="modelProblem" hidden></p>
+        <div class="row-grid">
+          <div class="row"><label for="fPlayers" data-i18n="players"></label>
+            <select id="fPlayers" name="players"><option>2</option><option>3</option><option selected>4</option></select></div>
+          <div class="row"><label for="fTurns" data-i18n="rolls"></label>
+            <input id="fTurns" name="turns" type="number" min="4" max="120" value="40"></div>
+          <div class="row"><label for="fBoard" data-i18n="board"></label>
+            <select id="fBoard" name="board"><option value="city20" selected>city20</option><option value="classic7">classic7</option></select></div>
+          <div class="row"><label for="fDeal" data-i18n="deal"></label>
+            <input id="fDeal" name="deal" type="number" min="0" max="5" value="3"></div>
+          <div class="row"><label for="fSeed" data-i18n="seed"></label>
+            <input id="fSeed" name="seed" type="number" min="0" placeholder="random"></div>
+          <div class="row check"><label><input id="fHorizon" type="checkbox" checked> <span data-i18n="horizon"></span></label></div>
+        </div>
+        <p class="cost" id="cost"></p>
+        <button class="primary" type="submit" data-i18n="start"></button>
+        <p class="hint error" id="formError" hidden></p>
+        </fieldset>
+      </form>
+    </div>
+  </section>
+  <footer class="foot muted small" data-i18n="footNote"></footer>
+</main>
+
+<!-- ======================= RSI market ======================= -->
+<main id="runView" class="run-view" hidden>
+  <div class="run-head">
+    <div>
+      <a class="back muted small" href="#runs">← <span data-i18n="backOverview"></span></a>
+      <h1 id="runTitle"></h1>
+      <div class="chips" id="runChips"></div>
+    </div>
+    <button class="ghost" id="howBtn" type="button" data-i18n="howRead"></button>
+  </div>
+  <div class="howread card" id="howRead" hidden></div>
+  <div class="kpis" id="runKpis"></div>
+  <div class="term">
+    <aside class="watch card" id="watchList"></aside>
+    <section class="card chart-card">
+      <div class="chart-head">
+        <div>
+          <div class="chart-ticker" id="chartTicker"></div>
+          <div class="muted small" id="chartSub"></div>
+        </div>
+        <div class="ohlc" id="ohlc"></div>
+      </div>
+      <div id="kChart" class="kchart"></div>
+      <div class="cap" data-i18n="capK"></div>
+      <div class="cap color-only" data-i18n="capColor"></div>
+      <div class="ind-head">
+        <div class="tabs" id="indTabs"></div>
+        <div class="legend" id="indLegend"></div>
+      </div>
+      <p class="ind-desc muted small" id="indDesc"></p>
+      <div id="indChart" class="indchart"></div>
+      <div class="cap" data-i18n="capInd"></div>
+    </section>
+  </div>
+  <section class="inspector card">
+    <div class="insp-head">
+      <h2 id="inspTitle"></h2>
+      <div class="ver-steps" id="verSteps"></div>
+    </div>
+    <div class="insp-grid">
+      <div>
+        <h3 data-i18n="saidChanged"></h3>
+        <p class="said" id="saidText"></p>
+        <div class="notes-head">
+          <h3><span data-i18n="notesTitle"></span> <small class="muted" id="notesMeta"></small></h3>
+          <label class="toggle"><input id="diffToggle" type="checkbox" checked> <span data-i18n="showDiff"></span></label>
+        </div>
+        <div class="notes" id="notesBox"></div>
+      </div>
+      <div>
+        <h3 data-i18n="gamesWithVersion"></h3>
+        <div class="ver-games" id="verGames"></div>
+      </div>
+    </div>
+  </section>
+  <section id="evalBox" class="card eval-box" hidden></section>
+</main>
+
+<!-- ======================= accounts (admins only) ======================= -->
+<main id="adminView" class="admin-view" hidden>
+  <div class="run-head"><div>
+    <a class="back muted small" href="#">← <span data-i18n="backOverview"></span></a>
+    <h1 data-i18n="admTitle"></h1>
+    <p class="muted" data-i18n="admSub"></p>
+  </div></div>
+  <div class="kpis" id="admKpis"></div>
+  <section class="card adm-card">
+    <h2 data-i18n="admInvite"></h2>
+    <p class="muted small" data-i18n="admInviteSub"></p>
+    <div class="adm-invite">
+      <div class="row"><label for="aCode" data-i18n="loginCode"></label><input id="aCode" maxlength="200" autocomplete="off"></div>
+      <button class="ghost small" id="aCodeSave" type="button" data-i18n="save"></button>
+      <button class="ghost small" id="aCodeOff" type="button" data-i18n="admClose"></button>
+      <span class="pill" id="aCodeState"></span>
+    </div>
+  </section>
+  <section class="card adm-card">
+    <h2 data-i18n="admMembers"></h2>
+    <div class="adm-table" id="admTable"></div>
+  </section>
+  <section class="card adm-card">
+    <h2 data-i18n="admLog"></h2>
+    <p class="muted small" data-i18n="admLogSub"></p>
+    <ol class="adm-log" id="admLog"></ol>
+  </section>
+</main>
+
+<!-- ======================= game table ======================= -->
+<main id="table" class="table" hidden>
+  <section class="board-wrap">
+    <div id="board" class="board">
+      <div class="center" id="center">
+        <div class="center-head">
+          <div class="roll-count" id="rollCount"></div>
+          <div class="dice" id="dice"><div class="die"></div><div class="die"></div></div>
+        </div>
+        <div class="board-legend" id="boardLegend"></div>
+        <div class="feed" id="feed" aria-live="polite"></div>
+        <div class="banner dark" id="banner" hidden></div>
+      </div>
+    </div>
+  </section>
+  <aside class="side">
+    <div class="players" id="playerCards"></div>
+    <div class="side-tabs" role="tablist">
+      <button type="button" data-tab="chart" data-i18n="tabChart"></button>
+      <button type="button" data-tab="log" data-i18n="log"></button>
+    </div>
+    <div class="tab-body" id="tabChart">
+      <div id="gameChart" class="game-chart"></div>
+      <div class="cap" data-i18n="capGame"></div>
+      <p class="hint" data-i18n="chartHint"></p>
+    </div>
+    <div class="log-wrap" id="tabLog" hidden>
+      <ol class="log" id="log"></ol>
+    </div>
+  </aside>
+  <footer class="controls">
+    <button id="restartBtn" type="button" title="Restart">⏮</button>
+    <button id="playBtn" type="button" class="play">▶</button>
+    <button id="stepBtn" type="button" title="Step">⏭</button>
+    <select id="speed" title="Speed">
+      <option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option>
+      <option value="4">4×</option><option value="8">8×</option><option value="20">20×</option>
+    </select>
+    <input id="scrub" type="range" min="0" max="0" value="0">
+    <span class="scrub-label" id="scrubLabel"></span>
+    <label class="toggle"><input id="thoughts" type="checkbox" checked> <span data-i18n="showThoughts"></span></label>
+    <span class="live-dot" id="liveDot" hidden></span>
+    <button id="stopLive" type="button" class="ghost small" data-i18n="stopLive" hidden></button>
+  </footer>
+</main>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="podium-card dark">
+    <h2 id="overTitle"></h2>
+    <table class="final" id="finalTable"></table>
+    <div class="over-actions">
+      <button class="ghost" id="overClose" type="button" data-i18n="close"></button>
+      <button class="ghost" id="overReplay" type="button" data-i18n="watchAgain"></button>
+      <button class="primary" id="overLobby" type="button" data-i18n="lobby"></button>
+    </div>
+  </div>
+</div>
+<dialog class="login" id="loginDlg" aria-labelledby="loginTitle">
+  <form id="loginForm" novalidate>
+    <h2 id="loginTitle"></h2>
+    <div class="seg login-tabs" id="loginTabs">
+      <label><input type="radio" name="lmode" value="in" checked><span data-i18n="tabSignIn"></span></label>
+      <label><input type="radio" name="lmode" value="join"><span data-i18n="tabJoin"></span></label>
+    </div>
+    <p class="login-sub" id="loginSub"></p>
+    <div id="loginFields">
+      <div class="row"><label for="lName" data-i18n="loginName"></label>
+        <input id="lName" name="username" autocomplete="username" maxlength="32" autocapitalize="none" spellcheck="false"></div>
+      <div class="row"><label for="lPass" data-i18n="loginPass"></label>
+        <input id="lPass" name="password" type="password" autocomplete="current-password" maxlength="200"></div>
+      <div class="row join-only"><label for="lCode" data-i18n="loginCode"></label>
+        <input id="lCode" name="code" type="password" autocomplete="off" maxlength="200"></div>
+    </div>
+    <div id="setFields" hidden>
+      <div class="set-block">
+        <div class="row"><label for="sDisplay" data-i18n="setDisplay"></label>
+          <input id="sDisplay" maxlength="40" autocomplete="nickname"></div>
+        <button type="button" class="ghost small" id="sDisplayGo" data-i18n="save"></button>
+      </div>
+      <div class="set-block">
+        <div class="row"><label for="sOld" data-i18n="setOld"></label>
+          <input id="sOld" type="password" autocomplete="current-password" maxlength="200"></div>
+        <div class="row"><label for="sNew" data-i18n="setNew"></label>
+          <input id="sNew" type="password" autocomplete="new-password" maxlength="200"></div>
+        <button type="button" class="ghost small" id="sPassGo" data-i18n="setPassGo"></button>
+      </div>
+    </div>
+    <p class="hint error" id="loginError" hidden></p>
+    <div class="login-actions">
+      <button type="button" class="ghost" id="loginCancel" data-i18n="close"></button>
+      <button type="submit" class="primary" id="loginGo"></button>
+    </div>
+  </form>
+</dialog>
+<div class="toast" id="toast" hidden></div>
+<script src="/static/i18n.js"></script>
+<script src="/static/charts.js"></script>
+<script src="/static/rsi.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

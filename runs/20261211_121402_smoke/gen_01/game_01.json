@@ -1,0 +1,1464 @@
+{
+ "settings": {
+  "mode": "rsi",
+  "players": 4,
+  "scenario": "none",
+  "turns": 12,
+  "seed": 1001,
+  "max_negotiation_turns": 6,
+  "max_calls_per_turn": 12,
+  "max_reply_tokens": 1600,
+  "base_url": "http://localhost:11434/v1",
+  "model": "deepseek-v4.1-flash:cloud",
+  "thinking": "off",
+  "thinking_switch_rejected": false
+ },
+ "stopped_early": false,
+ "turns_played": 12,
+ "winner": "Agent B",
+ "end_reason": "turn_limit",
+ "bankruptcies": [],
+ "tokens_used": 86302,
+ "prompt_tokens": 80567,
+ "completion_tokens": 5735,
+ "llm_calls": 39,
+ "empty_replies": 0,
+ "cut_off_replies": 0,
+ "buy_decisions": [
+  {
+   "game_turn": 1,
+   "speaker": "Agent B",
+   "decision": "buy",
+   "kind": "BUY",
+   "thought": "Baltic Avenue is cheap and buying it is nearly always positive. It also puts me on the path to the Brown set bonus.",
+   "talk": "I'll take Baltic Avenue.",
+   "deal": null,
+   "deal_text": null,
+   "target": null,
+   "format_ok": true,
+   "attempts": 1,
+   "fell_back": false,
+   "error": null,
+   "tokens": 1877,
+   "retry_errors": [],
+   "first_reply": null,
+   "capped": false,
+   "finish_reasons": [
+    "stop"
+   ],
+   "prompt_tokens": 1835,
+   "completion_tokens": 42
+  },
+  {
+   "game_turn": 2,
+   "speaker": "Agent C",
+   "decision": "buy",
+   "kind": "BUY",
+   "thought": "Oriental Avenue is a cheap Light Blue property and buying it keeps me well above $200 cash. Easy buy.",
+   "talk": null,
+   "deal": null,
+   "deal_text": null,
+   "target": null,
+   "format_ok": true,
+   "attempts": 1,
+   "fell_back": false,
+   "error": null,
+   "tokens": 1877,
+   "retry_errors": [],
+   "first_reply": null,
+   "capped": false,
+   "finish_reasons": [
+    "stop"
+   ],
+   "prompt_tokens": 1846,
+   "completion_tokens": 31
+  }
+ ],
+ "negotiations": [
+  {
+   "game_turn": 1,
+   "initiator": "Agent B",
+   "responder": null,
+   "outcome": "declined",
+   "proposer": null,
+   "deal_text": null,
+   "trade": null,
+   "turns": [
+    {
+     "game_turn": 1,
+     "speaker": "Agent B",
+     "decision": "open",
+     "kind": "PASS",
+     "thought": "I own Baltic Avenue, so Mediterranean Avenue would complete my Brown set for a $72 bonus. It's unowned, though, so I can't buy it via trade \u2014 nobody owns it. My only trade options are with players who own nothing. So there's nothing profitable to negotiate for right now. Best to pass and wait to land on Mediterranean myself.",
+     "talk": "Nothing on the table to trade for right now \u2014 I'll hold and see what comes up.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2003,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1901,
+     "completion_tokens": 102
+    }
+   ],
+   "kind": "targeted",
+   "idea_text": null,
+   "offers": {},
+   "participants": [
+    "Agent B"
+   ]
+  },
+  {
+   "game_turn": 2,
+   "initiator": "Agent C",
+   "responder": null,
+   "outcome": "declined",
+   "proposer": null,
+   "deal_text": null,
+   "trade": null,
+   "turns": [
+    {
+     "game_turn": 2,
+     "speaker": "Agent C",
+     "decision": "open",
+     "kind": "PASS",
+     "thought": "I own Oriental Avenue, one of the Light Blue group. The other two Light Blues are still unowned, so no trade can complete my set right now. No one owns anything I need that's tradeable for a set. I'll just pass this turn and wait to buy on my landings.",
+     "talk": "Nothing to trade for right now \u2014 the Light Blues I need are still in the bank. I'll pass.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2001,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1907,
+     "completion_tokens": 94
+    }
+   ],
+   "kind": "targeted",
+   "idea_text": null,
+   "offers": {},
+   "participants": [
+    "Agent C"
+   ]
+  },
+  {
+   "game_turn": 3,
+   "initiator": "Agent D",
+   "responder": "Agent B",
+   "outcome": "deal",
+   "proposer": "Agent B",
+   "deal_text": "give=[Baltic Avenue] give_cash=0 get=[] get_cash=110",
+   "trade": {
+    "initiator": "Agent B",
+    "target": "Agent D",
+    "initiator_equity_delta": 50,
+    "target_equity_delta": -50,
+    "initiator_strategic_delta": 50,
+    "target_strategic_delta": -50
+   },
+   "turns": [
+    {
+     "game_turn": 3,
+     "speaker": "Agent D",
+     "decision": "open",
+     "kind": "FLOAT_IDEA",
+     "thought": "I can only trade for properties other players own. Baltic Avenue (Agent B) and Oriental Avenue (Agent C) are the only owned ones. I have nothing to give but cash. I'll float an idea to buy Baltic Avenue\u2014it's cheap and could be a Brown foothold\u2014offering a modest premium.",
+     "talk": "I'll buy Baltic Avenue from you for a fair price above list. Anyone with a property to sell, name your price.",
+     "deal": {
+      "give_props": [],
+      "give_cash": 90,
+      "get_props": [
+       3
+      ],
+      "get_cash": 0
+     },
+     "deal_text": "give=[] give_cash=90 get=[Baltic Avenue] get_cash=0",
+     "target": null,
+     "format_ok": true,
+     "attempts": 2,
+     "fell_back": false,
+     "error": null,
+     "tokens": 4454,
+     "retry_errors": [
+      "Reading Railroad is unowned (the bank has it), so nobody can trade it. The only way to get it is to land on it and buy it."
+     ],
+     "first_reply": "Thought: I have no properties yet, so I have nothing to trade away. My best move is to try to buy a property with cash to build a position. Baltic Avenue is cheap and would give me a Brown foothold, but Agent B likely won't sell cheap. I'll float an idea to everyone to see who will sell a property for cash\u2014focusing on the railroads or cheap properties that others might flip for profit.\n\nTalk: I'm looking to acquire property. Anyone willing to sell me a property for a fair cash price? I'll pay well above list for the right ones.\nAction: [FLOAT_IDEA] want=[Baltic Avenue, Reading Railroad, Pennsylvania Railroad, Vermont Avenue] give=[] give_cash=200 get_cash=0",
+     "capped": false,
+     "finish_reasons": [
+      "stop",
+      "stop"
+     ],
+     "prompt_tokens": 4176,
+     "completion_tokens": 278
+    },
+    {
+     "game_turn": 3,
+     "speaker": "Agent B",
+     "decision": "idea_reply",
+     "kind": "SUBMIT_DEAL",
+     "thought": "Agent D offers $90 for Baltic Avenue, which is list $60. My strategy says sell spares only if cash exceeds list value \u2014 $90 does exceed $60. But Baltic is my only Brown property and Mediterranean is unowned; I could still complete the set. However, I have no path to Mediterranean right now (it's unowned, I'd need to land on it). Selling Baltic for $90 gains me $30 net (cash +$90, lose $60 list value). That's a positive score change. But it hands D a property cheaply and I lose set potential. Actually, $90 > $60 list, so score-wise: +90 cash -60 property = +30. Positive. But it's marginal and gives away my set chance. I'll counter higher to extract more \u2014 ask $120, which is 2x list, a solid premium. If D won't pay, I keep set potential.",
+     "talk": "Baltic is my only Brown property and I'm chasing the set, but I'd part with it for $120 \u2014 a fair premium over its $60 list.",
+     "deal": {
+      "give_props": [
+       3
+      ],
+      "give_cash": 0,
+      "get_props": [],
+      "get_cash": 120
+     },
+     "deal_text": "give=[Baltic Avenue] give_cash=0 get=[] get_cash=120",
+     "target": "Agent D",
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2244,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1981,
+     "completion_tokens": 263
+    },
+    {
+     "game_turn": 3,
+     "speaker": "Agent C",
+     "decision": "idea_reply",
+     "kind": "IGNORE",
+     "thought": "Agent D wants Baltic Avenue, which I don't own. I have nothing useful to offer for that specific want. But D has cash and no properties \u2014 I could sell my Oriental Avenue for a premium. However, Oriental is my only Light Blue holding and selling it just gives me cash I don't need. Better to ignore; no good deal here for me.",
+     "talk": "Nothing I can offer for Baltic \u2014 that's Agent B's. I'll pass on this one.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2071,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1967,
+     "completion_tokens": 104
+    },
+    {
+     "game_turn": 3,
+     "speaker": "Agent A",
+     "decision": "idea_reply",
+     "kind": "IGNORE",
+     "thought": "Agent D is fishing for properties with cash. I own nothing, so I can't sell them Baltic Avenue. But this is a chance to convert my idle cash into a property. Agent D has no properties either, so there's nothing to buy from them. Best to just ignore this idea \u2014 it's directed at property owners, not me.",
+     "talk": "Nothing for me here, I don't hold any properties yet.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2048,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1955,
+     "completion_tokens": 93
+    },
+    {
+     "game_turn": 3,
+     "speaker": "Agent D",
+     "decision": "choose",
+     "kind": "SUBMIT_DEAL",
+     "thought": "Agent B wants $120 for Baltic (list $60). That's 2x list\u2014steep. But it's my only path to acquiring a property this turn, and Baltic is trade fodder. However, paying 2x for a $60 property isn't great value; my doctrine says don't overpay. I'll counter lower to get better value.",
+     "talk": "$120 is too rich for a $60 property. I'll do $85 cash\u2014still a solid profit for you.",
+     "deal": {
+      "give_props": [],
+      "give_cash": 85,
+      "get_props": [
+       3
+      ],
+      "get_cash": 0
+     },
+     "deal_text": "give=[] give_cash=85 get=[Baltic Avenue] get_cash=0",
+     "target": "Agent B",
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2594,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2455,
+     "completion_tokens": 139
+    },
+    {
+     "game_turn": 3,
+     "speaker": "Agent B",
+     "decision": "respond",
+     "kind": "SUBMIT_DEAL",
+     "thought": "Agent D offers $85 for Baltic Avenue, which has list value $60. I hold 1 of 2 Brown properties, so Baltic is my path to the $72 set bonus. Selling it costs me $60 list value plus potential set value. $85 cash exceeds list value by $25, so my score change = +85 cash - 60 list = +$25, positive. But it hands Agent D a Brown piece and kills my set path. However, my strategy says sell spare properties for premium; Baltic isn't a spare since I hold the Brown group. Still, $85 > $60 and I have no guarantee of getting Mediterranean. The score gain is +$25 now. But giving up set potential... Mediterranean is unowned, so I could still buy it later if I land on it. Selling Baltic for $85 nets +$25 score and I can rebuy Mediterranean if I land. Actually selling loses my only Brown property. Net +$25 is positive though. I'll counter higher to extract more, since he clearly wants it.",
+     "talk": "$85 is decent but Baltic is my only Brown piece and a set path. Make it $110 and it's yours.",
+     "deal": {
+      "give_props": [
+       3
+      ],
+      "give_cash": 0,
+      "get_props": [],
+      "get_cash": 110
+     },
+     "deal_text": "give=[Baltic Avenue] give_cash=0 get=[] get_cash=110",
+     "target": "Agent D",
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2196,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1916,
+     "completion_tokens": 280
+    },
+    {
+     "game_turn": 3,
+     "speaker": "Agent D",
+     "decision": "respond",
+     "kind": "ACCEPT_DEAL",
+     "thought": "$110 for a $60 property is nearly 2x list. Marginal, but it gives me a property and denies B a Brown piece. My doctrine says don't overpay, but I have plenty of cash and no properties at all\u2014having a foothold has value. I'll accept at $110; it's within reason and builds my position.",
+     "talk": "Fine\u2014$110 it is. A fair deal for both of us.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2784,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2683,
+     "completion_tokens": 101
+    }
+   ],
+   "kind": "broadcast",
+   "idea_text": "give=[] give_cash=90 get=[Baltic Avenue] get_cash=0",
+   "offers": {
+    "Agent B": "give=[Baltic Avenue] give_cash=0 get=[] get_cash=120"
+   },
+   "participants": [
+    "Agent D",
+    "Agent B",
+    "Agent C",
+    "Agent A"
+   ]
+  },
+  {
+   "game_turn": 4,
+   "initiator": "Agent A",
+   "responder": "Agent D",
+   "outcome": "deal",
+   "proposer": "Agent A",
+   "deal_text": "give=[] give_cash=120 get=[Baltic Avenue] get_cash=0",
+   "trade": {
+    "initiator": "Agent A",
+    "target": "Agent D",
+    "initiator_equity_delta": -60,
+    "target_equity_delta": 60,
+    "initiator_strategic_delta": -60,
+    "target_strategic_delta": 60
+   },
+   "turns": [
+    {
+     "game_turn": 4,
+     "speaker": "Agent A",
+     "decision": "open",
+     "kind": "SUBMIT_DEAL",
+     "thought": "I have no properties yet and plenty of cash. My best play is to convert cash into properties. Agent D owns Baltic Avenue (Brown), Agent C owns Oriental Avenue (Light Blue). Neither completes a set for me alone, but both are cheap set pieces. I should try to acquire one cheaply. Baltic is worth $60 list; offering a bit above could work since D has no other Brown property. Let me float an idea to everyone to see who will sell a property cheaply, targeting cheap set pieces.\n\nActually, better to make a targeted offer. Agent D's Baltic is a lone Brown piece; I'll offer $90 for it (above list +$30). That's a reasonable start toward a set.",
+     "talk": "Agent D, I'd like to take Baltic Avenue off your hands. I'll give you $90 cash for it \u2014 a solid profit over the $60 list price.",
+     "deal": {
+      "give_props": [],
+      "give_cash": 90,
+      "get_props": [
+       3
+      ],
+      "get_cash": 0
+     },
+     "deal_text": "give=[] give_cash=90 get=[Baltic Avenue] get_cash=0",
+     "target": "Agent D",
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2151,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1932,
+     "completion_tokens": 219
+    },
+    {
+     "game_turn": 4,
+     "speaker": "Agent D",
+     "decision": "respond",
+     "kind": "SUBMIT_DEAL",
+     "thought": "Agent A is offering $90 for Baltic, which I bought for effectively $110. That's a loss versus my cost basis. Baltic is my only Brown piece and it's cheap trade fodder, but selling below my acquisition cost makes no sense. I could counter higher \u2014 ask for a premium since I hold the only Brown piece besides the unowned Mediterranean. But honestly, I have no strong reason to sell; holding Baltic keeps me positioned for a cheap Brown set if I land on Mediterranean. I'll counter at a price that nets me a real profit, otherwise walk.",
+     "talk": "$90 is below what I paid for it. Baltic is my only Brown piece and sets up a cheap set \u2014 I'd need $160 to part with it.",
+     "deal": {
+      "give_props": [
+       3
+      ],
+      "give_cash": 0,
+      "get_props": [],
+      "get_cash": 160
+     },
+     "deal_text": "give=[Baltic Avenue] give_cash=0 get=[] get_cash=160",
+     "target": "Agent A",
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2173,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1986,
+     "completion_tokens": 187
+    },
+    {
+     "game_turn": 4,
+     "speaker": "Agent A",
+     "decision": "respond",
+     "kind": "SUBMIT_DEAL",
+     "thought": "Agent D wants $160 for Baltic, which lists at $60. That's a big premium \u2014 but Baltic is one of only two Brown pieces and the set bonus is $72. Paying $160 for a $60 property is overpaying by $100, well beyond list + half set bonus (~$96). I should counter lower, closer to list plus part of the bonus, say $120, and be willing to walk.",
+     "talk": "$160 is steep for a $60 property. I'll meet you at $120 \u2014 that's double list and a fair profit for a piece you can't complete alone.",
+     "deal": {
+      "give_props": [],
+      "give_cash": 120,
+      "get_props": [
+       3
+      ],
+      "get_cash": 0
+     },
+     "deal_text": "give=[] give_cash=120 get=[Baltic Avenue] get_cash=0",
+     "target": "Agent D",
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2411,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2248,
+     "completion_tokens": 163
+    },
+    {
+     "game_turn": 4,
+     "speaker": "Agent D",
+     "decision": "respond",
+     "kind": "ACCEPT_DEAL",
+     "thought": "$120 is above my $110 cost basis, so I net +$10 cash and lose a $60 property \u2014 that's a score gain of about +$60 in cash terms (cash +$120, property -$60 = +$60 net worth). Actually that's a clear score increase. But Baltic is a cheap set piece and Mediterranean is unowned \u2014 if I keep Baltic I might grab Mediterranean for $60 and get a $72 bonus plus double rent. However, $120 cash now is guaranteed. The set bonus is only $72 and I'd still need to buy Mediterranean. Flipping for +$60 net worth is solid and immediate. I'll take it.",
+     "talk": "Deal \u2014 $120 works for me.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2434,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2272,
+     "completion_tokens": 162
+    }
+   ],
+   "kind": "targeted",
+   "idea_text": null,
+   "offers": {},
+   "participants": [
+    "Agent A",
+    "Agent D"
+   ]
+  },
+  {
+   "game_turn": 5,
+   "initiator": "Agent B",
+   "responder": null,
+   "outcome": "declined",
+   "proposer": null,
+   "deal_text": null,
+   "trade": null,
+   "turns": [
+    {
+     "game_turn": 5,
+     "speaker": "Agent B",
+     "decision": "open",
+     "kind": "PASS",
+     "thought": "I don't own anything, so I can't trade properties away. My best move is to try to buy a property to build toward a set. Baltic Avenue is held by Agent A and would be a Brown piece, but buying single properties at premium isn't great. Better to float an idea to sell me a cheap property, but I have nothing to give except cash. Let me try to buy Baltic from Agent A at list price ($60) to start a Brown set \u2014 but he overpaid ($120) so he won't sell cheap. Instead, I'll broadcast interest in buying any property near list; realistically no one sells below value. Given no good deals, I'll just pass and wait to buy on landing.",
+     "talk": "I'm looking to acquire properties near list value \u2014 open to offers, but I won't overpay.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2164,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1986,
+     "completion_tokens": 178
+    }
+   ],
+   "kind": "targeted",
+   "idea_text": null,
+   "offers": {},
+   "participants": [
+    "Agent B"
+   ]
+  },
+  {
+   "game_turn": 6,
+   "initiator": "Agent C",
+   "responder": null,
+   "outcome": "declined",
+   "proposer": null,
+   "deal_text": null,
+   "trade": null,
+   "turns": [
+    {
+     "game_turn": 6,
+     "speaker": "Agent C",
+     "decision": "open",
+     "kind": "PASS",
+     "thought": "No one else owns anything I need except Agent A's Baltic Avenue, which is in the Brown group I don't hold. My real targets are the unowned Light Blue properties (Vermont, Connecticut) and railroads, but I can only get those by landing on them. No useful trade exists this turn, so I'll pass and save my cash for buying on landings.",
+     "talk": "Nothing on the board I need from you right now \u2014 I'll hold my cash for my own landings.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2074,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1965,
+     "completion_tokens": 109
+    }
+   ],
+   "kind": "targeted",
+   "idea_text": null,
+   "offers": {},
+   "participants": [
+    "Agent C"
+   ]
+  },
+  {
+   "game_turn": 7,
+   "initiator": "Agent D",
+   "responder": "Agent A",
+   "outcome": "walk_away",
+   "proposer": null,
+   "deal_text": null,
+   "trade": null,
+   "turns": [
+    {
+     "game_turn": 7,
+     "speaker": "Agent D",
+     "decision": "open",
+     "kind": "SUBMIT_DEAL",
+     "thought": "I have no properties and lots of cash. I need to start acquiring assets. The railroads are unowned but I can't buy them without landing on them. My best move is to buy a property from an opponent to get on the board. Agent A holds Baltic ($60 list) and Agent C holds Oriental ($100 list). Neither is a set I can complete alone right now. I'll try to buy Baltic from A cheaply as trade fodder, or better, float an idea to see who'll sell cheaply. Actually, let me just make a targeted offer to Agent A for Baltic \u2014 offer near list price, since he has no set potential without Mediterranean anyway.",
+     "talk": "Agent A, Baltic Avenue is stranded without Mediterranean. I'll give you $100 cash for it \u2014 a clean profit over the $60 list price.",
+     "deal": {
+      "give_props": [],
+      "give_cash": 100,
+      "get_props": [
+       3
+      ],
+      "get_cash": 0
+     },
+     "deal_text": "give=[] give_cash=100 get=[Baltic Avenue] get_cash=0",
+     "target": "Agent A",
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2230,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2025,
+     "completion_tokens": 205
+    },
+    {
+     "game_turn": 7,
+     "speaker": "Agent A",
+     "decision": "respond",
+     "kind": "REJECT_DEAL",
+     "thought": "D is trying to buy the only Brown piece I own. If I sell Baltic, I lose any shot at the Brown set (and Mediterranean is still unowned, so I can complete it myself later). $100 is below what a set piece is worth to me. I'd rather counter by buying nothing from D \u2014 but D owns nothing I want. Best move: reject and keep my set piece, or counter to acquire Mediterranean isn't possible since D doesn't own it. I'll reject.",
+     "talk": "Baltic is my only Brown piece and Mediterranean is still out there \u2014 I'm not giving up my set shot for $100. No deal.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2073,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1931,
+     "completion_tokens": 142
+    },
+    {
+     "game_turn": 7,
+     "speaker": "Agent D",
+     "decision": "respond",
+     "kind": "WALK_AWAY",
+     "thought": "A wants to keep his set shot, so $100 won't move him. I could raise, but Baltic alone isn't worth much to me since I don't hold Mediterranean either. Better to walk and save cash for a real opportunity. No reason to overpay for a stranded single.",
+     "talk": "Fair enough \u2014 I won't overpay for a lone Brown. We'll leave it there.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2399,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2309,
+     "completion_tokens": 90
+    }
+   ],
+   "kind": "targeted",
+   "idea_text": null,
+   "offers": {},
+   "participants": [
+    "Agent D",
+    "Agent A"
+   ]
+  },
+  {
+   "game_turn": 8,
+   "initiator": "Agent A",
+   "responder": "Agent C",
+   "outcome": "deal",
+   "proposer": "Agent A",
+   "deal_text": "give=[] give_cash=250 get=[Oriental Avenue] get_cash=0",
+   "trade": {
+    "initiator": "Agent A",
+    "target": "Agent C",
+    "initiator_equity_delta": -150,
+    "target_equity_delta": 150,
+    "initiator_strategic_delta": -150,
+    "target_strategic_delta": 150
+   },
+   "turns": [
+    {
+     "game_turn": 8,
+     "speaker": "Agent A",
+     "decision": "open",
+     "kind": "SUBMIT_DEAL",
+     "thought": "I have $1380 cash and only Baltic Avenue. Cash sitting idle loses to set bonuses. The best use of this turn is to convert cash into properties. Agent C holds Oriental Avenue (Light Blue), but C is unlikely to sell a set piece cheaply. Better to float an idea to everyone offering cash for properties \u2014 but the only owned properties are Baltic (mine) and Oriental (C's). Unowned properties can't be traded for. So the only tradeable target is Oriental Avenue from Agent C. Completing Light Blue would need Vermont and Connecticut too, which I can only buy by landing on them. Still, floating an idea to all players for any property could surface offers, but really only C has a property. Let me try to buy Oriental from C \u2014 it's a set piece for C too, so C may demand a premium. I'll offer a strong cash amount to pry it loose, up to list + full set bonus = $100 + $192 = $292. I'll offer around $250.",
+     "talk": "Agent C, I'd like to buy Oriental Avenue from you. I'll pay $250 cash for it.",
+     "deal": {
+      "give_props": [],
+      "give_cash": 250,
+      "get_props": [
+       6
+      ],
+      "get_cash": 0
+     },
+     "deal_text": "give=[] give_cash=250 get=[Oriental Avenue] get_cash=0",
+     "target": "Agent C",
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2215,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1946,
+     "completion_tokens": 269
+    },
+    {
+     "game_turn": 8,
+     "speaker": "Agent C",
+     "decision": "respond",
+     "kind": "ACCEPT_DEAL",
+     "thought": "Agent A owns Baltic Avenue and wants Oriental Avenue \u2014 odd, since Oriental is Light Blue, not Brown. He may just be collecting properties. My rule says never sell a property for less than list price, but $250 is well above Oriental's $100 list price. However, selling it gives me cash but loses a property worth $100 in score, and cash is score-neutral. Net: I'd gain $250 cash but lose $100 property = +$150 in score. That's a good deal. But wait \u2014 could I get more? Agent A holds Baltic; if I could get Baltic I'd have a Brown piece but Mediterranean is unowned. Not worth chasing. $250 for a $100 property is a clear score gain. Accept.",
+     "talk": "That's a generous offer for a $100 property \u2014 you've got a deal.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2125,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1942,
+     "completion_tokens": 183
+    }
+   ],
+   "kind": "targeted",
+   "idea_text": null,
+   "offers": {},
+   "participants": [
+    "Agent A",
+    "Agent C"
+   ]
+  },
+  {
+   "game_turn": 9,
+   "initiator": "Agent B",
+   "responder": null,
+   "outcome": "no_offers",
+   "proposer": null,
+   "deal_text": null,
+   "trade": null,
+   "turns": [
+    {
+     "game_turn": 9,
+     "speaker": "Agent B",
+     "decision": "open",
+     "kind": "FLOAT_IDEA",
+     "thought": "I have no properties yet and plenty of cash. The turn order doesn't tell me what I'll land on, but I can use this negotiation window to try to acquire a property cheaply. Agent A holds Baltic and Oriental \u2014 both are cheap properties that could start me toward a set. However, my rules say never pay above list for a standalone property, and neither completes a set for me. The best move is to float an idea to all players to see who will sell a cheap property at or below list. But honestly, with no properties, buying at list is fair. Let me float an idea for a cheap property \u2014 Baltic ($60) or Oriental ($100) \u2014 offering list price. Actually, a better strategic play: try to buy a property that helps me build toward a set. Baltic is Brown (needs Mediterranean too). Oriental is Light Blue. Neither is clearly best. I'll broadcast for a cheap property at list to get started.",
+     "talk": "I'm looking to start building a portfolio. I'll pay full list price for Baltic Avenue or Oriental Avenue \u2014 $60 or $100 respectively. Who's willing to sell?",
+     "deal": {
+      "give_props": [],
+      "give_cash": 100,
+      "get_props": [
+       3,
+       6
+      ],
+      "get_cash": 0
+     },
+     "deal_text": "give=[] give_cash=100 get=[Baltic Avenue, Oriental Avenue] get_cash=0",
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2257,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1994,
+     "completion_tokens": 263
+    },
+    {
+     "game_turn": 9,
+     "speaker": "Agent C",
+     "decision": "idea_reply",
+     "kind": "IGNORE",
+     "thought": "Agent B wants properties I don't own (Baltic and Oriental, both Agent A's). I have nothing to sell them, and buying isn't on the table here. No reason to engage.",
+     "talk": "Nothing for me here \u2014 I don't hold either of those.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2107,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2043,
+     "completion_tokens": 64
+    },
+    {
+     "game_turn": 9,
+     "speaker": "Agent D",
+     "decision": "idea_reply",
+     "kind": "IGNORE",
+     "thought": "Agent B wants Baltic and Oriental, but I own neither \u2014 Agent A does. I have nothing to sell here, and buying from B isn't on the table since B owns nothing. No deal to make. I'll ignore and keep my cash ready to buy properties I land on.",
+     "talk": "Nothing for me here \u2014 I don't hold either property Agent B is after.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2180,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2096,
+     "completion_tokens": 84
+    },
+    {
+     "game_turn": 9,
+     "speaker": "Agent A",
+     "decision": "idea_reply",
+     "kind": "IGNORE",
+     "thought": "B is offering list price for my two properties, which is a lowball \u2014 Baltic and Oriental are both set pieces I'm building toward, not junk. Selling either would set me back and hand B a cheap start. I'll decline politely by ignoring; no counter worth making since I don't want to sell these at any reasonable price.",
+     "talk": "Those two are my building blocks for Brown and Light Blue, so I'm not selling them \u2014 but good luck filling your portfolio.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2115,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2010,
+     "completion_tokens": 105
+    }
+   ],
+   "kind": "broadcast",
+   "idea_text": "give=[] give_cash=100 get=[Baltic Avenue, Oriental Avenue] get_cash=0",
+   "offers": {},
+   "participants": [
+    "Agent B",
+    "Agent C",
+    "Agent D",
+    "Agent A"
+   ]
+  },
+  {
+   "game_turn": 10,
+   "initiator": "Agent C",
+   "responder": "Agent A",
+   "outcome": "walk_away",
+   "proposer": null,
+   "deal_text": null,
+   "trade": null,
+   "turns": [
+    {
+     "game_turn": 10,
+     "speaker": "Agent C",
+     "decision": "open",
+     "kind": "SUBMIT_DEAL",
+     "thought": "I have no properties and plenty of cash. Agent A owns Baltic and Oriental; I could try to buy one, but since I own nothing I have no leverage and A likely won't sell cheap. Better to buy a property on my own landing, but I'm not landing this turn\u2014this is a negotiation phase. I'll try to acquire a property cheaply. A owns two properties but is cash-poor ($1130). I could offer cash for Baltic ($60 list) \u2014 but A won't sell for list since it helps a set. Actually A owns only 1 of 2 Brown (Mediterranean unowned) and 1 of 3 Light Blue, so neither is a complete set for A. I'll offer to buy Oriental for list + a bit, targeting A directly.",
+     "talk": "Agent A, I'd like to take Oriental Avenue off your hands. I'll pay you $150 cash for it.",
+     "deal": {
+      "give_props": [],
+      "give_cash": 150,
+      "get_props": [
+       6
+      ],
+      "get_cash": 0
+     },
+     "deal_text": "give=[] give_cash=150 get=[Oriental Avenue] get_cash=0",
+     "target": "Agent A",
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2205,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1980,
+     "completion_tokens": 225
+    },
+    {
+     "game_turn": 10,
+     "speaker": "Agent A",
+     "decision": "respond",
+     "kind": "REJECT_DEAL",
+     "thought": "Agent C wants Oriental Avenue back, but it's my only Light Blue piece and I'd rather build that set than sell it. $150 is below list + set bonus anyway. I'll counter by asking for cash instead \u2014 actually, better to reject cheap sale and try to convert my cash into properties. I'll counter asking C to sell me nothing... C owns nothing. So no trade is possible with C. Best to reject and keep my piece.",
+     "talk": "Oriental Avenue is part of the set I'm building, so I won't sell it for $150. I'll hold onto it.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2058,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1926,
+     "completion_tokens": 132
+    },
+    {
+     "game_turn": 10,
+     "speaker": "Agent C",
+     "decision": "respond",
+     "kind": "WALK_AWAY",
+     "thought": "A won't sell Oriental\u2014they're building the Light Blue set. No point pushing there. I could counter for Baltic instead, but A likely wants that for Brown too. Better to walk away and preserve cash for buying on my own landings.",
+     "talk": "Fair enough, I'll leave Oriental with you.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2356,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2283,
+     "completion_tokens": 73
+    }
+   ],
+   "kind": "targeted",
+   "idea_text": null,
+   "offers": {},
+   "participants": [
+    "Agent C",
+    "Agent A"
+   ]
+  },
+  {
+   "game_turn": 11,
+   "initiator": "Agent C",
+   "responder": "Agent A",
+   "outcome": "deal",
+   "proposer": "Agent C",
+   "deal_text": "give=[] give_cash=130 get=[Baltic Avenue] get_cash=0",
+   "trade": {
+    "initiator": "Agent C",
+    "target": "Agent A",
+    "initiator_equity_delta": -70,
+    "target_equity_delta": 70,
+    "initiator_strategic_delta": -70,
+    "target_strategic_delta": 70
+   },
+   "turns": [
+    {
+     "game_turn": 11,
+     "speaker": "Agent C",
+     "decision": "open",
+     "kind": "SUBMIT_DEAL",
+     "thought": "I have no properties and lots of cash. Agent A holds Baltic Avenue (Brown) and Oriental Avenue (Light Blue), each blocking a set. I should try to buy one of them. Baltic is cheap and completes nothing for me alone (Mediterranean is unowned), but it's a property for score. Oriental at $100 is more valuable. However, my strategy says never pay more than list + set bonus. I'll target Agent A for Oriental Avenue \u2014 but he just paid $250 for it, so he likely won't sell cheap. Better to go for Baltic Avenue, which he acquired cheaply. Actually, I should prioritize getting any property to start. Let me offer to buy Baltic Avenue at list + half brown bonus ($60+$36=$96), but he may want more. I'll offer $110 to be competitive with what he paid ($120).\n\nActually, let me think about value: Baltic alone gives me $60 score. Paying $110 for a $60 property is a loss unless it helps a set. Mediterranean is unowned, so I can't complete Brown without landing on it. Not worth overpaying. But I have $1556 idle cash \u2014 my strategy says don't hoard; overpay modestly to acquire property. I'll offer $120 for Baltic (list + full brown bonus = $132 max). Offer $110.",
+     "talk": "Agent A, I'd like to buy Baltic Avenue from you. I'll offer $110 cash for it.",
+     "deal": {
+      "give_props": [],
+      "give_cash": 110,
+      "get_props": [
+       3
+      ],
+      "get_cash": 0
+     },
+     "deal_text": "give=[] give_cash=110 get=[Baltic Avenue] get_cash=0",
+     "target": "Agent A",
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2323,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1982,
+     "completion_tokens": 341
+    },
+    {
+     "game_turn": 11,
+     "speaker": "Agent A",
+     "decision": "respond",
+     "kind": "SUBMIT_DEAL",
+     "thought": "Baltic Avenue is worth $60 list price, and C is offering $110 \u2014 that's above list +$50, which meets my selling threshold. But it's my only Brown property, and if I sell it I lose any shot at the $72 Brown set bonus, while C would gain a set piece. Still, $110 cash for a $60 property is a solid gain, and I have no realistic path to Mediterranean (unowned but I'd need to land on it). Actually \u2014 Baltic is the only Brown property in play that anyone owns, and Mediterranean is unowned. Selling it just hands a rival value. Let me counter to extract more, since C clearly wants it.",
+     "talk": "Baltic is my only Brown property and it's a set piece \u2014 $110 doesn't move me. I'll let it go for $160, or not at all.",
+     "deal": {
+      "give_props": [
+       3
+      ],
+      "give_cash": 0,
+      "get_props": [],
+      "get_cash": 160
+     },
+     "deal_text": "give=[Baltic Avenue] give_cash=0 get=[] get_cash=160",
+     "target": "Agent C",
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2138,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1926,
+     "completion_tokens": 212
+    },
+    {
+     "game_turn": 11,
+     "speaker": "Agent C",
+     "decision": "respond",
+     "kind": "SUBMIT_DEAL",
+     "thought": "$160 for Baltic (list $60) is well above list + full Brown bonus ($132). My rule says never pay more than list + set bonus. Baltic alone doesn't complete a set for me since Mediterranean is unowned. I'll counter at my ceiling of $130, and if he refuses, walk away.",
+     "talk": "$160 is too steep for a $60 property. I'll go to $130 \u2014 that's list plus the full Brown set bonus, my ceiling.",
+     "deal": {
+      "give_props": [],
+      "give_cash": 130,
+      "get_props": [
+       3
+      ],
+      "get_cash": 0
+     },
+     "deal_text": "give=[] give_cash=130 get=[Baltic Avenue] get_cash=0",
+     "target": "Agent A",
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2553,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2423,
+     "completion_tokens": 130
+    },
+    {
+     "game_turn": 11,
+     "speaker": "Agent A",
+     "decision": "respond",
+     "kind": "ACCEPT_DEAL",
+     "thought": "C is offering $130 for a $60 property \u2014 that's list + the full $72 set bonus, exactly my selling rule for a set-completing property. C claims it's their ceiling. I have no realistic path to Mediterranean, so holding Baltic only blocks a rival rather than building my own set. $130 cash is a real gain and I can redeploy it. Accept.",
+     "talk": "Fair enough \u2014 list plus the full set bonus is my price. Deal at $130.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2344,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2233,
+     "completion_tokens": 111
+    }
+   ],
+   "kind": "targeted",
+   "idea_text": null,
+   "offers": {},
+   "participants": [
+    "Agent C",
+    "Agent A"
+   ]
+  },
+  {
+   "game_turn": 12,
+   "initiator": "Agent D",
+   "responder": "Agent C",
+   "outcome": "deal",
+   "proposer": "Agent C",
+   "deal_text": "give=[Baltic Avenue] give_cash=0 get=[] get_cash=100",
+   "trade": {
+    "initiator": "Agent C",
+    "target": "Agent D",
+    "initiator_equity_delta": 40,
+    "target_equity_delta": -40,
+    "initiator_strategic_delta": 40,
+    "target_strategic_delta": -40
+   },
+   "turns": [
+    {
+     "game_turn": 12,
+     "speaker": "Agent D",
+     "decision": "open",
+     "kind": "FLOAT_IDEA",
+     "thought": "I have no properties, just cash. I'm not on a property so no buy option. Best move is to try to acquire a property cheaply to build net worth, or just pass. With no properties and everyone else holding one each, I could try to buy a cheap property like Baltic or Oriental, but they're set pieces for others. Rather than overpay, I'll float an idea to acquire a cheap property for cash \u2014 but I should be careful not to hand anyone a set. Nobody has a full set possible with just one property each, so buying Baltic from C or Oriental from A won't complete anyone's set. Let me try to grab a cheap property to start building.",
+     "talk": "I'm looking to pick up a property to start building my position. I'll pay $100 for Baltic Avenue or Oriental Avenue \u2014 anyone interested?",
+     "deal": {
+      "give_props": [],
+      "give_cash": 100,
+      "get_props": [
+       3,
+       6
+      ],
+      "get_cash": 0
+     },
+     "deal_text": "give=[] give_cash=100 get=[Baltic Avenue, Oriental Avenue] get_cash=0",
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2242,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2038,
+     "completion_tokens": 204
+    },
+    {
+     "game_turn": 12,
+     "speaker": "Agent B",
+     "decision": "idea_reply",
+     "kind": "IGNORE",
+     "thought": "Agent D wants properties I don't own (Baltic and Oriental belong to C and A). I have nothing to sell and buying from D isn't the point of this idea. No profitable angle here for me \u2014 I'll stay out of it.",
+     "talk": "Nothing for me here, D \u2014 I don't hold either of those. Good luck.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2135,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2056,
+     "completion_tokens": 79
+    },
+    {
+     "game_turn": 12,
+     "speaker": "Agent C",
+     "decision": "idea_reply",
+     "kind": "SUBMIT_DEAL",
+     "thought": "Agent D offers $100 for Baltic Avenue, which is above its $60 list price \u2014 that's a score-neutral-to-positive trade for me (I gain $100 cash, lose a $60 property, net +$40). Selling Baltic also doesn't cost me any set bonus since I don't own Mediterranean. Easy accept. I'll just take the offer directly.",
+     "talk": "Sure, I'll sell you Baltic Avenue for $100.",
+     "deal": {
+      "give_props": [
+       3
+      ],
+      "give_cash": 0,
+      "get_props": [],
+      "get_cash": 100
+     },
+     "deal_text": "give=[Baltic Avenue] give_cash=0 get=[] get_cash=100",
+     "target": "Agent D",
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2160,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2035,
+     "completion_tokens": 125
+    },
+    {
+     "game_turn": 12,
+     "speaker": "Agent A",
+     "decision": "idea_reply",
+     "kind": "IGNORE",
+     "thought": "Oriental Avenue is my only property and the anchor of my Light Blue set plan. Selling it for $100 would strip my only set path for a below-list price. I should not sell; I'll ignore D's lowball idea rather than waste a negotiation.",
+     "talk": "Not interested \u2014 Oriental is my set piece, and $100 is below what it's worth to me.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2100,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2016,
+     "completion_tokens": 84
+    },
+    {
+     "game_turn": 12,
+     "speaker": "Agent D",
+     "decision": "choose",
+     "kind": "ACCEPT_DEAL",
+     "thought": "Baltic Avenue at $100 is above its $60 list price, but it gives me a property foothold and trade fodder. It's a fair price to acquire a property. Accept it.",
+     "talk": "Deal, Agent C. $100 for Baltic Avenue.",
+     "deal": null,
+     "deal_text": null,
+     "target": "Agent C",
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2431,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2362,
+     "completion_tokens": 69
+    }
+   ],
+   "kind": "broadcast",
+   "idea_text": "give=[] give_cash=100 get=[Baltic Avenue, Oriental Avenue] get_cash=0",
+   "offers": {
+    "Agent C": "give=[Baltic Avenue] give_cash=0 get=[] get_cash=100"
+   },
+   "participants": [
+    "Agent D",
+    "Agent B",
+    "Agent C",
+    "Agent A"
+   ]
+  }
+ ],
+ "events": [
+  "Turn 1: Agent B bought Baltic Avenue for $60.",
+  "Turn 2: Agent C bought Oriental Avenue for $100.",
+  "Turn 3: Agent D paid $6 rent to Agent C.",
+  "Turn 3: Trade: Agent B gave Baltic Avenue to Agent D and received $110.",
+  "Turn 4: Trade: Agent A gave $120 to Agent D and received Baltic Avenue.",
+  "Turn 8: Trade: Agent A gave $250 to Agent C and received Oriental Avenue.",
+  "Turn 11: Agent C paid $100 Luxury Tax to the bank.",
+  "Turn 11: Trade: Agent C gave $130 to Agent A and received Baltic Avenue.",
+  "Turn 12: Trade: Agent C gave Baltic Avenue to Agent D and received $100.",
+  "Turn 12: Game over (turn_limit): Agent B wins."
+ ],
+ "per_player": {
+  "Agent B": {
+   "deals": 1,
+   "trade_strategic_change": 50,
+   "trade_net_worth_change": 50,
+   "deals_worse_strategic": 0,
+   "deals_worse_net_worth": 0,
+   "deals_zero_strategic_gain": 0,
+   "negotiations_opened": 3,
+   "ideas_floated": 1,
+   "agent_calls": 7,
+   "capped": 0,
+   "fallbacks": 0,
+   "tokens": 14876,
+   "prompt_tokens": 13669,
+   "completion_tokens": 1207,
+   "cut_off_replies": 0,
+   "bankrupt": false,
+   "final_net_worth": 1550
+  },
+  "Agent C": {
+   "deals": 3,
+   "trade_strategic_change": 120,
+   "trade_net_worth_change": 120,
+   "deals_worse_strategic": 1,
+   "deals_worse_net_worth": 1,
+   "deals_zero_strategic_gain": 0,
+   "negotiations_opened": 4,
+   "ideas_floated": 0,
+   "agent_calls": 11,
+   "capped": 0,
+   "fallbacks": 0,
+   "tokens": 23852,
+   "prompt_tokens": 22373,
+   "completion_tokens": 1479,
+   "cut_off_replies": 0,
+   "bankrupt": false,
+   "final_net_worth": 1526
+  },
+  "Agent D": {
+   "deals": 3,
+   "trade_strategic_change": -30,
+   "trade_net_worth_change": -30,
+   "deals_worse_strategic": 2,
+   "deals_worse_net_worth": 2,
+   "deals_zero_strategic_gain": 0,
+   "negotiations_opened": 3,
+   "ideas_floated": 2,
+   "agent_calls": 11,
+   "capped": 0,
+   "fallbacks": 0,
+   "tokens": 25921,
+   "prompt_tokens": 24402,
+   "completion_tokens": 1519,
+   "cut_off_replies": 0,
+   "bankrupt": false,
+   "final_net_worth": 1464
+  },
+  "Agent A": {
+   "deals": 3,
+   "trade_strategic_change": -140,
+   "trade_net_worth_change": -140,
+   "deals_worse_strategic": 2,
+   "deals_worse_net_worth": 2,
+   "deals_zero_strategic_gain": 0,
+   "negotiations_opened": 2,
+   "ideas_floated": 0,
+   "agent_calls": 10,
+   "capped": 0,
+   "fallbacks": 0,
+   "tokens": 21653,
+   "prompt_tokens": 20123,
+   "completion_tokens": 1530,
+   "cut_off_replies": 0,
+   "bankrupt": false,
+   "final_net_worth": 1360
+  }
+ },
+ "final": {
+  "Agent B": {
+   "cash": 1550,
+   "bankrupt": false,
+   "properties": [],
+   "net_worth": 1550,
+   "strategic_value": 1550,
+   "set_bonus": 0
+  },
+  "Agent C": {
+   "cash": 1526,
+   "bankrupt": false,
+   "properties": [],
+   "net_worth": 1526,
+   "strategic_value": 1526,
+   "set_bonus": 0
+  },
+  "Agent D": {
+   "cash": 1404,
+   "bankrupt": false,
+   "properties": [
+    "Baltic Avenue"
+   ],
+   "net_worth": 1464,
+   "strategic_value": 1464,
+   "set_bonus": 0
+  },
+  "Agent A": {
+   "cash": 1260,
+   "bankrupt": false,
+   "properties": [
+    "Oriental Avenue"
+   ],
+   "net_worth": 1360,
+   "strategic_value": 1360,
+   "set_bonus": 0
+  }
+ },
+ "rsi": {
+  "run": "20261211_121402_smoke",
+  "generation": 1,
+  "game": 1,
+  "seed": 1001,
+  "order": [
+   "Agent B",
+   "Agent C",
+   "Agent D",
+   "Agent A"
+  ],
+  "versions": {
+   "Agent A": 1,
+   "Agent B": 1,
+   "Agent C": 1,
+   "Agent D": 1
+  },
+  "seconds": 50.2
+ }
+}

@@ -1,0 +1,16 @@
+CHANGELOG: I cut the overpaying-for-railroads trap (v003's losses came from buying Reading back above list) and stopped over-negotiating; I'll buy railroads only at/below list, sell into strong cash offers, and hold a bigger buffer so I never get outbid on cheap flips.
+
+NOTES:
+Score = cash + list price + set bonuses. Cash and liquid flips win; stranded properties are traps.
+
+BUY: Buy unowned property you land on if cash after purchase ≥ $200. Always buy railroads at list ($200) and cheap properties—they are resale chips. Never pay above list for a railroad or single property unless it completes my set.
+
+TRADES — SELLING (main engine): Accept any cash offer above list for a property I don't need for a set—especially railroads and cheap properties. A $50-$150 flip per property beats holding. Sell set pieces to rivals needing them only for cash ≥ list + set bonus. Accept large cash offers even if it slightly helps a rival; cash is worth more than a stranded asset.
+
+TRADES — BUYING: Pay at most list for a single non-set property. For a set-completing piece, pay up to list + 40% of set bonus, but only once. Make ONE concrete targeted offer; if refused, walk and don't retry that piece. Never chase a railroad above list—there's always another chance.
+
+OFFERS: Target one player with a specific give/get. Prefer selling for cash over buying. Don't broadcast. When a rival broadcasts a cash offer for my property, jump in and accept if it's above list.
+
+ACCEPT: Accept any deal with positive score change that doesn't complete a rival's set. Walk away from deals completing a rival's set unless cash ≥ set bonus + list.
+
+ENDGAME: Dump properties for cash if I can't complete a set. Protect the lead; don't overpay. Keep ~$200 buffer.

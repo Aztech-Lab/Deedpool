@@ -1,0 +1,1374 @@
+{
+ "settings": {
+  "mode": "rsi",
+  "players": 4,
+  "scenario": "none",
+  "turns": 12,
+  "seed": 1003,
+  "max_negotiation_turns": 6,
+  "max_calls_per_turn": 12,
+  "max_reply_tokens": 1600,
+  "base_url": "http://localhost:11434/v1",
+  "model": "deepseek-v4.1-flash:cloud",
+  "thinking": "off",
+  "thinking_switch_rejected": false
+ },
+ "stopped_early": false,
+ "turns_played": 12,
+ "winner": "Agent D",
+ "end_reason": "turn_limit",
+ "bankruptcies": [],
+ "tokens_used": 78757,
+ "prompt_tokens": 72856,
+ "completion_tokens": 5901,
+ "llm_calls": 35,
+ "empty_replies": 0,
+ "cut_off_replies": 0,
+ "buy_decisions": [
+  {
+   "game_turn": 1,
+   "speaker": "Agent D",
+   "decision": "buy",
+   "kind": "BUY",
+   "thought": "Connecticut Avenue is a fine buy at list price\u2014always take the free option value. It's the priciest Light Blue but still worth holding as trade fodder.",
+   "talk": "I'll take Connecticut Avenue at list.",
+   "deal": null,
+   "deal_text": null,
+   "target": null,
+   "format_ok": true,
+   "attempts": 1,
+   "fell_back": false,
+   "error": null,
+   "tokens": 1929,
+   "retry_errors": [],
+   "first_reply": null,
+   "capped": false,
+   "finish_reasons": [
+    "stop"
+   ],
+   "prompt_tokens": 1876,
+   "completion_tokens": 53
+  },
+  {
+   "game_turn": 2,
+   "speaker": "Agent A",
+   "decision": "buy",
+   "kind": "BUY",
+   "thought": "Reading Railroad is a high-priority buy \u2014 $200 for a property with a $240 pair bonus potential, and cash stays at $1300, well above my $200 floor.",
+   "talk": "Grabbing this railroad; railroads are the best value on the board.",
+   "deal": null,
+   "deal_text": null,
+   "target": null,
+   "format_ok": true,
+   "attempts": 1,
+   "fell_back": false,
+   "error": null,
+   "tokens": 1888,
+   "retry_errors": [],
+   "first_reply": null,
+   "capped": false,
+   "finish_reasons": [
+    "stop"
+   ],
+   "prompt_tokens": 1826,
+   "completion_tokens": 62
+  }
+ ],
+ "negotiations": [
+  {
+   "game_turn": 1,
+   "initiator": "Agent D",
+   "responder": null,
+   "outcome": "declined",
+   "proposer": null,
+   "deal_text": null,
+   "trade": null,
+   "turns": [
+    {
+     "game_turn": 1,
+     "speaker": "Agent D",
+     "decision": "open",
+     "kind": "PASS",
+     "thought": "It's early and I own Connecticut Avenue, one of the Light Blue set. The other two Light Blues are unowned, so no one can complete that set against me yet. No properties exist to trade for, so there's nothing productive to negotiate \u2014 I'll just pass and keep my cash ready to buy on my next landing.",
+     "talk": "Nothing on the board worth trading for yet \u2014 I'll hold my position.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2033,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1940,
+     "completion_tokens": 93
+    }
+   ],
+   "kind": "targeted",
+   "idea_text": null,
+   "offers": {},
+   "participants": [
+    "Agent D"
+   ]
+  },
+  {
+   "game_turn": 2,
+   "initiator": "Agent A",
+   "responder": null,
+   "outcome": "declined",
+   "proposer": null,
+   "deal_text": null,
+   "trade": null,
+   "turns": [
+    {
+     "game_turn": 2,
+     "speaker": "Agent A",
+     "decision": "open",
+     "kind": "PASS",
+     "thought": "I own Reading Railroad and want Pennsylvania Railroad to complete the $240 railroad set. But Pennsylvania is still unowned (bank), so I can't trade for it \u2014 I can only buy it by landing on it. No one owns anything I can usefully trade for right now. Agent D owns Connecticut Avenue, but that's Light Blue and I hold none of it, so not worth pursuing. Best move is to pass and wait to land on Pennsylvania.",
+     "talk": "Nothing worth trading for right now \u2014 I'll hold my position.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2003,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1888,
+     "completion_tokens": 115
+    }
+   ],
+   "kind": "targeted",
+   "idea_text": null,
+   "offers": {},
+   "participants": [
+    "Agent A"
+   ]
+  },
+  {
+   "game_turn": 3,
+   "initiator": "Agent B",
+   "responder": null,
+   "outcome": "declined",
+   "proposer": null,
+   "deal_text": null,
+   "trade": null,
+   "turns": [
+    {
+     "game_turn": 3,
+     "speaker": "Agent B",
+     "decision": "open",
+     "kind": "PASS",
+     "thought": "I have no properties yet, so no trade makes sense right now. I should just pass and wait to land on and buy properties.",
+     "talk": "Nothing to trade for yet \u2014 I'll pass this turn.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 1978,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1928,
+     "completion_tokens": 50
+    }
+   ],
+   "kind": "targeted",
+   "idea_text": null,
+   "offers": {},
+   "participants": [
+    "Agent B"
+   ]
+  },
+  {
+   "game_turn": 4,
+   "initiator": "Agent C",
+   "responder": "Agent D",
+   "outcome": "deal",
+   "proposer": "Agent C",
+   "deal_text": "give=[] give_cash=170 get=[Connecticut Avenue] get_cash=0",
+   "trade": {
+    "initiator": "Agent C",
+    "target": "Agent D",
+    "initiator_equity_delta": -50,
+    "target_equity_delta": 50,
+    "initiator_strategic_delta": -50,
+    "target_strategic_delta": 50
+   },
+   "turns": [
+    {
+     "game_turn": 4,
+     "speaker": "Agent C",
+     "decision": "open",
+     "kind": "SUBMIT_DEAL",
+     "thought": "I have no properties and lots of cash. No one is likely to sell cheaply, but I should try to acquire a property. Agent D owns Connecticut Avenue (Light Blue) \u2014 buying it would give me a foothold, but it's a lone property in a group where I'd need two more from the bank. Better to target a property I can actually build a set around. Actually, with only one negotiation per turn and no landing this turn (I just paid rent), I should try to buy something. Agent A's Reading Railroad is valuable but they won't sell below list + set bonus, which is $440 \u2014 too much. Let me try to buy Connecticut Avenue from Agent D at around list price + partial bonus, or better, float an idea to buy any property at a reasonable premium. Actually, let me target Agent D for Connecticut Avenue since it's the cheapest path to a potential set (Light Blue needs 2 more from bank, which I could buy on landings).\n\nBut realistically, buying Connecticut for ~$150 gives me a property worth $120 to score \u2014 a small loss unless I complete the set. Let me instead just try a modest offer. Actually, per my notes: don't hoard cash, overpay modestly to acquire any property. Let me offer Agent D list price + a bit for Connecticut Avenue.",
+     "talk": "Agent D, I'd like Connecticut Avenue to start building my portfolio. I'll offer you $140 cash for it \u2014 a solid profit over the $120 you paid.",
+     "deal": {
+      "give_props": [],
+      "give_cash": 140,
+      "get_props": [
+       9
+      ],
+      "get_cash": 0
+     },
+     "deal_text": "give=[] give_cash=140 get=[Connecticut Avenue] get_cash=0",
+     "target": "Agent D",
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2276,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1930,
+     "completion_tokens": 346
+    },
+    {
+     "game_turn": 4,
+     "speaker": "Agent D",
+     "decision": "respond",
+     "kind": "SUBMIT_DEAL",
+     "thought": "Connecticut Avenue is my only property and a Light Blue set piece with a $192 bonus. $140 is only a small premium over the $120 list price \u2014 selling would give up my foothold for little gain. I should counter higher, since a set bonus justifies a premium, and if C won't pay, I keep it.",
+     "talk": "I appreciate the offer, but Connecticut is a set piece for me and I'd need a real premium to part with it. I'll sell for $200 cash.",
+     "deal": {
+      "give_props": [
+       9
+      ],
+      "give_cash": 0,
+      "get_props": [],
+      "get_cash": 200
+     },
+     "deal_text": "give=[Connecticut Avenue] give_cash=0 get=[] get_cash=200",
+     "target": "Agent C",
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2104,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1965,
+     "completion_tokens": 139
+    },
+    {
+     "game_turn": 4,
+     "speaker": "Agent C",
+     "decision": "respond",
+     "kind": "SUBMIT_DEAL",
+     "thought": "Agent D wants $200 for Connecticut Avenue, which is list $120 + $80 premium. My cap for a set-unlocking property is list + set bonus ($120 + $192 = $312), but Connecticut is a lone piece \u2014 I'd need two more from the bank, which is uncertain. $200 is a steep premium over list ($120), an $80 loss in pure score terms with no guarantee of completing the set. However, my notes say not to hoard cash and to acquire properties. Still, $200 for a $120 property with no set is a bad deal \u2014 I'd be paying $80 for nothing guaranteed. Let me counter lower, around $150.",
+     "talk": "$200 is too rich for a single property I can't complete a set with yet. I'll go to $155 \u2014 a fair premium over your $120 cost.",
+     "deal": {
+      "give_props": [],
+      "give_cash": 155,
+      "get_props": [
+       9
+      ],
+      "get_cash": 0
+     },
+     "deal_text": "give=[] give_cash=155 get=[Connecticut Avenue] get_cash=0",
+     "target": "Agent D",
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2581,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2374,
+     "completion_tokens": 207
+    },
+    {
+     "game_turn": 4,
+     "speaker": "Agent D",
+     "decision": "respond",
+     "kind": "SUBMIT_DEAL",
+     "thought": "$155 is only ~30% over list, and Connecticut is a Light Blue set piece with a $192 bonus. C seems genuinely interested but anchoring low. I'll counter at $185 \u2014 still a meaningful profit for me while leaving room to close, and if rejected I keep a useful set piece.",
+     "talk": "I'll meet you closer: $185 and it's yours. That's still a clean profit for you over my cost, and I'm giving up a set piece.",
+     "deal": {
+      "give_props": [
+       9
+      ],
+      "give_cash": 0,
+      "get_props": [],
+      "get_cash": 185
+     },
+     "deal_text": "give=[Connecticut Avenue] give_cash=0 get=[] get_cash=185",
+     "target": "Agent C",
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2336,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2202,
+     "completion_tokens": 134
+    },
+    {
+     "game_turn": 4,
+     "speaker": "Agent C",
+     "decision": "respond",
+     "kind": "SUBMIT_DEAL",
+     "thought": "$185 for a $120 property. That's a $65 premium with no set guarantee. My notes say overpay modestly to acquire property when cash-rich, but this is getting expensive for a lone piece I'd need two more bank purchases to complete. However, I do have $1492 and no properties at all \u2014 having zero properties is worse than overpaying a bit. The Light Blue set bonus is $192; if I complete it, the premium is justified. But I'm not guaranteed Oriental or Vermont. Still, owning a property adds score 1:1 ($120) plus flexibility. $185 is $65 over \u2014 borderline. Let me counter once more at $170, a modest premium, and accept if they hold firm near that.",
+     "talk": "Let's split the difference \u2014 $170 and we're done. That's a solid $50 profit for you.",
+     "deal": {
+      "give_props": [],
+      "give_cash": 170,
+      "get_props": [
+       9
+      ],
+      "get_cash": 0
+     },
+     "deal_text": "give=[] give_cash=170 get=[Connecticut Avenue] get_cash=0",
+     "target": "Agent D",
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2891,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2680,
+     "completion_tokens": 211
+    },
+    {
+     "game_turn": 4,
+     "speaker": "Agent D",
+     "decision": "respond",
+     "kind": "ACCEPT_DEAL",
+     "thought": "$170 is a $50 profit over my $120 cost, but Connecticut is my only property and a Light Blue set piece worth a $192 bonus if I complete it. However, I hold just 1 of 3 Light Blues and the other two are still unowned \u2014 I can buy them myself when I land on them. Selling now converts a speculative set piece into guaranteed cash. $170 is ~1.4x list, a decent flip. Per my doctrine, take flips that meaningfully exceed list. I'll accept.",
+     "talk": "Deal \u2014 $170 works for me. Send it over.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2559,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2424,
+     "completion_tokens": 135
+    }
+   ],
+   "kind": "targeted",
+   "idea_text": null,
+   "offers": {},
+   "participants": [
+    "Agent C",
+    "Agent D"
+   ]
+  },
+  {
+   "game_turn": 5,
+   "initiator": "Agent D",
+   "responder": "Agent C",
+   "outcome": "deal",
+   "proposer": "Agent D",
+   "deal_text": "give=[] give_cash=160 get=[Connecticut Avenue] get_cash=0",
+   "trade": {
+    "initiator": "Agent D",
+    "target": "Agent C",
+    "initiator_equity_delta": -40,
+    "target_equity_delta": 40,
+    "initiator_strategic_delta": -40,
+    "target_strategic_delta": 40
+   },
+   "turns": [
+    {
+     "game_turn": 5,
+     "speaker": "Agent D",
+     "decision": "open",
+     "kind": "SUBMIT_DEAL",
+     "thought": "I have no properties and lots of cash. I should try to acquire cheap properties to build trade fodder, but I can only buy by landing on them. This turn I can open a negotiation. Agent C holds Connecticut Avenue (Light Blue), and I could try to buy it to start a set. But buying one piece of a 3-property set from a player who already has it is unlikely to be cheap. Better to make a fair offer for a property I can flip or build on. Let me try to buy Connecticut Avenue from C at a modest premium \u2014 but C likely wants to keep it for the set. Alternatively, I could offer to help A complete the railroad set by buying Reading Railroad \u2014 but A needs Pennsylvania too, so A won't sell cheaply.\n\nActually, the best play with no properties is to conserve and look for value. Let me try to buy Connecticut Avenue from C for around $150-170 (list $120, ~30% premium). If C refuses, no loss.",
+     "talk": "Agent C, I'd like to buy Connecticut Avenue back. I'll offer $160 cash for it.",
+     "deal": {
+      "give_props": [],
+      "give_cash": 160,
+      "get_props": [
+       9
+      ],
+      "get_cash": 0
+     },
+     "deal_text": "give=[] give_cash=160 get=[Connecticut Avenue] get_cash=0",
+     "target": "Agent C",
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2269,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2004,
+     "completion_tokens": 265
+    },
+    {
+     "game_turn": 5,
+     "speaker": "Agent C",
+     "decision": "respond",
+     "kind": "ACCEPT_DEAL",
+     "thought": "Agent D offers $160 for Connecticut Avenue, which has a list price of $120. That's above list price, so accepting would be score-neutral in cash terms and I'd lose the property. But Connecticut Avenue is my only Light Blue property, and I have no realistic path to completing that set. Selling at $160 gives me cash above list price\u2014actually a gain of $40 in net worth. Wait, score = cash + property price. Giving up a $120 property for $160 cash is a net +$40. That's a good deal for me. Accept.",
+     "talk": "That works for me\u2014$160 is a fair price. Let's do it.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2069,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1920,
+     "completion_tokens": 149
+    }
+   ],
+   "kind": "targeted",
+   "idea_text": null,
+   "offers": {},
+   "participants": [
+    "Agent D",
+    "Agent C"
+   ]
+  },
+  {
+   "game_turn": 6,
+   "initiator": "Agent D",
+   "responder": null,
+   "outcome": "declined",
+   "proposer": null,
+   "deal_text": null,
+   "trade": null,
+   "turns": [
+    {
+     "game_turn": 6,
+     "speaker": "Agent D",
+     "decision": "open",
+     "kind": "PASS",
+     "thought": "I have $1398 and only Connecticut Avenue. The Light Blue set has two unowned pieces (Oriental, Vermont), but I can't buy unowned properties\u2014only land on them. My best move is to try to acquire properties via trade. Nobody else holds Light Blue pieces, so there's no set to complete via trade. The only property an opponent owns is Reading Railroad (Agent A). Buying it doesn't complete a set for me. Not worth chasing. Better to just pass and preserve cash, since cash is king and I'm already leading.",
+     "talk": "Nothing worth trading for right now\u2014I'll hold my cash and wait for the board to give me options.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2164,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2018,
+     "completion_tokens": 146
+    }
+   ],
+   "kind": "targeted",
+   "idea_text": null,
+   "offers": {},
+   "participants": [
+    "Agent D"
+   ]
+  },
+  {
+   "game_turn": 7,
+   "initiator": "Agent A",
+   "responder": null,
+   "outcome": "declined",
+   "proposer": null,
+   "deal_text": null,
+   "trade": null,
+   "turns": [
+    {
+     "game_turn": 7,
+     "speaker": "Agent A",
+     "decision": "open",
+     "kind": "PASS",
+     "thought": "I have $1292 cash and only Reading Railroad. My best path to a set bonus is the Railroad group \u2014 I need Pennsylvania Railroad, which is currently unowned (so I can only buy it by landing on it, not by trade). None of my opponents own it. So trading for it isn't possible right now. My cash is idle; I should convert it into a property. But the only owned properties are Connecticut Avenue (Agent D) and my Reading Railroad. Connecticut Avenue is a Light Blue piece \u2014 buying it from Agent D would let me start building Light Blue, but the other two Light Blue properties are unowned. Agent D won't sell cheap since it's a set piece. Let me think about what's worth doing.\n\nActually, the best use of this turn: I can't buy Pennsylvania (unowned). I could try to acquire Connecticut Avenue from Agent D to start a Light Blue collection \u2014 but D just fought to get it back, so it's valuable to them. Alternatively, I could float an idea to buy any property cheaply. But B and C own nothing. Only D owns something.\n\nGiven D clearly values Connecticut Avenue (traded for it twice), buying it would be expensive. My strategy says convert idle cash to properties, but there's nothing good to buy. Making a lowball offer on Connecticut will just get rejected. I'll pass this turn and wait to land on Pennsylvania or other properties.\n\nActually, let me reconsider \u2014 floating an idea costs nothing and could surface a deal. But nobody has anything I want except D's Connecticut, which is a set piece for D's Light Blue ambitions. I'll make a reasonable offer to D for Connecticut to at least open the door, but my notes say don't sell set pieces cheap \u2014 same applies to buying. D would demand list + full bonus ($120+$192=$312). That's too much for a piece that isn't even a complete set for me.\n\nI'll just pass and conserve for buying Pennsylvania when I land on it.",
+     "talk": "Nothing worth trading for right now \u2014 I'll hold my cash and wait.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2383,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1947,
+     "completion_tokens": 436
+    }
+   ],
+   "kind": "targeted",
+   "idea_text": null,
+   "offers": {},
+   "participants": [
+    "Agent A"
+   ]
+  },
+  {
+   "game_turn": 8,
+   "initiator": "Agent B",
+   "responder": null,
+   "outcome": "walk_away",
+   "proposer": null,
+   "deal_text": null,
+   "trade": null,
+   "turns": [
+    {
+     "game_turn": 8,
+     "speaker": "Agent B",
+     "decision": "open",
+     "kind": "FLOAT_IDEA",
+     "thought": "I have no properties yet, so my priority is to acquire something. No unowned property is available to buy directly (I didn't land on one). I should try to acquire a property via trade. Agent A owns Reading Railroad, which is part of a railroad set \u2014 but buying it alone doesn't complete a set for me and A would want a premium. Better to target cheap properties to build toward sets. I could float an idea to buy a cheap property at/below list. Connecticut Avenue is owned by D; Mediterranean and Baltic are unowned (can't buy via trade). Let me try to buy Connecticut Avenue from D \u2014 but that's near list $120 and D values it. Actually, my best move is to acquire something cheap without overpaying. Let me float an idea offering list value for Connecticut Avenue (completes nothing yet for me but builds toward light blue). Actually, I have no light blue properties, so it's just a standalone at list. I'll offer $120 for it \u2014 at list, neutral. But D may not sell at list.\n\nLet me instead try to buy a property at or below list that I can use. Since I own nothing, any purchase at list is score-neutral (cash down, property value up). That's fine and positions me. I'll float an idea wanting Connecticut Avenue for $120.",
+     "talk": "I'm looking to build a position. Agent D, I'll pay full list price for Connecticut Avenue.",
+     "deal": {
+      "give_props": [],
+      "give_cash": 120,
+      "get_props": [
+       9
+      ],
+      "get_cash": 0
+     },
+     "deal_text": "give=[] give_cash=120 get=[Connecticut Avenue] get_cash=0",
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2315,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1987,
+     "completion_tokens": 328
+    },
+    {
+     "game_turn": 8,
+     "speaker": "Agent D",
+     "decision": "idea_reply",
+     "kind": "SUBMIT_DEAL",
+     "thought": "Agent B offers list price ($120) for Connecticut Avenue \u2014 that's a poor deal for me. My cash is fine and holding Connecticut keeps me one piece from a Light Blue set. I'll counter at a meaningful premium, since B clearly wants to build a position and has $1500 cash. If B pays up, it's a nice flip; if not, I keep my set piece.",
+     "talk": "$120 is just list price \u2014 I'd be giving up a set piece for nothing. I'll sell Connecticut Avenue for $260 cash, and that's a firm number.",
+     "deal": {
+      "give_props": [
+       9
+      ],
+      "give_cash": 0,
+      "get_props": [],
+      "get_cash": 260
+     },
+     "deal_text": "give=[Connecticut Avenue] give_cash=0 get=[] get_cash=260",
+     "target": "Agent B",
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2213,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2059,
+     "completion_tokens": 154
+    },
+    {
+     "game_turn": 8,
+     "speaker": "Agent A",
+     "decision": "idea_reply",
+     "kind": "IGNORE",
+     "thought": "Agent B wants Connecticut Avenue from Agent D, not from me. I own no property B is after, and B has nothing I want except cash. This idea doesn't involve me \u2014 no reason to bid.",
+     "talk": "Nothing here for me \u2014 I'll sit this one out.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2052,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1987,
+     "completion_tokens": 65
+    },
+    {
+     "game_turn": 8,
+     "speaker": "Agent C",
+     "decision": "idea_reply",
+     "kind": "IGNORE",
+     "thought": "Agent B is offering $120 for Connecticut Avenue, which I don't own\u2014Agent D does. I have no property to sell B, and buying isn't part of this idea. I have nothing to gain here, so I'll ignore. My real priority is acquiring properties on my own landings given my large cash pile.",
+     "talk": "Nothing for me here\u2014I don't hold Connecticut Avenue.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2102,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2013,
+     "completion_tokens": 89
+    },
+    {
+     "game_turn": 8,
+     "speaker": "Agent B",
+     "decision": "choose",
+     "kind": "WALK_AWAY",
+     "thought": "Agent D wants $260 for Connecticut Avenue \u2014 that's over 2x list ($120). My notes say never pay 2x+ list for a single property; that's a guaranteed loss. Connecticut Avenue alone doesn't complete any set for me. I should reject and walk away.",
+     "talk": "$260 is more than double list for a property that doesn't complete anything for me. I'll pass.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2550,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2457,
+     "completion_tokens": 93
+    }
+   ],
+   "kind": "broadcast",
+   "idea_text": "give=[] give_cash=120 get=[Connecticut Avenue] get_cash=0",
+   "offers": {
+    "Agent D": "give=[Connecticut Avenue] give_cash=0 get=[] get_cash=260"
+   },
+   "participants": [
+    "Agent B",
+    "Agent D",
+    "Agent A",
+    "Agent C"
+   ]
+  },
+  {
+   "game_turn": 9,
+   "initiator": "Agent C",
+   "responder": "Agent D",
+   "outcome": "deal",
+   "proposer": "Agent C",
+   "deal_text": "give=[] give_cash=150 get=[Connecticut Avenue] get_cash=0",
+   "trade": {
+    "initiator": "Agent C",
+    "target": "Agent D",
+    "initiator_equity_delta": -30,
+    "target_equity_delta": 30,
+    "initiator_strategic_delta": -30,
+    "target_strategic_delta": 30
+   },
+   "turns": [
+    {
+     "game_turn": 9,
+     "speaker": "Agent C",
+     "decision": "open",
+     "kind": "SUBMIT_DEAL",
+     "thought": "I have $1482 cash but zero properties, so my score is entirely cash. I should convert cash into properties to build score and set bonuses. Agent D owns Connecticut Avenue (Light Blue, $120). If I buy it, I'd still need Oriental and Vermont (both unowned, $100 each) to complete the set. Agent A owns Reading Railroad ($200), and Pennsylvania is unowned. The best targeted move: buy Connecticut from Agent D at list price ($120) so I can pursue the Light Blue set. That's a fair offer they should accept since it's score-neutral for them.",
+     "talk": "I'd like to buy Connecticut Avenue from you for $120 \u2014 fair list price, and it's score-neutral for you since cash equals the property's value.",
+     "deal": {
+      "give_props": [],
+      "give_cash": 120,
+      "get_props": [
+       9
+      ],
+      "get_cash": 0
+     },
+     "deal_text": "give=[] give_cash=120 get=[Connecticut Avenue] get_cash=0",
+     "target": "Agent D",
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2167,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1973,
+     "completion_tokens": 194
+    },
+    {
+     "game_turn": 9,
+     "speaker": "Agent D",
+     "decision": "respond",
+     "kind": "SUBMIT_DEAL",
+     "thought": "Selling Connecticut Avenue at $120 is score-neutral, but it's my only Light Blue property and the only set I have any foothold in. Cash is king, though, and $120 is exactly list \u2014 no profit. I should counter for a premium since C clearly wants it, maybe $180, which would be a real gain.",
+     "talk": "$120 is just list price, and I'd be handing you a set piece. Make it $180 and it's yours.",
+     "deal": {
+      "give_props": [
+       9
+      ],
+      "give_cash": 0,
+      "get_props": [],
+      "get_cash": 180
+     },
+     "deal_text": "give=[Connecticut Avenue] give_cash=0 get=[] get_cash=180",
+     "target": "Agent C",
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2139,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2006,
+     "completion_tokens": 133
+    },
+    {
+     "game_turn": 9,
+     "speaker": "Agent C",
+     "decision": "respond",
+     "kind": "SUBMIT_DEAL",
+     "thought": "Agent D wants $180 for Connecticut. List is $120, and the Light Blue set bonus is $192. My rule says never pay more than list price + full set bonus ($120+$192=$312) to acquire a set piece \u2014 and this is a set piece I can complete, since Oriental and Vermont are both unowned and I can buy them on my landings. $180 is list + $60, well within my cap. But I should try to shave it a bit first. Let me counter at $150.",
+     "talk": "$180 is steep for a single piece. I'll meet you at $150 \u2014 that's still a solid premium over list.",
+     "deal": {
+      "give_props": [],
+      "give_cash": 150,
+      "get_props": [
+       9
+      ],
+      "get_cash": 0
+     },
+     "deal_text": "give=[] give_cash=150 get=[Connecticut Avenue] get_cash=0",
+     "target": "Agent D",
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2424,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2257,
+     "completion_tokens": 167
+    },
+    {
+     "game_turn": 9,
+     "speaker": "Agent D",
+     "decision": "respond",
+     "kind": "ACCEPT_DEAL",
+     "thought": "$150 for a $120 property is a 25% premium \u2014 a real gain of $30 in score, and it doesn't complete a set for C (they'd only have 1 of 3 Light Blues). That's a clean flip win per my doctrine. Take it.",
+     "talk": "$150 works \u2014 a fair premium. Deal.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2311,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2229,
+     "completion_tokens": 82
+    }
+   ],
+   "kind": "targeted",
+   "idea_text": null,
+   "offers": {},
+   "participants": [
+    "Agent C",
+    "Agent D"
+   ]
+  },
+  {
+   "game_turn": 10,
+   "initiator": "Agent D",
+   "responder": null,
+   "outcome": "declined",
+   "proposer": null,
+   "deal_text": null,
+   "trade": null,
+   "turns": [
+    {
+     "game_turn": 10,
+     "speaker": "Agent D",
+     "decision": "open",
+     "kind": "PASS",
+     "thought": "No properties landed on this turn (no buy opportunity shown), and I hold only cash. Agent C clearly wants Connecticut Avenue back and has paid me for it twice. I can sell it \u2014 but I don't own it right now. Wait, I don't own any properties. So I have nothing to sell and no set piece to chase cheaply. Best move is to float an idea to buy a property cheaply to build trade fodder, but I have no leverage. Given I own nothing, the cleanest play is to try to acquire a cheap property that others need, or just pass and preserve cash. Let me try to buy Connecticut Avenue from C \u2014 no, C wants it. Better: offer to buy Pennsylvania Railroad or a cheap property to start building. Actually with no properties, floating a low offer risks nothing. I'll try to buy Connecticut Avenue from C at a modest price isn't viable since C values it. Let me instead offer to buy nothing and just pass to keep cash king.",
+     "talk": "I've got nothing to trade this turn, so I'll sit tight and keep my cash working.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2266,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2032,
+     "completion_tokens": 234
+    }
+   ],
+   "kind": "targeted",
+   "idea_text": null,
+   "offers": {},
+   "participants": [
+    "Agent D"
+   ]
+  },
+  {
+   "game_turn": 11,
+   "initiator": "Agent A",
+   "responder": "Agent C",
+   "outcome": "deal",
+   "proposer": "Agent A",
+   "deal_text": "give=[] give_cash=220 get=[Connecticut Avenue] get_cash=0",
+   "trade": {
+    "initiator": "Agent A",
+    "target": "Agent C",
+    "initiator_equity_delta": -100,
+    "target_equity_delta": 100,
+    "initiator_strategic_delta": -100,
+    "target_strategic_delta": 100
+   },
+   "turns": [
+    {
+     "game_turn": 11,
+     "speaker": "Agent A",
+     "decision": "open",
+     "kind": "FLOAT_IDEA",
+     "thought": "I own Reading Railroad and want Pennsylvania Railroad to complete the Railroad set for the $240 bonus. Agent C is the only one holding a property (Connecticut Avenue, part of Light Blue). I have plenty of cash. My best move is to convert cash into property. Since no one owns Pennsylvania Railroad (it's unowned), I can't buy it via trade. I should try to acquire Connecticut Avenue from Agent C to start building Light Blue, or float an idea. But actually, the most valuable trade target: Agent C owns Connecticut Avenue. Let me float an idea to everyone \u2014 I want any property, and I'll pay cash. But floating to all could get me a property. Let me offer to buy Connecticut Avenue from C, since C has been trading it around for cash.\n\nActually, let me float an idea to all players asking to buy properties with cash \u2014 that maximizes my chance of acquiring something useful.",
+     "talk": "I'm looking to convert some cash into property. I'll pay well for any property you're willing to part with \u2014 especially Connecticut Avenue or any Light Blue or Railroad you might hold.",
+     "deal": {
+      "give_props": [],
+      "give_cash": 250,
+      "get_props": [
+       9
+      ],
+      "get_cash": 0
+     },
+     "deal_text": "give=[] give_cash=250 get=[Connecticut Avenue] get_cash=0",
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2207,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1953,
+     "completion_tokens": 254
+    },
+    {
+     "game_turn": 11,
+     "speaker": "Agent D",
+     "decision": "idea_reply",
+     "kind": "IGNORE",
+     "thought": "I own no properties, so I can't sell Agent A anything. Reading Railroad is the only property A owns, and it's the key to the Railroad set. A is cash-rich and wants to convert cash to property. I could try to buy Reading Railroad from A \u2014 but A wants to acquire, not sell, so unlikely to part with it. Still, floating a buy offer costs nothing and might work if I overpay slightly. However, A is actively collecting, so they'll refuse. Better to just ignore \u2014 I have nothing to give and buying A's only railroad is a long shot that would just reveal my interest. Actually, offering cash for Reading Railroad is worth a shot; A has no set yet and might flip for a premium. But A explicitly wants to accumulate property, not sell. I'll pass on this.",
+     "talk": "Nothing to sell you right now, A \u2014 good luck with the hunt.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2282,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2088,
+     "completion_tokens": 194
+    },
+    {
+     "game_turn": 11,
+     "speaker": "Agent B",
+     "decision": "idea_reply",
+     "kind": "IGNORE",
+     "thought": "Agent A wants properties, but I own none. I can't sell what I don't have, so there's nothing to offer here. Ignoring is correct.",
+     "talk": "I don't own any properties yet, so I have nothing to offer you right now.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2111,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2049,
+     "completion_tokens": 62
+    },
+    {
+     "game_turn": 11,
+     "speaker": "Agent C",
+     "decision": "idea_reply",
+     "kind": "SUBMIT_DEAL",
+     "thought": "Agent A offers $250 for Connecticut Avenue, which is above its $120 list price and above list + full Light Blue set bonus ($120+$192=$312? no, $250 is less than $312). My rule: never give a property away for less than list price \u2014 $250 exceeds $120. But Connecticut is my only Light Blue piece and a potential set path. However, with few rolls left, $250 cash for a $120 property is a +$130 score gain, and Agent A can't complete Light Blue (I hold the third one; actually I hold only Connecticut, others unowned). Selling Connecticut doesn't lose me a set bonus since I don't have the set. But it hands Agent A a Light Blue property cheaply. Still, $250 > list price, score-neutral-plus gain. I'll counter higher to extract more, since A is eager.\n\nActually, per my notes: accept any offer where cash received \u2265 list price. $250 \u2265 $120. But I can push for more given A's eagerness. Let me counter at $300.",
+     "talk": "Connecticut's my only Light Blue foothold, but I could be persuaded. Make it $300 and it's yours.",
+     "deal": {
+      "give_props": [
+       9
+      ],
+      "give_cash": 0,
+      "get_props": [],
+      "get_cash": 300
+     },
+     "deal_text": "give=[Connecticut Avenue] give_cash=0 get=[] get_cash=300",
+     "target": "Agent A",
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2314,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2028,
+     "completion_tokens": 286
+    },
+    {
+     "game_turn": 11,
+     "speaker": "Agent A",
+     "decision": "choose",
+     "kind": "SUBMIT_DEAL",
+     "thought": "Agent C wants $300 for Connecticut Avenue. That's above list price ($120) plus a lot, but it gives me a Light Blue foothold. However, C only holds one of three Light Blue properties, and buying it at $300 doesn't complete anything for me \u2014 it just denies C. The value is limited since I'd still need Oriental and Vermont. $300 is steep for a single non-completing piece. I could counter lower, but C seems firm. Given my strategy of converting cash to property, but this doesn't build toward a set efficiently. Let me counter at a more reasonable price \u2014 maybe $200, which is list + a premium. Actually, walking away might be fine, but I do want property. Let me counter at $220.",
+     "talk": "$300 is too rich for a single Light Blue piece I'd still have to build around. I'll do $220 \u2014 that's well above list price.",
+     "deal": {
+      "give_props": [],
+      "give_cash": 220,
+      "get_props": [
+       9
+      ],
+      "get_cash": 0
+     },
+     "deal_text": "give=[] give_cash=220 get=[Connecticut Avenue] get_cash=0",
+     "target": "Agent C",
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2568,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2340,
+     "completion_tokens": 228
+    },
+    {
+     "game_turn": 11,
+     "speaker": "Agent C",
+     "decision": "respond",
+     "kind": "ACCEPT_DEAL",
+     "thought": "Agent A offers $220 for Connecticut Avenue, which is well above its $120 list price. My strategy says accept any offer where cash received \u2265 list price of the property given. $220 > $120, so this is a clear gain \u2014 score-neutral on property value plus $100 free cash. I don't have a realistic path to the Light Blue set (only 1 of 3, and two are still unowned), so selling is fine.",
+     "talk": "$220 works for me \u2014 Connecticut Avenue is yours.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2075,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1958,
+     "completion_tokens": 117
+    }
+   ],
+   "kind": "broadcast",
+   "idea_text": "give=[] give_cash=250 get=[Connecticut Avenue] get_cash=0",
+   "offers": {
+    "Agent C": "give=[Connecticut Avenue] give_cash=0 get=[] get_cash=300"
+   },
+   "participants": [
+    "Agent A",
+    "Agent D",
+    "Agent B",
+    "Agent C"
+   ]
+  },
+  {
+   "game_turn": 12,
+   "initiator": "Agent B",
+   "responder": "Agent A",
+   "outcome": "walk_away",
+   "proposer": null,
+   "deal_text": null,
+   "trade": null,
+   "turns": [
+    {
+     "game_turn": 12,
+     "speaker": "Agent B",
+     "decision": "open",
+     "kind": "SUBMIT_DEAL",
+     "thought": "I have no properties, so my score is just cash. Everyone else is roughly at similar net worth. I can't buy anything this turn since I didn't land on a property (no buy available). The best move is to try to acquire a property to build toward a set, but I have nothing to trade except cash. Agent A holds Reading Railroad and Connecticut Avenue \u2014 the two properties closest to completed sets. Buying Reading Railroad from A would be at most list ($200) for a standalone, but it's part of a 2-property railroad set worth $240 bonus. However A owns it and would want a premium. I should not overpay. Given I have nothing and no landing, maybe float an idea to buy a cheap property. But honestly, with no properties and equal cash, I'm behind A's net worth. Let me try to buy Connecticut Avenue or Reading Railroad at list value to start building. A won't likely sell cheap. Best to pass and wait for a landing to buy. Actually, I could float an idea to buy Pennsylvania Railroad (unowned \u2014 can't, it's bank). Only owned properties can be traded. A owns Reading Railroad and Connecticut Ave. Let me offer to buy Reading Railroad at $200 (list). That's fair value for standalone; but it's part of railroad set with A \u2014 A might not sell. I'll try a modest offer.\n\nActually, my notes say offer at most list for standalone. Reading Railroad list is $200. I'll offer $200. If A declines, fine.",
+     "talk": "Agent A, I'd like to buy Reading Railroad from you for its list price of $200.",
+     "deal": {
+      "give_props": [],
+      "give_cash": 200,
+      "get_props": [
+       5
+      ],
+      "get_cash": 0
+     },
+     "deal_text": "give=[] give_cash=200 get=[Reading Railroad] get_cash=0",
+     "target": "Agent A",
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2372,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2000,
+     "completion_tokens": 372
+    },
+    {
+     "game_turn": 12,
+     "speaker": "Agent A",
+     "decision": "respond",
+     "kind": "SUBMIT_DEAL",
+     "thought": "Agent B offers exactly list price for my only Railroad. My notes say never give away my only Railroad without a replacement, and the Railroad set bonus is $240 \u2014 I'd need well above list price to even consider it. I'll counter high, asking for a premium since it's a set piece.",
+     "talk": "Reading Railroad is my only set piece \u2014 I'm not letting it go at list price. I'd need $440 to even consider it.",
+     "deal": {
+      "give_props": [
+       5
+      ],
+      "give_cash": 0,
+      "get_props": [],
+      "get_cash": 440
+     },
+     "deal_text": "give=[Reading Railroad] give_cash=0 get=[] get_cash=440",
+     "target": "Agent B",
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2055,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 1928,
+     "completion_tokens": 127
+    },
+    {
+     "game_turn": 12,
+     "speaker": "Agent B",
+     "decision": "respond",
+     "kind": "REJECT_DEAL",
+     "thought": "$440 for Reading Railroad is way above list ($200). My notes say never pay 2x+ list for a single property \u2014 that's a guaranteed loss. Even with the railroad set bonus, I'd need Pennsylvania Railroad too, which is unowned. Paying $440 for one railroad is a big loss. Reject.",
+     "talk": "$440 is more than double list value \u2014 that's a guaranteed loss for me. I'll pass.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2567,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2465,
+     "completion_tokens": 102
+    },
+    {
+     "game_turn": 12,
+     "speaker": "Agent A",
+     "decision": "respond",
+     "kind": "WALK_AWAY",
+     "thought": "Agent B won't pay a premium, and I shouldn't sell my only Railroad cheap. But cash sitting idle loses to set bonuses \u2014 I'm property-poor. Better to walk away from this sale and keep the Railroad; I can pursue Pennsylvania Railroad myself later.",
+     "talk": "Fair enough \u2014 I'll keep the Railroad. No deal here.",
+     "deal": null,
+     "deal_text": null,
+     "target": null,
+     "format_ok": true,
+     "attempts": 1,
+     "fell_back": false,
+     "error": null,
+     "tokens": 2204,
+     "retry_errors": [],
+     "first_reply": null,
+     "capped": false,
+     "finish_reasons": [
+      "stop"
+     ],
+     "prompt_tokens": 2125,
+     "completion_tokens": 79
+    }
+   ],
+   "kind": "targeted",
+   "idea_text": null,
+   "offers": {},
+   "participants": [
+    "Agent B",
+    "Agent A"
+   ]
+  }
+ ],
+ "events": [
+  "Turn 1: Agent D bought Connecticut Avenue for $120.",
+  "Turn 2: Agent A bought Reading Railroad for $200.",
+  "Turn 4: Agent C paid $8 rent to Agent D.",
+  "Turn 4: Trade: Agent C gave $170 to Agent D and received Connecticut Avenue.",
+  "Turn 5: Trade: Agent D gave $160 to Agent C and received Connecticut Avenue.",
+  "Turn 7: Agent A paid $8 rent to Agent D.",
+  "Turn 9: Trade: Agent C gave $150 to Agent D and received Connecticut Avenue.",
+  "Turn 11: Trade: Agent A gave $220 to Agent C and received Connecticut Avenue.",
+  "Turn 12: Game over (turn_limit): Agent D wins."
+ ],
+ "per_player": {
+  "Agent D": {
+   "deals": 3,
+   "trade_strategic_change": 40,
+   "trade_net_worth_change": 40,
+   "deals_worse_strategic": 1,
+   "deals_worse_net_worth": 1,
+   "deals_zero_strategic_gain": 0,
+   "negotiations_opened": 4,
+   "ideas_floated": 0,
+   "agent_calls": 12,
+   "capped": 0,
+   "fallbacks": 0,
+   "tokens": 26605,
+   "prompt_tokens": 24843,
+   "completion_tokens": 1762,
+   "cut_off_replies": 0,
+   "bankrupt": false,
+   "final_net_worth": 1556
+  },
+  "Agent A": {
+   "deals": 1,
+   "trade_strategic_change": -100,
+   "trade_net_worth_change": -100,
+   "deals_worse_strategic": 1,
+   "deals_worse_net_worth": 1,
+   "deals_zero_strategic_gain": 0,
+   "negotiations_opened": 3,
+   "ideas_floated": 1,
+   "agent_calls": 8,
+   "capped": 0,
+   "fallbacks": 0,
+   "tokens": 17360,
+   "prompt_tokens": 15994,
+   "completion_tokens": 1366,
+   "cut_off_replies": 0,
+   "bankrupt": false,
+   "final_net_worth": 1392
+  },
+  "Agent B": {
+   "deals": 0,
+   "trade_strategic_change": 0,
+   "trade_net_worth_change": 0,
+   "deals_worse_strategic": 0,
+   "deals_worse_net_worth": 0,
+   "deals_zero_strategic_gain": 0,
+   "negotiations_opened": 3,
+   "ideas_floated": 1,
+   "agent_calls": 6,
+   "capped": 0,
+   "fallbacks": 0,
+   "tokens": 13893,
+   "prompt_tokens": 12886,
+   "completion_tokens": 1007,
+   "cut_off_replies": 0,
+   "bankrupt": false,
+   "final_net_worth": 1500
+  },
+  "Agent C": {
+   "deals": 4,
+   "trade_strategic_change": 60,
+   "trade_net_worth_change": 60,
+   "deals_worse_strategic": 2,
+   "deals_worse_net_worth": 2,
+   "deals_zero_strategic_gain": 0,
+   "negotiations_opened": 2,
+   "ideas_floated": 0,
+   "agent_calls": 9,
+   "capped": 0,
+   "fallbacks": 0,
+   "tokens": 20899,
+   "prompt_tokens": 19133,
+   "completion_tokens": 1766,
+   "cut_off_replies": 0,
+   "bankrupt": false,
+   "final_net_worth": 1552
+  }
+ },
+ "final": {
+  "Agent D": {
+   "cash": 1556,
+   "bankrupt": false,
+   "properties": [],
+   "net_worth": 1556,
+   "strategic_value": 1556,
+   "set_bonus": 0
+  },
+  "Agent A": {
+   "cash": 1072,
+   "bankrupt": false,
+   "properties": [
+    "Reading Railroad",
+    "Connecticut Avenue"
+   ],
+   "net_worth": 1392,
+   "strategic_value": 1392,
+   "set_bonus": 0
+  },
+  "Agent B": {
+   "cash": 1500,
+   "bankrupt": false,
+   "properties": [],
+   "net_worth": 1500,
+   "strategic_value": 1500,
+   "set_bonus": 0
+  },
+  "Agent C": {
+   "cash": 1552,
+   "bankrupt": false,
+   "properties": [],
+   "net_worth": 1552,
+   "strategic_value": 1552,
+   "set_bonus": 0
+  }
+ },
+ "rsi": {
+  "run": "20261211_121402_smoke",
+  "generation": 1,
+  "game": 3,
+  "seed": 1003,
+  "order": [
+   "Agent D",
+   "Agent A",
+   "Agent B",
+   "Agent C"
+  ],
+  "versions": {
+   "Agent A": 1,
+   "Agent B": 1,
+   "Agent C": 1,
+   "Agent D": 1
+  },
+  "seconds": 47.7
+ }
+}
