@@ -21,6 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TZ: America/Phoenix  # game names carry the local time where they were played
+      # the site reads its data from this dataset (filled by web/publish_hf.py) and falls back to its own copy
+      DEEDPOOL_DATA_URL: https://huggingface.co/datasets/hwang714/rsi-deedpool/resolve/main/
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

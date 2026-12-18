@@ -119,6 +119,17 @@ const money = (n) => `$${n}`;
 const STATIC = !!window.DEEDPOOL_STATIC;
 const STATIC_STUBS = { '/api/me': { user: null, signup: false }, '/api/live/current': { id: null },
   '/api/models': { models: [], problem: null } };
+// With DEEDPOOL_DATA set (a Hugging Face dataset, web/publish_hf.py) the data comes from there, so new runs and
+// generations appear without a rebuild; the copy bundled with the site is the fallback. Index and run files change
+// as runs grow, so they carry a per-minute cache buster; game files never change once written.
+const DATA_BASE = window.DEEDPOOL_DATA ? String(window.DEEDPOOL_DATA).replace(/\/*$/, '/') : '';
+async function fetchData(file) {
+  if (DATA_BASE) {
+    const bust = /^data\/(runs\.json|games\.json|runs\/)/.test(file) ? `?t=${Math.floor(Date.now() / 60000)}` : '';
+    try { const r = await fetch(DATA_BASE + file + bust); if (r.ok) return r; } catch (e) { /* fall back below */ }
+  }
+  return fetch(file);
+}
 async function staticApi(path, body) {
   const url = new URL(path, location.origin); const id = url.searchParams.get('id') || '';
   if (STATIC_STUBS[url.pathname] && !body) return STATIC_STUBS[url.pathname];
@@ -126,9 +137,30 @@ async function staticApi(path, body) {
     || (url.pathname === '/api/game' && /^[\w./-]+\.json$/.test(id) && !id.includes('..') ? `data/games/${id}` : null)
     || (url.pathname === '/api/run' && /^[\w.-]+$/.test(id) ? `data/runs/${id}.json` : null);
   if (!file || body) { const e = new Error(t('staticOnly')); e.status = 404; throw e; }
-  const r = await fetch(file);
+  const r = await fetchData(file);
   if (!r.ok) { const e = new Error(r.status === 404 ? t('staticMissing') : r.statusText); e.status = r.status; throw e; }
   return r.json();
+}
+// Live data on the static site: every minute re-read the run list; when a run grew, reload what is on screen.
+let LIVE_SIG = null;
+const runSig = (r) => `${r.id}:${r.generations}:${r.game_count}:${r.mtime}`;
+async function pollData() {
+  if (document.hidden) return;
+  let runs;
+  try { runs = (await api('/api/runs')).runs; } catch (e) { return; }
+  const sig = runs.map(runSig).join('|');
+  if (LIVE_SIG === null || sig === LIVE_SIG) { LIVE_SIG = sig; return; }
+  const before = new Set(LIVE_SIG.split('|'));
+  LIVE_SIG = sig;
+  const changed = runs.filter((r) => !before.has(runSig(r))).map((r) => r.id);
+  changed.forEach((id) => { delete R.cache[id]; });
+  if (!$('#runView').hidden && R.data && changed.includes(R.data.summary.id)) {
+    const items = currentItems(), atEnd = R.sel >= items.length - 1;
+    await openRun(R.data.summary.id, { l: letterOf(R.lineage), v: atEnd ? undefined : items[R.sel].v });
+    toast(t('liveUpdated'));
+  } else if ($('#table').hidden && $('#runView').hidden && $('#adminView').hidden) {
+    R.runs = runs; renderRunCards(); renderHero(); loadGames();
+  }
 }
 async function api(path, body) {
   if (STATIC) return staticApi(path, body);
@@ -1209,6 +1241,7 @@ async function init() {
   $('#overReplay').onclick = () => { $('#overlay').hidden = true; seekTo(0); play(); };
   $('#overLobby').onclick = () => { location.hash = ''; };
   initRunView();
+  if (STATIC && DATA_BASE) { pollData(); setInterval(pollData, 60000); }
   window.addEventListener('hashchange', () => {
     // the explorer rewrites its own hash (lineage, version) without reloading the run
     if (/^#run=/.test(location.hash) && !$('#runView').hidden && R.data && location.hash.startsWith(`#run=${encodeURIComponent(R.data.summary.id)}`)) return;

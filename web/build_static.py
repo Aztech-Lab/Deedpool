@@ -31,7 +31,7 @@ def write_json(path, data):
         json.dump(data, f, separators=(",", ":"))
 
 
-def build(out):
+def build(out, data_url=""):
     if os.path.exists(out):
         if not os.path.isfile(os.path.join(out, ".deedpool-site")):
             sys.exit(f"{out} exists and is not a site this script built; pick another --out")
@@ -46,8 +46,11 @@ def build(out):
         page = f.read()
     # relative paths (the site lives under /<repo>/), and the switch that turns on static mode
     page = page.replace('href="/static/', 'href="static/').replace('src="/static/', 'src="static/')
+    switch = "window.DEEDPOOL_STATIC = true;"
+    if data_url:  # live data from a dataset (web/publish_hf.py); this copy stays as the fallback
+        switch += f" window.DEEDPOOL_DATA = {json.dumps(data_url)};"
     page = page.replace('<script src="static/i18n.js">',
-                        '<script>window.DEEDPOOL_STATIC = true;</script>\n<script src="static/i18n.js">', 1)
+                        f'<script>{switch}</script>\n<script src="static/i18n.js">', 1)
     assert "window.DEEDPOOL_STATIC" in page and "/static/" not in page
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
         f.write(page)
@@ -79,7 +82,10 @@ def build(out):
 def main():
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--out", default=os.path.join(server.PROJECT, "_site"))
-    build(os.path.abspath(p.parse_args().out))
+    p.add_argument("--data-url", default=os.environ.get("DEEDPOOL_DATA_URL", ""),
+                   help="read the data from this base URL (a dataset filled by web/publish_hf.py), falling back to the copy here")
+    args = p.parse_args()
+    build(os.path.abspath(args.out), args.data_url)
 
 
 if __name__ == "__main__":
