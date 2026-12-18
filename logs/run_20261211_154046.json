@@ -15,7 +15,7 @@
     "persona_a": null,
     "persona_b": null,
     "show_thoughts": true,
-    "base_url": "https://api-main.aiml.asu.edu/v1",
+    "base_url": "(hosted endpoint, not recorded)",
     "model": "openai/gpt6_luna",
     "thinking": "off",
     "horizon_shown": true,

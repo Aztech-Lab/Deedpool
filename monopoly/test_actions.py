@@ -1484,7 +1484,7 @@ def test_per_player_stats_count_cut_off_replies():
 
 
 def test_reply_that_used_its_whole_limit_counts_as_cut_off():
-    """ASU CreateAI reports finish_reason "stop" even when the token limit was reached."""
+    """Some providers report finish_reason "stop" even when the token limit was reached."""
     def go():
         llm_client.cut_off_replies = 0
         llm_client.chat([{"role": "user", "content": "hi"}], max_tokens=800)

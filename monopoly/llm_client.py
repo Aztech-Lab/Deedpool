@@ -1,12 +1,13 @@
 """The only file that talks to the model.
 
-It uses ASU CreateAI through its OpenAI-compatible API (the "Optional: Use the
-OpenAI-Compatible SDK" part of the CreateAI tutorial). Put these in the .env file at the
-project root (see .env.example):
+It talks to any OpenAI-compatible endpoint (a local Ollama by default). Put these in the .env
+file at the project root (see .env.example):
 
-    CREATEAI_API_KEY=your_project_service_token_here     (the token only, no "Bearer")
-    CREATEAI_BASE_URL=https://api-main.aiml.asu.edu      (optional; this is the default)
-    LLM_MODEL=openai/gpt4o                               (optional; IDs are "provider/model")
+    CREATEAI_API_KEY=your_token_here                     (the token only, no "Bearer"; "ollama" for Ollama)
+    CREATEAI_BASE_URL=https://your-endpoint.example      (optional; default http://localhost:11434)
+    LLM_MODEL=provider/model                             (optional)
+
+(The variable names are historical; they work with any provider.)
 
 Nothing else in the project needs to change to switch models.
 """
@@ -14,12 +15,13 @@ import os
 import time
 
 from dotenv import load_dotenv
-from openai import BadRequestError, OpenAI, RateLimitError
+import random
+from openai import APIConnectionError, APITimeoutError, BadRequestError, InternalServerError, OpenAI, RateLimitError
 
 load_dotenv()
 
 # --- Settings -------------------------------------------------------------
-BASE_URL = os.getenv("CREATEAI_BASE_URL", "https://api-main.aiml.asu.edu").rstrip("/") + "/v1"
+BASE_URL = os.getenv("CREATEAI_BASE_URL", "http://localhost:11434").rstrip("/") + "/v1"
 API_KEY_ENV = "CREATEAI_API_KEY"
 MODEL = os.getenv("LLM_MODEL") or "openai/gpt6_luna"  # lightweight model for testing the agents
 # Thinking (hidden reasoning) is OFF unless LLM_THINKING=on: in live runs it used up the reply
@@ -30,6 +32,10 @@ THINKING = "on" if (os.getenv("LLM_THINKING") or "off").strip().lower() == "on" 
 
 TEMPERATURE = 0.7
 MAX_ATTEMPTS = 4
+# A busy server (HTTP 429, a dropped connection, a 5xx) is waited out much longer than a bad
+# request: with many games at once the plan's concurrency limit is hit now and then.
+BUSY_ATTEMPTS = 12
+BUSY_MAX_WAIT = 60
 
 
 class LLMError(RuntimeError):
@@ -48,7 +54,7 @@ total_completion_tokens = 0  # tokens the model produced (may include hidden rea
 empty_replies = 0  # replies with no text at all
 cut_off_replies = 0  # replies stopped by the reply-length limit (see last_finish_reason)
 # Why the most recent reply ended ("stop", "length", ...); None if unknown. Set to "length"
-# whenever the reply used its whole token limit: ASU CreateAI reports "stop" even then
+# whenever the reply used its whole token limit: some providers report "stop" even then
 # (seen in live runs), so the reported reason alone cannot be trusted.
 last_finish_reason = None
 last_reported_finish_reason = None  # exactly what the provider said
@@ -65,7 +71,9 @@ def _get_client():
         key = os.getenv(API_KEY_ENV)
         if not key:
             raise LLMError(f"{API_KEY_ENV} is not set. Put it in your .env file.")
-        _client = OpenAI(base_url=BASE_URL, api_key=key)
+        # a request the server leaves hanging fails after LLM_TIMEOUT seconds (default 180, not the SDK's 600)
+        # and is retried like a busy server
+        _client = OpenAI(base_url=BASE_URL, api_key=key, timeout=float(os.getenv("LLM_TIMEOUT", "180")))
     return _client
 
 
@@ -88,20 +96,26 @@ def chat(messages, max_tokens=DEFAULT_MAX_TOKENS, temperature=None):
         kwargs["temperature"] = TEMPERATURE if temperature is None else temperature
     if THINKING == "off" and not thinking_switch_rejected:
         kwargs["reasoning_effort"] = "none"
-    for attempt in range(MAX_ATTEMPTS):
+    attempt = busy = 0
+    while attempt < MAX_ATTEMPTS:
         try:
             response = _get_client().chat.completions.create(**kwargs)
-        except RateLimitError as error:
+        except (RateLimitError, APIConnectionError, APITimeoutError, InternalServerError) as error:
             text = str(error).lower()
-            if "per day" in text or "tpd" in text or "rpd" in text or "budget" in text:
+            if isinstance(error, RateLimitError) and (
+                    "per day" in text or "tpd" in text or "rpd" in text or "budget" in text):
                 raise DailyLimitError(f"Quota used up (retrying will not help): {error}") from error
-            wait = 5 * (2 ** attempt)
-            print(f"  [LLM] Rate limited. Waiting {wait}s...")
+            busy += 1
+            if busy >= BUSY_ATTEMPTS:
+                break
+            wait = min(BUSY_MAX_WAIT, 5 * (2 ** (busy - 1))) + random.uniform(0, 5)
+            print(f"  [LLM] Server busy ({error.__class__.__name__}). Waiting {wait:.0f}s...")
             time.sleep(wait)
             continue
         except BadRequestError as error:
             # Different models accept different options. Drop or rename the one the model
             # complained about and try again; anything else is a real error.
+            attempt += 1
             text = str(error).lower()
             if "max_tokens" in text and "max_tokens" in kwargs:
                 print("  [LLM] This model wants max_completion_tokens instead of max_tokens; retrying.")
@@ -141,7 +155,7 @@ def chat(messages, max_tokens=DEFAULT_MAX_TOKENS, temperature=None):
             empty_replies += 1
         return content
 
-    raise LLMError(f"The model request failed after {MAX_ATTEMPTS} attempts.")
+    raise LLMError(f"The model request failed ({attempt} attempts, {busy} busy-server retries).")
 
 
 def ask(system_prompt, user_prompt, max_tokens=500):

@@ -130,9 +130,24 @@ async function fetchData(file) {
   }
   return fetch(file);
 }
+async function fetchJson(url) {
+  try { const r = await fetch(url); return r.ok ? await r.json() : null; } catch (e) { return null; }
+}
+// The game and run lists: the dataset's entries plus the ones built into the site (the dataset holds the RSI runs;
+// older single games live only in the site's own copy).
+const LISTS = { '/api/games': ['data/games.json', 'games'], '/api/runs': ['data/runs.json', 'runs'] };
+async function mergedList(file, key) {
+  const [remote, local] = await Promise.all([fetchJson(`${DATA_BASE}${file}?t=${Math.floor(Date.now() / 60000)}`), fetchJson(file)]);
+  if (!remote && !local) { const e = new Error(t('staticMissing')); e.status = 404; throw e; }
+  const seen = new Set(), items = [];
+  for (const x of [...((remote || {})[key] || []), ...((local || {})[key] || [])]) if (!seen.has(x.id)) { seen.add(x.id); items.push(x); }
+  items.sort((a, b) => b.mtime - a.mtime || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  return { [key]: items };
+}
 async function staticApi(path, body) {
   const url = new URL(path, location.origin); const id = url.searchParams.get('id') || '';
   if (STATIC_STUBS[url.pathname] && !body) return STATIC_STUBS[url.pathname];
+  if (DATA_BASE && LISTS[url.pathname] && !body) return mergedList(...LISTS[url.pathname]);
   const file = { '/api/boards': 'data/boards.json', '/api/games': 'data/games.json', '/api/runs': 'data/runs.json' }[url.pathname]
     || (url.pathname === '/api/game' && /^[\w./-]+\.json$/.test(id) && !id.includes('..') ? `data/games/${id}` : null)
     || (url.pathname === '/api/run' && /^[\w.-]+$/.test(id) ? `data/runs/${id}.json` : null);

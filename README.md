@@ -10,6 +10,8 @@ what they do, and what each decision was worth.
 - **Data:** https://huggingface.co/datasets/hwang714/rsi-deedpool (every run, game and playbook version as JSON; the
   site reads from there)
 - A paper on what the agents learn is in preparation.
+- **License:** the data on Hugging Face is CC BY-NC 4.0. The code has several contributors and is not yet under an
+  open-source license; please ask (open an issue) before reusing it.
 
 ## Watch games in the browser
 
