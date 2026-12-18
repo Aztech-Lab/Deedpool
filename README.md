@@ -1,8 +1,19 @@
-Deedpool: an AI agent playground for negotiation and recursive self-improvement
+# Deedpool
+
+**LLM agents negotiate every trade in a four-player property game, and rewrite their own playbooks after every
+generation.** Deedpool is a playground for multi-agent negotiation and recursive self-improvement (RSI): the engine
+checks and executes every deal, the dice are seeded and every score is exact, so you can see what the agents say,
+what they do, and what each decision was worth.
+
+- **Watch:** https://aztech-lab.github.io/Deedpool/ (every game and RSI run, with each agent's private reasoning next
+  to what it tells the table; updated live while experiments run)
+- **Data:** https://huggingface.co/datasets/hwang714/rsi-deedpool (every run, game and playbook version as JSON; the
+  site reads from there)
+- A paper on what the agents learn is in preparation.
 
 ## Watch games in the browser
 
-**Public replays:** https://aztech-lab.github.io/Deedpool/ (every saved game and RSI run; rebuilt and published by `.github/workflows/pages.yml` on every push to `main`). The public site is static: the browser does all the playing back and drawing, and live games and accounts are off. To build it yourself: `.venv/bin/python web/build_static.py` (writes `_site/`).
+**Public replays:** https://aztech-lab.github.io/Deedpool/ (every saved game and RSI run; built and published by `.github/workflows/pages.yml` on every push to `main`). The site reads its data from the [Hugging Face dataset](https://huggingface.co/datasets/hwang714/rsi-deedpool) and checks it every minute, so new runs and generations appear without a rebuild; the copy built into the site is the fallback. The public site is static: the browser does all the playing back and drawing, and live games and accounts are off. To build it yourself: `.venv/bin/python web/build_static.py` (writes `_site/`).
 
 The full version, with live games and accounts, runs locally:
 
